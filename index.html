@@ -16,10 +16,8 @@
         }
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
         
-        /* 锁定屏幕高度，防止输入框悬空 */
-        html, body { height: 100%; overflow: hidden; }
-        /* 基础字号设置为基础 12px，彻底变小 */
-        body { font-family: var(--font-family); background-color: var(--bg-color); color: var(--text-color); display: flex; flex-direction: column; transition: background 0.5s ease; background-size: cover; background-position: center; background-attachment: fixed; font-size: 12px; touch-action: manipulation; }
+        /* 恢复正常的 body 高度，不让输入法卡死 */
+        body { font-family: var(--font-family); background-color: var(--bg-color); color: var(--text-color); height: 100vh; display: flex; flex-direction: column; overflow: hidden; transition: background 0.5s ease; background-size: cover; background-position: center; background-attachment: fixed; font-size: 12px; touch-action: manipulation; }
         
         /* 侧边栏 */
         .drawer-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.3); backdrop-filter: blur(2px); z-index: 1000; display: none; opacity: 0; transition: opacity 0.3s; }
@@ -63,11 +61,9 @@
         .msg-row.system { flex-direction: row; justify-content: flex-start; }
         .msg-row.user { flex-direction: row-reverse; justify-content: flex-start; }
         
-        /* 聊天气泡头像缩小到 28px */
         .msg-avatar { width: 28px; height: 28px; border-radius: 6px; object-fit: cover; flex-shrink: 0; background: #eee; border: 1px solid rgba(0,0,0,0.05); cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
         .msg-avatar.hidden { visibility: hidden; }
         
-        /* 气泡字号强制缩减为 0.85rem，内边距缩小 */
         .message { max-width: 70%; padding: 6px 10px 16px 10px; border-radius: var(--border-radius); box-shadow: var(--box-shadow); line-height: 1.4; font-size: 0.85rem; word-wrap: break-word; backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.6); position: relative; user-select: none; letter-spacing: 0.5px; }
         .msg-row.system .message { background-color: var(--bubble-system); color: #3a4550; border-bottom-left-radius: 4px; border-top-left-radius: 4px; }
         .msg-row.user .message { background-color: var(--bubble-user); color: #5a3a40; border-bottom-right-radius: 4px; border-top-right-radius: 4px; }
@@ -92,7 +88,6 @@
         .input-box { flex: 0 1 55%; }
         textarea { width: 100%; padding: 5px 8px; border: none; border-radius: 12px; background: rgba(255, 255, 255, 0.98); font-size: 0.85rem; resize: none; outline: none; height: 30px; line-height: 1.3; box-shadow: inset 0 1px 3px rgba(0,0,0,0.08); touch-action: manipulation; }
         
-        /* 底部按钮缩小 */
         .icon-btn { background: rgba(255, 255, 255, 0.95); color: #555; border: 1px solid rgba(255, 255, 255, 0.8); border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: var(--box-shadow); flex-shrink: 0; font-size: 0.9rem; transition: transform 0.2s; }
         .icon-btn:active { transform: scale(0.92); }
         .icon-btn svg { width: 14px; height: 14px; fill: currentColor; }
@@ -140,7 +135,7 @@
         .setting-item { margin-bottom: 8px; }
         .setting-item label { display: block; font-size: 0.8rem; margin-bottom: 4px; font-weight: 600; }
         .setting-item input[type="text"], .setting-item select, .setting-item input[type="number"] { width: 100%; padding: 6px; border: 1px solid rgba(0,0,0,0.1); border-radius: 6px; font-size: 0.8rem; }
-        .btn { padding: 6px 10px; border-radius: 6px; background: rgba(255,255,255,0.9); cursor: pointer; font-size: 0.8rem; border: 1px solid rgba(0,0,0,0.1); width: 100%; margin-bottom: 6px; }
+        .btn { padding: 6px 10px; border-radius: 6px; background: rgba(255,255,255,0.9); cursor: pointer; font-size: 0.8rem; border: 1px solid rgba(0,0,0,0.1); width: 100%; margin-bottom: 6px; text-align: center; }
         .btn-primary { background: #b8a9a6; color: white; border: none; }
         .btn-danger { background: #ffcccc; color: #a00; border: none; font-weight: bold; }
 
@@ -189,7 +184,7 @@
         </div>
         
         <div class="header-actions">
-            <div class="top-action-btn" onclick="openMomentsPage()" title="灵魂动态">🎇</div>
+            <div class="top-action-btn" onclick="openMomentsPage()" title="灵魂动态">🌌</div>
             <div class="top-action-btn" onclick="openCardsPage()" title="字卡管理">📇</div>
             <div class="top-action-btn" onclick="openSettingsPanel()" title="设置中心">⚙️</div>
         </div>
@@ -248,9 +243,9 @@
         <div class="page-header"><button class="back-btn" onclick="closePage('page-settings')">←</button><div class="page-title">设置中心</div></div>
         <div class="page-content">
             <div class="grid-container">
-                <div class="grid-item" onclick="openProfilePage('ta')"><div class="icon">🐲</div><div class="text">Ta的资料</div></div>
-                <div class="grid-item" onclick="openProfilePage('me')"><div class="icon">🐈</div><div class="text">我的资料</div></div>
-                <div class="grid-item" onclick="openStatusPage()"><div class="icon">💭</div><div class="text">Ta的状态库</div></div>
+                <div class="grid-item" onclick="openProfilePage('ta')"><div class="icon">🐲</div><div class="text">彻的资料</div></div>
+                <div class="grid-item" onclick="openProfilePage('me')"><div class="icon">🐈</div><div class="text">咪的资料</div></div>
+                <div class="grid-item" onclick="openStatusPage()"><div class="icon">💭</div><div class="text">彻的状态库</div></div>
                 <div class="grid-item" onclick="openCardsPage()"><div class="icon">📇</div><div class="text">字卡管理</div></div>
                 <div class="grid-item" onclick="openEmojiPage()"><div class="icon">😀</div><div class="text">表情包管理</div></div>
                 <div class="grid-item" onclick="openPatPage()"><div class="icon">👋</div><div class="text">拍一拍动作</div></div>
@@ -423,7 +418,7 @@
         const DEFAULT_EMOJIS_TA = ['😀','😃','😄','😁','😆','😅','😂','🤣','😊','😇'];
         const DEFAULT_PAT_ACTIONS = ["拍了拍", "亲了亲", "抱了抱"];
         
-        let appData = JSON.parse(localStorage.getItem('soul_app_data_v8')) || {
+        let appData = JSON.parse(localStorage.getItem('soul_app_data_v10')) || {
             cards: [...DEFAULT_CARDS],
             chatHistory: [], moments: [],
             emojis: { me: [...DEFAULT_EMOJIS_ME], ta: [...DEFAULT_EMOJIS_TA] },
@@ -452,7 +447,7 @@
         function timeLabel(ts) { const d = new Date(ts); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()); }
         function dayLabel(ts) { const d = new Date(ts); const week = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六']; return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + week[d.getDay()]; }
         function momentTimeLabel(ts) { const d = new Date(ts); return `${d.getMonth() + 1}月${d.getDate()}日 ${pad2(d.getHours())}:${pad2(d.getMinutes())}`; }
-        function saveData() { localStorage.setItem('soul_app_data_v8', JSON.stringify(appData)); updateUI(); }
+        function saveData() { localStorage.setItem('soul_app_data_v10', JSON.stringify(appData)); updateUI(); }
 
         function updateUI() {
             document.getElementById('main-ta-avatar').src = appData.settings.taAvatar;
@@ -541,6 +536,7 @@
             document.getElementById('my-quote-preview').classList.remove('show');
         }
 
+        // 正确修复发送按钮
         function handleSend() {
             const input = document.getElementById('user-input');
             if (!input.value.trim()) return;
@@ -552,6 +548,32 @@
         document.getElementById('user-input').addEventListener('keydown', (e) => {
             if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); }
         });
+
+        // 修复表情包和拍一拍按钮
+        document.getElementById('emoji-btn').onclick = () => {
+            const panel = document.getElementById('emoji-panel');
+            panel.innerHTML = '';
+            appData.emojis.me.forEach(emoji => {
+                const span = document.createElement('span');
+                span.className = 'emoji-item';
+                if (emoji.startsWith('data:image') || emoji.startsWith('http')) {
+                    span.innerHTML = `<img src="${emoji}" alt="表情">`;
+                } else {
+                    span.textContent = emoji;
+                }
+                span.onclick = () => { addMessage('user', emoji); panel.classList.remove('show'); };
+                panel.appendChild(span);
+            });
+            panel.classList.toggle('show');
+        };
+
+        document.getElementById('pat-btn').onclick = () => {
+            const actions = appData.settings.patActions || ["拍了拍"];
+            const act = actions[Math.floor(Math.random() * actions.length)];
+            const tipText = `${appData.settings.userName}${act}${appData.settings.taName}`;
+            appData.chatHistory.push({ sender: 'tip', text: tipText, timestamp: Date.now() });
+            saveData(); renderChat();
+        };
 
         function triggerAI(userText) {
             setTimeout(() => {
@@ -834,7 +856,7 @@
             const a = document.createElement('a'); a.href = url; a.download = name; a.click(); URL.revokeObjectURL(url);
         }
         function clearChat() { if(confirm('确定清空聊天记录吗？')) { appData.chatHistory = []; saveData(); renderChat(); showToast('已清空'); } }
-        function resetAll() { if(confirm('确定重置所有数据吗？不可恢复！')) { localStorage.removeItem('soul_app_data_v8'); location.reload(); } }
+        function resetAll() { if(confirm('确定重置所有数据吗？不可恢复！')) { localStorage.removeItem('soul_app_data_v10'); location.reload(); } }
 
         function openProbPage() {
             document.getElementById('page-prob').classList.add('active');
@@ -875,7 +897,7 @@
         }
         function resetSettings() {
             if (confirm('恢复默认会清空全部聊天记录、字卡与设置，确定吗？')) {
-                localStorage.removeItem('soul_app_data_v8');
+                localStorage.removeItem('soul_app_data_v10');
                 location.reload();
             }
         }
@@ -1041,4 +1063,4 @@
         init();
     </script>
 </body>
-    </html>
+                                                                                                          </html>
