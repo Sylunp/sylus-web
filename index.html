@@ -16,7 +16,6 @@
         }
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
         
-        /* 恢复正常的 body 高度，不让输入法卡死 */
         body { font-family: var(--font-family); background-color: var(--bg-color); color: var(--text-color); height: 100vh; display: flex; flex-direction: column; overflow: hidden; transition: background 0.5s ease; background-size: cover; background-position: center; background-attachment: fixed; font-size: 12px; touch-action: manipulation; }
         
         /* 侧边栏 */
@@ -244,7 +243,7 @@
         <div class="page-content">
             <div class="grid-container">
                 <div class="grid-item" onclick="openProfilePage('ta')"><div class="icon">🐲</div><div class="text">彻的资料</div></div>
-                <div class="grid-item" onclick="openProfilePage('me')"><div class="icon">🐈</div><div class="text">咪的资料</div></div>
+                <div class="grid-item" onclick="openProfilePage('me')"><div class="icon">猫</div><div class="text">咪的资料</div></div>
                 <div class="grid-item" onclick="openStatusPage()"><div class="icon">💭</div><div class="text">彻的状态库</div></div>
                 <div class="grid-item" onclick="openCardsPage()"><div class="icon">📇</div><div class="text">字卡管理</div></div>
                 <div class="grid-item" onclick="openEmojiPage()"><div class="icon">😀</div><div class="text">表情包管理</div></div>
@@ -447,7 +446,18 @@
         function timeLabel(ts) { const d = new Date(ts); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()); }
         function dayLabel(ts) { const d = new Date(ts); const week = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六']; return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + week[d.getDay()]; }
         function momentTimeLabel(ts) { const d = new Date(ts); return `${d.getMonth() + 1}月${d.getDate()}日 ${pad2(d.getHours())}:${pad2(d.getMinutes())}`; }
-        function saveData() { localStorage.setItem('soul_app_data_v10', JSON.stringify(appData)); updateUI(); }
+        
+        function saveData() { 
+            try {
+                localStorage.setItem('soul_app_data_v10', JSON.stringify(appData)); 
+            } catch(e) {
+                const currentHistory = [...appData.chatHistory];
+                appData.chatHistory = appData.chatHistory.slice(-200);
+                try { localStorage.setItem('soul_app_data_v10', JSON.stringify(appData)); } catch(e2){}
+                appData.chatHistory = currentHistory;
+            }
+            updateUI(); 
+        }
 
         function updateUI() {
             document.getElementById('main-ta-avatar').src = appData.settings.taAvatar;
@@ -464,8 +474,11 @@
             const container = document.getElementById('chat-container');
             Array.from(container.children).forEach(c => { if(c.id !== 'typing-indicator') c.remove(); });
             let lastDayKey = null;
+            
+            // 只渲染最近 100 条，防止卡顿
+            const recentMsgs = appData.chatHistory.slice(-100);
 
-            appData.chatHistory.forEach(msg => {
+            recentMsgs.forEach(msg => {
                 const d = new Date(msg.timestamp);
                 const dk = d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate();
                 if (dk !== lastDayKey) {
@@ -536,7 +549,6 @@
             document.getElementById('my-quote-preview').classList.remove('show');
         }
 
-        // 正确修复发送按钮
         function handleSend() {
             const input = document.getElementById('user-input');
             if (!input.value.trim()) return;
@@ -549,7 +561,6 @@
             if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); }
         });
 
-        // 修复表情包和拍一拍按钮
         document.getElementById('emoji-btn').onclick = () => {
             const panel = document.getElementById('emoji-panel');
             panel.innerHTML = '';
@@ -787,13 +798,32 @@
             input.value = ''; saveData(); renderPatActions(); showToast('添加成功');
         }
 
+        // ===== 核心防卡：字卡分页 =====
+        let cardsRenderedCount = 0;
+        const CARDS_PAGE_SIZE = 50;
+
         function openCardsPage() { if(document.getElementById('drawer').classList.contains('show')) toggleDrawer(); document.getElementById('page-cards').classList.add('active'); renderCards(); }
         function renderCards() {
             const list = document.getElementById('cards-list');
             list.innerHTML = '';
-            appData.cards.forEach((c, i) => {
-                list.innerHTML += `<div class="list-item"><span>${c}</span><span class="delete-btn" onclick="appData.cards.splice(${i},1); saveData(); renderCards();">✕</span></div>`;
+            cardsRenderedCount = 0;
+            loadMoreCards();
+        }
+        function loadMoreCards() {
+            const list = document.getElementById('cards-list');
+            const nextBatch = appData.cards.slice(cardsRenderedCount, cardsRenderedCount + CARDS_PAGE_SIZE);
+            nextBatch.forEach((c, index) => {
+                const realIndex = cardsRenderedCount + index;
+                list.innerHTML += `<div class="list-item"><span>${c}</span><span class="delete-btn" onclick="appData.cards.splice(${realIndex},1); saveData(); renderCards();">✕</span></div>`;
             });
+            cardsRenderedCount += nextBatch.length;
+            if (cardsRenderedCount < appData.cards.length) {
+                const btn = document.createElement('button');
+                btn.className = 'btn';
+                btn.textContent = `加载更多 (剩余 ${appData.cards.length - cardsRenderedCount} 条)`;
+                btn.onclick = () => { btn.remove(); loadMoreCards(); };
+                list.appendChild(btn);
+            }
         }
         function cardKey(s) {
             return (s || '').replace(/[\s\u3000\u00A0]/g, '').replace(/[\p{P}\p{S}]/gu, '').toLowerCase();
@@ -803,17 +833,13 @@
             const val = inputEl.value;
             if (!val || !val.trim()) { showToast('请输入字卡内容'); return; }
             const lines = val.split('\n').map(l => l.trim()).filter(l => l !== '');
-            const existing = new Set(appData.cards.map(cardKey));
-            let addedCount = 0, dupCount = 0;
+            let addedCount = 0;
             lines.forEach(line => {
-                const k = cardKey(line);
-                if (k && !existing.has(k)) { appData.cards.push(line); existing.add(k); addedCount++; }
-                else { dupCount++; }
+                if (!appData.cards.includes(line)) { appData.cards.push(line); addedCount++; }
             });
             inputEl.value = '';
             saveData(); renderCards();
-            if (addedCount > 0) showToast(`成功添加 ${addedCount} 张字卡${dupCount > 0 ? `，跳过 ${dupCount} 张重复` : ''}`);
-            else showToast('字卡已存在，无需重复添加');
+            showToast(`成功添加 ${addedCount} 张字卡`);
         }
         function dedupeCards() {
             const seen = new Set();
@@ -839,6 +865,7 @@
             };
             reader.readAsText(file);
         }
+        // ============================
 
         function openDataPage() { document.getElementById('page-data').classList.add('active'); }
         function exportData() { downloadFile(new Blob([JSON.stringify(appData, null, 2)], {type: 'application/json'}), 'soul_backup.json'); }
@@ -1063,4 +1090,4 @@
         init();
     </script>
 </body>
-                                                                                                          </html>
+    </html>
