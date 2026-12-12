@@ -636,16 +636,49 @@
             if (who === 'ta') {
                 html = `
                     <div class="setting-item"><label>Ta的名字</label><input type="text" value="${appData.settings.taName}" onchange="appData.settings.taName=this.value; saveData();"></div>
-                    <div class="setting-item"><label>Ta的头像链接</label><input type="text" value="${appData.settings.taAvatar}" onchange="appData.settings.taAvatar=this.value; saveData();"></div>
+                    <div class="setting-item">
+                        <label>Ta的头像</label>
+                        <div style="display:flex; align-items:center; gap:15px;">
+                            <img src="${appData.settings.taAvatar}" style="width:50px; height:50px; border-radius:50%; object-fit:cover; border:1px solid #ddd;">
+                            <button class="btn" onclick="document.getElementById('avatar-file-ta').click()" style="width:auto; margin:0;">选择图片</button>
+                            <input type="file" id="avatar-file-ta" accept="image/*" style="display:none;" onchange="uploadAvatar('ta', event)">
+                        </div>
+                    </div>
+                    <div class="setting-item"><label>Ta的头像链接 (备用)</label><input type="text" value="${appData.settings.taAvatar}" onchange="appData.settings.taAvatar=this.value; saveData();"></div>
                 `;
             } else {
                 html = `
                     <div class="setting-item"><label>我的名字</label><input type="text" value="${appData.settings.userName}" onchange="appData.settings.userName=this.value; saveData();"></div>
                     <div class="setting-item"><label>我的状态</label><input type="text" value="${appData.settings.userStatus}" onchange="appData.settings.userStatus=this.value; saveData();"></div>
-                    <div class="setting-item"><label>我的头像链接</label><input type="text" value="${appData.settings.userAvatar}" onchange="appData.settings.userAvatar=this.value; saveData();"></div>
+                    <div class="setting-item">
+                        <label>我的头像</label>
+                        <div style="display:flex; align-items:center; gap:15px;">
+                            <img src="${appData.settings.userAvatar}" style="width:50px; height:50px; border-radius:50%; object-fit:cover; border:1px solid #ddd;">
+                            <button class="btn" onclick="document.getElementById('avatar-file-me').click()" style="width:auto; margin:0;">选择图片</button>
+                            <input type="file" id="avatar-file-me" accept="image/*" style="display:none;" onchange="uploadAvatar('me', event)">
+                        </div>
+                    </div>
+                    <div class="setting-item"><label>我的头像链接 (备用)</label><input type="text" value="${appData.settings.userAvatar}" onchange="appData.settings.userAvatar=this.value; saveData();"></div>
                 `;
             }
             document.getElementById('profile-content').innerHTML = html;
+        }
+
+        // 处理上传头像图片的函数
+        function uploadAvatar(who, e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    if (who === 'ta') appData.settings.taAvatar = ev.target.result;
+                    else appData.settings.userAvatar = ev.target.result;
+                    saveData(); 
+                    renderChat(); 
+                    openProfilePage(who); 
+                    showToast('头像更新成功');
+                };
+                reader.readAsDataURL(file);
+            }
         }
 
         function openStatusPage() {
