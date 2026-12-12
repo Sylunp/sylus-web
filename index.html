@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
-    <title>龙狸</title>
+    <title>灵魂相契 · 永不背叛</title>
     <style>
         :root {
             --bg-color: #f5f0ed;
@@ -11,171 +11,432 @@
             --bubble-system: rgba(225, 235, 245, 0.9);
             --text-color: #4a423f;
             --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            --border-radius: 14px;
-            --box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+            --box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
         }
+
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-        
-        body { font-family: var(--font-family); background-color: var(--bg-color); color: var(--text-color); height: 100vh; display: flex; flex-direction: column; overflow: hidden; transition: background 0.5s ease; background-size: cover; background-position: center; background-attachment: fixed; font-size: 12px; touch-action: manipulation; }
-        
-        /* 侧边栏 */
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: background 0.5s ease;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            font-size: 14px; /* 全局基准极小化 */
+            touch-action: manipulation; 
+        }
+
+        /* ================= 侧边栏 ================= */
         .drawer-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.3); backdrop-filter: blur(2px); z-index: 1000; display: none; opacity: 0; transition: opacity 0.3s; }
         .drawer-overlay.show { display: block; opacity: 1; }
-        .drawer { position: fixed; top: 0; left: -220px; width: 220px; height: 100%; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(20px); z-index: 1001; box-shadow: 5px 0 20px rgba(0,0,0,0.1); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: flex; flex-direction: column; padding: 12px; overflow-y: auto; }
+        .drawer {
+            position: fixed; top: 0; left: -220px; width: 220px; height: 100%;
+            background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(20px);
+            z-index: 1001; box-shadow: 5px 0 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex; flex-direction: column; padding: 15px; overflow-y: auto;
+        }
         .drawer.show { transform: translateX(220px); }
-        .drawer-profile { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid rgba(0,0,0,0.05); cursor: pointer;}
-        .drawer-avatar { width: 36px; height: 36px; border-radius: 50%; background: #ddd; object-fit: cover; border: 1.5px solid white; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
-        .drawer-info h3 { font-size: 0.85rem; margin-bottom: 1px; }
-        .drawer-info p { font-size: 0.65rem; opacity: 0.6; }
+        .drawer-profile { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(0,0,0,0.05); cursor: pointer;}
+        .drawer-avatar { width: 40px; height: 40px; border-radius: 50%; background: #ddd; object-fit: cover; border: 1px solid white; box-shadow: 0 1px 5px rgba(0,0,0,0.1); }
+        .drawer-info h3 { font-size: 1rem; margin-bottom: 2px; }
+        .drawer-info p { font-size: 0.8rem; opacity: 0.6; }
         .drawer-menu { flex: 1; display: flex; flex-direction: column; gap: 4px; }
-        .menu-item { display: flex; align-items: center; gap: 6px; padding: 8px; border-radius: 8px; font-size: 0.85rem; cursor: pointer; transition: background 0.2s; position: relative; }
+        .menu-item { display: flex; align-items: center; gap: 8px; padding: 10px; border-radius: 10px; font-size: 0.95rem; cursor: pointer; transition: background 0.2s; position: relative; }
         .menu-item:active { background: rgba(0,0,0,0.05); }
-        .menu-item .icon { font-size: 0.9rem; }
+        .menu-item .icon { font-size: 1.1rem; }
+        .red-dot { width: 8px; height: 8px; background: #ff4d4f; border-radius: 50%; position: absolute; right: 10px; display: none; }
+        .red-dot.show { display: block; }
 
-        /* 顶部导航 */
-        header { padding: 6px 10px; display: flex; justify-content: space-between; align-items: center; background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(15px); border-bottom: 1px solid rgba(255, 255, 255, 0.3); z-index: 10; gap: 4px; min-height: 44px; flex-shrink: 0; }
-        .header-left, .header-right { display: flex; align-items: center; gap: 6px; cursor: pointer; flex: 0 1 auto; min-width: 0; }
+        /* ================= 顶部导航 ================= */
+        header {
+            padding: 8px 10px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3); z-index: 10; gap: 8px; min-height: 50px;
+        }
+        .header-left, .header-right { display: flex; align-items: center; gap: 8px; cursor: pointer; flex: 0 1 auto; min-width: 0; }
         .header-right { justify-content: flex-end; }
-        .header-avatar { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(255,255,255,0.9); flex-shrink: 0; background: #eee; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+        .header-avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(255,255,255,0.9); flex-shrink: 0; background: #eee; box-shadow: 0 1px 5px rgba(0,0,0,0.1); }
         .header-user-info { display: flex; flex-direction: column; min-width: 0; }
         .header-right .header-user-info { align-items: flex-end; text-align: right; }
-        .header-name { font-size: 0.85rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-        .header-status { font-size: 0.6rem; opacity: 0.7; margin-top: 0px; }
-        .header-actions { display: flex; align-items: center; gap: 4px; margin: 0 4px; flex-shrink: 0; }
-        .top-action-btn { background: rgba(255,255,255,0.8); border: 1px solid rgba(255,255,255,0.6); border-radius: 50%; width: 26px; height: 26px; display: flex; justify-content: center; align-items: center; font-size: 0.8rem; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,0.08); transition: transform 0.2s; }
-        .top-action-btn:active { transform: scale(0.92); }
+        .header-name { font-size: 1rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+        .header-status { font-size: 0.75rem; opacity: 0.7; margin-top: 1px; }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 5px;
+            flex-shrink: 0;
+        }
+        .top-action-btn {
+            background: rgba(255,255,255,0.7);
+            border: 1px solid rgba(255,255,255,0.6);
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 1px 5px rgba(0,0,0,0.05);
+            transition: transform 0.2s, background 0.2s;
+        }
+        .top-action-btn:active { transform: scale(0.92); background: rgba(255,255,255,1); }
 
-        /* 主内容区 */
+        /* ================= 主内容区 ================= */
         main { flex: 1; overflow: hidden; position: relative; display: flex; flex-direction: column; }
         .page { display: none; flex: 1; flex-direction: column; height: 100%; animation: fadeIn 0.4s ease forwards; }
         .page.active { display: flex; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* 聊天界面 */
-        #chat-container { flex: 1; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 8px; scroll-behavior: smooth; position: relative; }
+        /* ================= 聊天界面 ================= */
+        #chat-container { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px; scroll-behavior: smooth; position: relative; }
+        #chat-container::-webkit-scrollbar { width: 3px; }
+        #chat-container::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 3px; }
+
         .msg-block { width: 100%; display: flex; flex-direction: column; gap: 2px; }
-        .day-divider { align-self: center; font-size: 0.6rem; color: #877c78; background: rgba(255,255,255,0.8); padding: 2px 8px; border-radius: 10px; margin: 4px auto 2px; letter-spacing: 0.5px; backdrop-filter: blur(5px); font-weight: 500; }
-        .msg-row { display: flex; width: 100%; align-items: flex-start; gap: 6px; animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; opacity: 0; transform: scale(0.95); }
+        .day-divider { align-self: center; font-size: 0.7rem; color: #877c78; background: rgba(255,255,255,0.8); padding: 2px 8px; border-radius: 8px; margin: 5px auto; letter-spacing: 0.5px; backdrop-filter: blur(5px); font-weight: 500; }
+
+        .msg-row { display: flex; width: 100%; align-items: flex-start; gap: 6px; animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; opacity: 0; transform: scale(0.9); }
         @keyframes popIn { to { opacity: 1; transform: scale(1); } }
+
         .msg-row.system { flex-direction: row; justify-content: flex-start; }
         .msg-row.user { flex-direction: row-reverse; justify-content: flex-start; }
-        
-        .msg-avatar { width: 28px; height: 28px; border-radius: 6px; object-fit: cover; flex-shrink: 0; background: #eee; border: 1px solid rgba(0,0,0,0.05); cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+
+        /* 聊天头像极限 28px */
+        .msg-avatar { width: 28px; height: 28px; border-radius: 6px; object-fit: cover; flex-shrink: 0; background: #eee; border: 1px solid rgba(0,0,0,0.05); cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
         .msg-avatar.hidden { visibility: hidden; }
-        
-        .message { max-width: 70%; padding: 6px 10px 16px 10px; border-radius: var(--border-radius); box-shadow: var(--box-shadow); line-height: 1.4; font-size: 0.85rem; word-wrap: break-word; backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.6); position: relative; user-select: none; letter-spacing: 0.5px; }
+
+        /* 气泡极限缩小 */
+        .message { max-width: 80%; padding: 6px 10px 16px 10px; border-radius: 12px; box-shadow: var(--box-shadow); line-height: 1.4; font-size: 0.85rem; word-wrap: break-word; backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.6); position: relative; user-select: none; letter-spacing: 0.5px; }
         .msg-row.system .message { background-color: var(--bubble-system); color: #3a4550; border-bottom-left-radius: 4px; border-top-left-radius: 4px; }
         .msg-row.user .message { background-color: var(--bubble-user); color: #5a3a40; border-bottom-right-radius: 4px; border-top-right-radius: 4px; }
-        
-        .message.emoji-text { background: transparent; box-shadow: none; border: none; backdrop-filter: none; font-size: 1.6rem; padding: 0 4px; line-height: 1; }
+
+        .message.emoji-text { background: transparent; box-shadow: none; border: none; backdrop-filter: none; font-size: 2rem; padding: 0 6px; line-height: 1; }
         .message.emoji-img { background: transparent; box-shadow: none; border: none; backdrop-filter: none; padding: 0; }
-        .message.emoji-img img { max-width: 80px; max-height: 80px; border-radius: 8px; object-fit: cover; display: block; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
-        
-        .quote-box { background: rgba(255, 255, 255, 0.4); border-left: 2px solid rgba(255, 255, 255, 0.9); padding: 3px 5px; border-radius: 4px; margin-bottom: 4px; font-size: 0.65rem; color: #555; display: flex; flex-direction: column; gap: 1px; backdrop-filter: blur(5px); }
+        .message.emoji-img img { max-width: 110px; max-height: 110px; border-radius: 6px; object-fit: cover; display: block; box-shadow: 0 1px 5px rgba(0,0,0,0.1); }
+
+        .quote-box { background: rgba(255, 255, 255, 0.4); border-left: 2px solid rgba(255, 255, 255, 0.9); padding: 4px 6px; border-radius: 4px; margin-bottom: 4px; font-size: 0.7rem; color: #555; display: flex; flex-direction: column; gap: 2px; backdrop-filter: blur(5px); }
         .quote-box .quote-name { font-weight: 600; color: #777; }
-        
-        .msg-footer { position: absolute; bottom: 2px; right: 5px; display: flex; align-items: center; gap: 2px; font-size: 0.45rem; color: rgba(0,0,0,0.35); }
+
+        /* 底部时间戳 */
+        .msg-footer { position: absolute; bottom: 2px; right: 6px; display: flex; align-items: center; gap: 3px; font-size: 0.5rem; color: rgba(0,0,0,0.35); }
         .msg-status { color: #aaa; transition: color 0.3s; }
         .msg-status.read { color: #7b8d9a; font-weight: 600; }
-        
-        .system-tip { text-align: center; font-size: 0.6rem; color: #777; margin: 4px 0; width: 100%; animation: fadeIn 0.3s; }
-        .system-tip.clickable { color: #1a73e8; cursor: pointer; text-decoration: underline; }
 
-        /* 输入区 */
+        .system-tip { text-align: center; font-size: 0.7rem; color: #777; margin: 3px 0; width: 100%; animation: fadeIn 0.3s; }
+
+        .typing-indicator { display: none; align-self: flex-start; align-items: center; gap: 6px; padding: 6px 10px; background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(10px); border-radius: 12px; font-size: 0.7rem; color: #666; margin-top: 3px; animation: fadeIn 0.3s; }
+        .typing-indicator.show { display: flex; }
+        .typing-dots { display: flex; gap: 3px; }
+        .typing-dots span { width: 4px; height: 4px; background-color: #888; border-radius: 50%; animation: bounce 1.4s infinite ease-in-out both; }
+        .typing-dots span:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dots span:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes bounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
+
+        /* ================= 输入区 (极限极小) ================= */
         .input-area-wrapper { position: relative; background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(15px); border-top: 1px solid rgba(255, 255, 255, 0.3); flex-shrink: 0; padding-bottom: env(safe-area-inset-bottom); }
-        .input-area { padding: 4px 6px; display: flex; gap: 4px; align-items: center; justify-content: center; position: relative; }
-        .input-box { flex: 0 1 55%; }
-        textarea { width: 100%; padding: 5px 8px; border: none; border-radius: 12px; background: rgba(255, 255, 255, 0.98); font-size: 0.85rem; resize: none; outline: none; height: 30px; line-height: 1.3; box-shadow: inset 0 1px 3px rgba(0,0,0,0.08); touch-action: manipulation; }
-        
-        .icon-btn { background: rgba(255, 255, 255, 0.95); color: #555; border: 1px solid rgba(255, 255, 255, 0.8); border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: var(--box-shadow); flex-shrink: 0; font-size: 0.9rem; transition: transform 0.2s; }
-        .icon-btn:active { transform: scale(0.92); }
-        .icon-btn svg { width: 14px; height: 14px; fill: currentColor; }
-        .action-group { display: flex; gap: 2px; }
-        
-        .my-quote-preview { display: none; background: rgba(0,0,0,0.06); padding: 4px 6px; font-size: 0.75rem; color: #555; border-bottom: 1px solid rgba(0,0,0,0.05); align-items: center; justify-content: space-between; }
+
+        .my-quote-preview { display: none; background: rgba(0,0,0,0.06); padding: 6px 10px; font-size: 0.75rem; color: #555; border-bottom: 1px solid rgba(0,0,0,0.05); align-items: center; justify-content: space-between; }
         .my-quote-preview.show { display: flex; }
         .my-quote-preview span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 80%; }
-        .my-quote-preview button { background: none; border: none; color: #ff4d4f; font-size: 1rem; cursor: pointer; }
+        .my-quote-preview button { background: none; border: none; color: #ff4d4f; font-size: 0.9rem; cursor: pointer; }
 
+        .input-area { padding: 6px 8px; display: flex; gap: 6px; align-items: center; justify-content: center; position: relative; }
+        
+        .input-box { flex: 1; }
+        
+        /* 输入框变得非常扁 */
+        textarea { 
+            width: 100%; 
+            padding: 6px 10px; 
+            border: none; 
+            border-radius: 16px; 
+            background: rgba(255, 255, 255, 0.98); 
+            color: var(--text-color); 
+            font-family: inherit; 
+            font-size: 0.85rem; /* 约 13-14px */
+            resize: none; 
+            outline: none; 
+            height: 32px; 
+            transition: all 0.3s; 
+            line-height: 1.4; 
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.06);
+            -webkit-transform: translate3d(0,0,0);
+            transform: translateZ(0);
+            -webkit-text-size-adjust: 100%; 
+            touch-action: manipulation;
+        }
+        textarea::placeholder { color: rgba(0,0,0,0.3); }
+        
+        /* 底部圆按钮极限缩小 */
+        .icon-btn { background: rgba(255, 255, 255, 0.95); color: #555; border: 1px solid rgba(255, 255, 255, 0.8); border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: var(--box-shadow); flex-shrink: 0; font-size: 1rem; transition: transform 0.2s; }
+        .icon-btn:active { transform: scale(0.92); }
+        
+        .action-group { display: flex; gap: 4px; }
+        
         /* 表情面板 */
-        .emoji-panel { display: none; position: absolute; bottom: 100%; left: 0; background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(15px); border-radius: 12px; padding: 8px; box-shadow: 0 -4px 15px rgba(0,0,0,0.08); grid-template-columns: repeat(5, 1fr); gap: 6px; width: 100%; border: 1px solid rgba(255,255,255,0.6); z-index: 20; max-height: 180px; overflow-y: auto; }
-        .emoji-panel.show { display: grid; }
-        .emoji-item { font-size: 1.4rem; cursor: pointer; text-align: center; padding: 4px; border-radius: 6px; display: flex; justify-content: center; align-items: center; }
-        .emoji-item img { width: 100%; height: 100%; object-fit: contain; border-radius: 4px; }
+        .emoji-panel { display: none; position: absolute; bottom: 100%; left: 0; background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(15px); border-radius: 12px; padding: 8px; box-shadow: 0 -2px 10px rgba(0,0,0,0.08); grid-template-columns: repeat(5, 1fr); gap: 6px; width: 100%; border: 1px solid rgba(255,255,255,0.6); z-index: 20; max-height: 200px; overflow-y: auto; }
+        .emoji-panel.show { display: grid; animation: fadeIn 0.2s; }
+        .emoji-item { font-size: 1.4rem; cursor: pointer; text-align: center; transition: transform 0.1s; word-break: break-all; padding: 4px; border-radius: 6px; display: flex; justify-content: center; align-items: center; }
+        .emoji-item img { width: 100%; height: 100%; object-fit: contain; border-radius: 6px; }
+        .emoji-item:active { transform: scale(1.1); background: rgba(0,0,0,0.05); }
 
-        /* 悬浮通话小窗 */
-        .call-float { position: fixed; top: 60px; right: 10px; width: 110px; height: 40px; background: rgba(30, 30, 35, 0.95); backdrop-filter: blur(10px); border-radius: 20px; display: none; align-items: center; justify-content: space-between; padding: 0 5px 0 3px; z-index: 9999; box-shadow: 0 6px 20px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1); touch-action: none; cursor: grab; }
-        .call-float.show { display: flex; }
-        .call-float img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; pointer-events: none; border: 1px solid rgba(255,255,255,0.2); }
-        .call-float-info { display: flex; flex-direction: column; pointer-events: none; margin-left: 4px; flex: 1; }
-        .call-float-name { color: #fff; font-size: 0.65rem; font-weight: 500; }
-        .call-float-timer { color: #34c759; font-size: 0.5rem; display: flex; align-items: center; gap: 2px; margin-top: 0px;}
-        .call-float-btn { width: 28px; height: 28px; background: #ff3b30; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
-        .call-float-btn svg { width: 14px; height: 14px; fill: white; }
+        /* ================= 全新悬浮/全屏通话界面 ================= */
+        .call-screen { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            z-index: 9999; display: none; align-items: center; justify-content: center; 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .call-screen.active { display: flex; }
+        
+        .call-card { 
+            width: 90%; max-width: 320px; 
+            background: rgba(255, 255, 255, 0.15); 
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 24px; padding: 30px 20px; 
+            display: flex; flex-direction: column; align-items: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
 
-        /* 全屏页面 */
-        .full-page { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-color); background-size: cover; background-position: center; z-index: 500; display: none; flex-direction: column; }
+        .call-avatar-wrapper { position: relative; width: 100px; height: 100px; display: flex; justify-content: center; align-items: center; margin-bottom: 15px; }
+        .call-avatar-wrapper::before, .call-avatar-wrapper::after {
+            content: ''; position: absolute; top: -6px; left: -6px; right: -6px; bottom: -6px;
+            border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); animation: ripple 2s infinite ease-out;
+        }
+        .call-avatar-wrapper::after { animation-delay: 1s; }
+        @keyframes ripple { 0% { transform: scale(0.9); opacity: 1; } 100% { transform: scale(1.3); opacity: 0; } }
+        
+        .call-avatar { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,0.5); background: #fff; z-index: 2; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+
+        .call-name { font-size: 1.5rem; font-weight: bold; color: #fff; margin-bottom: 8px; letter-spacing: 1px; text-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+        .call-status { font-size: 0.85rem; color: rgba(255,255,255,0.9); font-weight: 300; letter-spacing: 1px; display: flex; align-items: center; gap: 4px; }
+        .call-status::before { content: ''; width: 6px; height: 6px; background: #fff; border-radius: 50%; opacity: 0.8; animation: pulse-dot 1.5s infinite alternate; }
+        @keyframes pulse-dot { 0% { opacity: 0.3; } 100% { opacity: 1; } }
+
+        .call-actions { display: flex; gap: 40px; margin-top: 30px; }
+        .call-btn-group { display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; }
+        
+        .call-action-btn { 
+            width: 54px; height: 54px; border-radius: 50%; border: none; 
+            display: flex; justify-content: center; align-items: center; 
+            cursor: pointer; color: white; transition: transform 0.2s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .call-action-btn:active { transform: scale(0.9); }
+        
+        .btn-reject { background: #ff3b30; }
+        .btn-reject svg { width: 24px; height: 24px; fill: white; }
+        .btn-accept { background: #34c759; }
+        .btn-accept svg { width: 24px; height: 24px; fill: white; }
+        
+        .btn-label { color: #fff; font-size: 0.8rem; opacity: 0.9; letter-spacing: 1px; }
+
+        /* ================= 灵动岛悬浮窗样式 (极限小) ================= */
+        .call-screen.minimized {
+            background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none;
+            width: auto; height: auto; top: 40px; left: 50%;
+            transform: translateX(-50%);
+            pointer-events: none; 
+        }
+        
+        .call-screen.minimized .call-card {
+            width: auto;
+            min-width: 130px; 
+            height: 34px;     
+            padding: 0 8px 0 4px;
+            border-radius: 20px;
+            background: #0f1822; 
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-start;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.05);
+            pointer-events: auto; 
+            cursor: pointer;
+            gap: 6px; 
+        }
+        
+        .call-screen.minimized .call-avatar-wrapper::before, 
+        .call-screen.minimized .call-avatar-wrapper::after { display: none; }
+        
+        .call-screen.minimized .call-avatar-wrapper {
+            width: 24px; 
+            height: 24px; 
+            margin-bottom: 0;
+            flex-shrink: 0;
+        }
+        
+        .call-screen.minimized .call-avatar {
+            width: 24px; 
+            height: 24px; 
+            border: 1px solid #fff;
+        }
+        
+        .call-screen.minimized .call-name {
+            font-size: 0.7rem; 
+            color: #ffffff; 
+            margin-bottom: 0px; 
+            text-shadow: none;
+            text-align: left;
+        }
+        
+        .call-screen.minimized .call-status {
+            font-size: 0.5rem; 
+            color: #888;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 3px;
+        }
+        .call-screen.minimized .call-status::before {
+            content: '';
+            width: 4px; 
+            height: 4px; 
+            background: #34c759;
+            border-radius: 50%;
+            animation: pulse-dot 1.5s infinite alternate;
+        }
+        
+        .call-screen.minimized .call-info-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            flex-grow: 1;
+            align-items: flex-start;
+        }
+
+        .call-screen.minimized .call-actions {
+            margin-top: 0; 
+            gap: 0;
+            flex-shrink: 0;
+        }
+        
+        .call-screen.minimized .call-action-btn {
+            width: 22px; 
+            height: 22px; 
+            box-shadow: none;
+        }
+        
+        .call-screen.minimized .call-action-btn svg {
+            width: 10px; 
+            height: 10px;
+        }
+        
+        .call-screen.minimized .btn-label { display: none; }
+
+        /* ================= 独立全屏页面 ================= */
+        .full-page { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-color); background-size: cover; background-position: center; z-index: 500; display: none; flex-direction: column; animation: slideIn 0.3s forwards; }
         .full-page.active { display: flex; }
-        .page-header { padding: 8px 10px; display: flex; align-items: center; background: rgba(255,255,255,0.8); border-bottom: 1px solid rgba(0,0,0,0.05); flex-shrink: 0; }
-        .back-btn { background: none; border: none; font-size: 1.1rem; margin-right: 8px; cursor: pointer; }
-        .page-title { font-size: 1rem; font-weight: 600; }
-        .page-content { flex: 1; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 8px; }
+        @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+        .page-header { padding: 10px 12px; display: flex; align-items: center; background: rgba(255,255,255,0.5); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.2); flex-shrink: 0; }
+        .back-btn { background: none; border: none; font-size: 1.2rem; margin-right: 8px; cursor: pointer; color: var(--text-color); }
+        .page-title { font-size: 1.1rem; font-weight: 600; }
+        .page-content { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 10px; }
 
-        /* 网格设置 */
-        .grid-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
-        .grid-item { background: rgba(255,255,255,0.9); border-radius: 10px; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-shadow: var(--box-shadow); cursor: pointer; }
-        .grid-item .icon { font-size: 1.1rem; }
-        .grid-item .text { font-size: 0.75rem; font-weight: 500; color: #333; }
-
-        /* 列表、卡片、设置组 */
-        .list-item { background: rgba(255,255,255,0.85); border-radius: 8px; padding: 8px 10px; box-shadow: var(--box-shadow); display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; margin-bottom: 6px;}
+        /* 列表 & 卡片 */
+        .list-item { background: rgba(255,255,255,0.85); border-radius: 8px; padding: 10px 12px; box-shadow: var(--box-shadow); display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; margin-bottom: 8px;}
         .list-item .delete-btn { color: #ff4d4f; background: none; border: none; cursor: pointer; font-size: 0.8rem; }
-        .setting-group { background: rgba(255,255,255,0.8); border-radius: 10px; padding: 10px; margin-bottom: 8px; }
-        .setting-item { margin-bottom: 8px; }
-        .setting-item label { display: block; font-size: 0.8rem; margin-bottom: 4px; font-weight: 600; }
-        .setting-item input[type="text"], .setting-item select, .setting-item input[type="number"] { width: 100%; padding: 6px; border: 1px solid rgba(0,0,0,0.1); border-radius: 6px; font-size: 0.8rem; }
-        .btn { padding: 6px 10px; border-radius: 6px; background: rgba(255,255,255,0.9); cursor: pointer; font-size: 0.8rem; border: 1px solid rgba(0,0,0,0.1); width: 100%; margin-bottom: 6px; text-align: center; }
-        .btn-primary { background: #b8a9a6; color: white; border: none; }
-        .btn-danger { background: #ffcccc; color: #a00; border: none; font-weight: bold; }
+        .letter-card { background: rgba(255,255,255,0.85); border-radius: 10px; padding: 12px; box-shadow: var(--box-shadow); border-left: 3px solid #d4c5c0; display: flex; flex-direction: column; gap: 6px; }
+        .letter-date { font-size: 0.7rem; opacity: 0.6; text-align: right; }
+        .letter-text { font-size: 0.9rem; line-height: 1.5; white-space: pre-wrap; }
 
         /* 朋友圈 */
-        .moment-card { background: rgba(255,255,255,0.9); border-radius: 10px; padding: 10px; box-shadow: var(--box-shadow); display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
-        .moment-header { display: flex; align-items: center; gap: 6px; }
-        .moment-avatar { width: 30px; height: 30px; border-radius: 6px; object-fit: cover; }
-        .moment-content { font-size: 0.85rem; line-height: 1.4; }
-        .moment-actions { display: flex; gap: 10px; font-size: 0.75rem; color: #666; margin-top: 3px; }
-        .add-area { display: flex; flex-direction: column; gap: 6px; background: rgba(255,255,255,0.8); padding: 10px; border-radius: 8px; margin-bottom: 8px;}
-        .add-area textarea, .add-area input { width: 100%; padding: 6px; border: 1px solid #ccc; border-radius: 6px; font-size: 0.85rem; }
+        .moment-card { background: rgba(255,255,255,0.9); border-radius: 10px; padding: 12px; box-shadow: var(--box-shadow); display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+        .moment-header { display: flex; align-items: center; gap: 8px; }
+        .moment-avatar { width: 32px; height: 32px; border-radius: 6px; object-fit: cover; }
+        
+        .moment-user-info { display: flex; flex-direction: column; justify-content: center; gap: 2px; }
+        .moment-name { font-weight: 600; font-size: 0.9rem; }
+        .moment-time { font-size: 0.65rem; color: #888; }
 
-        /* 弹窗 */
-        .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 12000; display: none; align-items: center; justify-content: center; padding: 15px; }
-        .modal.show { display: flex; }
-        .modal-box { background: #fff; border-radius: 12px; padding: 12px; width: 100%; max-width: 280px; text-align: center; }
-        .toast { position: fixed; top: 10px; left: 50%; transform: translateX(-50%) translateY(-10px); background: rgba(0,0,0,0.8); color: white; padding: 6px 12px; border-radius: 15px; font-size: 0.75rem; opacity: 0; transition: all 0.3s; z-index: 10000; pointer-events: none; }
+        .moment-content { font-size: 0.9rem; line-height: 1.5; margin: 4px 0; }
+        .moment-img { max-width: 120px; max-height: 120px; border-radius: 6px; margin-top: 4px; }
+        .moment-actions { display: flex; gap: 12px; font-size: 0.8rem; color: #666; margin-top: 4px; }
+        .moment-actions span { cursor: pointer; display: flex; align-items: center; gap: 3px; }
+        .moment-interactions { background: rgba(0,0,0,0.04); padding: 8px; border-radius: 6px; font-size: 0.8rem; margin-top: 4px; display: flex; flex-direction: column; gap: 4px;}
+        .interaction-line { display: flex; gap: 4px; }
+        .interaction-name { color: #7b8d9a; font-weight: 600; }
+        .comment-line { align-items: flex-start; }
+        .comment-line > span:first-child { flex: 1; line-height: 1.4; word-break: break-word; }
+        .reply-btn { flex-shrink: 0; font-size: 0.7rem; color: #9b8a97; cursor: pointer; padding-left: 6px; }
+        .reply-btn:active { opacity: 0.6; }
+
+        .add-area { display: flex; flex-direction: column; gap: 8px; background: rgba(255,255,255,0.8); padding: 12px; border-radius: 10px; margin-bottom: 10px;}
+        .add-area input[type="text"], .add-area textarea { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 6px; resize: none; font-family: inherit; font-size: 0.9rem;}
+
+        /* 设置 */
+        .setting-group { background: rgba(255,255,255,0.8); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+        .setting-item { margin-bottom: 12px; }
+        .setting-item:last-child { margin-bottom: 0; }
+        .setting-item label { display: block; font-size: 0.9rem; margin-bottom: 6px; font-weight: 600; }
+        .setting-item input[type="text"], .setting-item input[type="color"], .setting-item input[type="range"], .setting-item select { width: 100%; padding: 8px; border: 1px solid rgba(0,0,0,0.1); border-radius: 6px; background: rgba(255,255,255,0.9); font-family: inherit; font-size: 0.85rem; }
+        .btn { padding: 8px 12px; border: none; border-radius: 6px; background: rgba(255,255,255,0.9); cursor: pointer; font-size: 0.9rem; border: 1px solid rgba(0,0,0,0.1); font-family: inherit;}
+        .btn-primary { background: #b8a9a6; color: white; border: none; }
+
+        /* 微信横幅 */
+        .banner-notification { position: fixed; top: -120px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 340px; background: rgba(30, 30, 30, 0.9); backdrop-filter: blur(10px); border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; z-index: 10000; transition: top 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 8px 25px rgba(0,0,0,0.3); cursor: pointer; }
+        .banner-notification.show { top: 15px; }
+        .banner-icon { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+        .banner-content { flex: 1; display: flex; flex-direction: column; color: white; overflow: hidden;}
+        .banner-title { font-size: 0.9rem; font-weight: 500; margin-bottom: 2px; }
+        .banner-text { font-size: 0.8rem; opacity: 0.8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        /* 存字卡确认弹窗 */
+        .confirm-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.35); backdrop-filter: blur(3px); z-index: 12000; display: none; align-items: center; justify-content: center; padding: 20px; }
+        .confirm-modal.show { display: flex; animation: fadeIn 0.2s; }
+        .confirm-box { background: rgba(255,255,255,0.98); border-radius: 12px; padding: 16px; width: 100%; max-width: 280px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); animation: popIn 0.25s; }
+        .confirm-title { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
+        .confirm-text { font-size: 0.9rem; line-height: 1.4; color: #5a504c; background: rgba(0,0,0,0.04); padding: 8px; border-radius: 6px; margin-bottom: 12px; word-break: break-word; max-height: 120px; overflow-y: auto; }
+        .confirm-actions { display: flex; gap: 8px; }
+        .confirm-actions .btn { flex: 1; padding: 8px; text-align: center; font-weight: 500; font-size: 0.9rem; }
+
+        .toast { position: fixed; top: 15px; left: 50%; transform: translateX(-50%) translateY(-20px); background: rgba(0,0,0,0.8); color: white; padding: 8px 16px; border-radius: 16px; font-size: 0.9rem; opacity: 0; transition: all 0.3s ease; z-index: 9999; pointer-events: none; }
         .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     </style>
 </head>
 <body>
 
-    <!-- 侧边栏 -->
-    <div class="drawer-overlay" id="drawer-overlay"></div>
-    <div class="drawer" id="drawer">
-        <div class="drawer-profile" onclick="openSettingsPanel()">
-            <img src="" id="drawer-user-avatar" class="drawer-avatar">
-            <div class="drawer-info">
-                <h3 id="drawer-user-name">我</h3>
-                <p>点击进入设置</p>
-            </div>
-        </div>
-        <div class="drawer-menu">
-            <div class="menu-item" onclick="openSettingsPanel()"><span class="icon">⚙️</span> 偏好设置</div>
+    <div class="banner-notification" id="banner" onclick="handleBannerClick()">
+        <img src="" id="banner-avatar" class="banner-icon" alt="">
+        <div class="banner-content">
+            <div class="banner-title" id="banner-title">Ta</div>
+            <div class="banner-text" id="banner-text">发来一条消息</div>
         </div>
     </div>
 
-    <!-- 顶部导航 -->
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+
+    <div class="drawer" id="drawer">
+        <div class="drawer-profile" onclick="openFullPage('page-settings')">
+            <img src="" id="drawer-user-avatar" class="drawer-avatar" alt="">
+            <div class="drawer-info">
+                <h3 id="drawer-user-name">我的昵称</h3>
+                <p id="drawer-user-status">点击修改资料</p>
+            </div>
+        </div>
+        <div class="drawer-menu">
+            <div class="menu-item" onclick="openFullPage('page-cards')"><span class="icon">📇</span> 字卡管理</div>
+            <div class="menu-item" onclick="openFullPage('page-letters')"><span class="icon">✉️</span> 专属信箱<div class="red-dot" id="letter-dot"></div></div>
+            <div class="menu-item" onclick="openFullPage('page-moments')"><span class="icon">🌌</span> 灵魂动态</div>
+            <div class="menu-item" onclick="openFullPage('page-settings')"><span class="icon">⚙️</span> 偏好设置</div>
+        </div>
+    </div>
+
     <header>
         <div class="header-left" onclick="toggleDrawer()">
-            <img src="" id="main-ta-avatar" class="header-avatar">
+            <img src="" id="main-ta-avatar" class="header-avatar" alt="">
             <div class="header-user-info">
                 <div class="header-name" id="main-ta-name">家彻</div>
                 <div class="header-status" id="main-ta-status">在线</div>
@@ -183,25 +444,25 @@
         </div>
         
         <div class="header-actions">
-            <div class="top-action-btn" onclick="openMomentsPage()" title="灵魂动态">🌌</div>
-            <div class="top-action-btn" onclick="openCardsPage()" title="字卡管理">📇</div>
-            <div class="top-action-btn" onclick="openSettingsPanel()" title="设置中心">⚙️</div>
+            <div class="top-action-btn" onclick="openFullPage('page-letters')" title="专属信箱">✉️</div>
+            <div class="top-action-btn" onclick="openFullPage('page-moments')" title="灵魂动态">🌌</div>
+            <div class="top-action-btn" onclick="openFullPage('page-settings')" title="设置">⚙️</div>
         </div>
 
-        <div class="header-right" onclick="openMyProfile()">
+        <div class="header-right" onclick="openFullPage('page-settings')">
             <div class="header-user-info">
                 <div class="header-name" id="main-my-name">我</div>
                 <div class="header-status" id="main-my-status">在线</div>
             </div>
-            <img src="" id="main-my-avatar" class="header-avatar">
+            <img src="" id="main-my-avatar" class="header-avatar" alt="">
         </div>
     </header>
 
-    <!-- 主聊天区 -->
     <main>
         <div class="page active" id="page-chat">
             <div id="chat-container">
-                <div class="typing-indicator" id="typing-indicator" style="display:none; align-self:flex-start; padding:4px 8px; background:rgba(255,255,255,0.6); border-radius:10px; font-size:0.65rem;">
+                <div class="typing-indicator" id="typing-indicator">
+                    <div class="typing-dots"><span></span><span></span><span></span></div>
                     <span>对方正在输入中...</span>
                 </div>
             </div>
@@ -211,169 +472,70 @@
                     <span id="my-quote-text">引用内容...</span>
                     <button onclick="cancelMyQuote()">✕</button>
                 </div>
+
                 <div class="emoji-panel" id="emoji-panel"></div>
+
                 <div class="input-area">
                     <div class="action-group">
-                        <button class="icon-btn" id="emoji-btn">😀</button>
-                        <button class="icon-btn" id="pat-btn">👋</button>
-                        <button class="icon-btn" id="call-ta-btn" style="background: #e8f0fe; color: #1a73e8;">📞</button>
+                        <button class="icon-btn" id="emoji-btn" title="表情" style="font-size: 1rem; padding-bottom: 1px;">😀</button>
+                        <button class="icon-btn" id="pat-btn" title="拍一拍" style="font-size: 1rem;">👋</button>
+                        <button class="icon-btn" id="call-ta-btn" style="background: #e8f0fe; color: #1a73e8; font-size: 1rem;" title="语音通话">📞</button>
                     </div>
+
                     <div class="input-box"><textarea id="user-input" rows="1" placeholder="长按气泡引用..."></textarea></div>
-                    <button class="icon-btn" id="send-btn"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+
+                    <button class="icon-btn" id="send-btn"><svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:currentColor;"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
                 </div>
             </div>
         </div>
     </main>
 
-    <!-- 悬浮通话小窗 -->
-    <div class="call-float" id="call-float">
-        <img src="" id="call-float-avatar">
-        <div class="call-float-info">
-            <div class="call-float-name" id="call-float-name">Ta</div>
-            <div class="call-float-timer" id="call-float-timer">00:00</div>
-        </div>
-        <div class="call-float-btn" onclick="askEndCall()">
-            <svg viewBox="0 0 24 24"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08c-.18-.17-.29-.42-.29-.7 0-.28.11-.53.29-.71C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.18.18.29.43.29.71 0 .28-.11.53-.29.7l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28-.79-.74-1.69-1.36-2.67-1.85-.33-.16-.56-.5-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg>
-        </div>
-    </div>
-
-    <!-- 全屏设置页 -->
-    <div class="full-page" id="page-settings">
-        <div class="page-header"><button class="back-btn" onclick="closePage('page-settings')">←</button><div class="page-title">设置中心</div></div>
-        <div class="page-content">
-            <div class="grid-container">
-                <div class="grid-item" onclick="openProfilePage('ta')"><div class="icon">🐲</div><div class="text">彻的资料</div></div>
-                <div class="grid-item" onclick="openProfilePage('me')"><div class="icon">猫</div><div class="text">咪的资料</div></div>
-                <div class="grid-item" onclick="openStatusPage()"><div class="icon">💭</div><div class="text">彻的状态库</div></div>
-                <div class="grid-item" onclick="openCardsPage()"><div class="icon">📇</div><div class="text">字卡管理</div></div>
-                <div class="grid-item" onclick="openEmojiPage()"><div class="icon">😀</div><div class="text">表情包管理</div></div>
-                <div class="grid-item" onclick="openPatPage()"><div class="icon">👋</div><div class="text">拍一拍动作</div></div>
-                <div class="grid-item" onclick="openDataPage()"><div class="icon">💾</div><div class="text">数据管理</div></div>
-                <div class="grid-item" onclick="openProbPage()"><div class="icon">⚙️</div><div class="text">偏好设置</div></div>
+    <!-- 全新悬浮/全屏通话界面 -->
+    <div class="call-screen" id="call-screen">
+        <div class="call-card" id="call-card-drag">
+            <div class="call-avatar-wrapper">
+                <img class="call-avatar" id="call-avatar-img" src="" alt="">
+            </div>
+            <div class="call-info-text">
+                <div class="call-name" id="call-name-display">Ta</div>
+                <div class="call-status" id="call-status-text">邀请您进行视频通话</div>
+            </div>
+            <div class="call-actions" id="call-action-area">
+                <!-- 按钮通过 JS 动态注入 -->
             </div>
         </div>
     </div>
 
-    <div class="full-page" id="page-profile">
-        <div class="page-header"><button class="back-btn" onclick="closePage('page-profile')">←</button><div class="page-title" id="profile-title">资料</div></div>
-        <div class="page-content" id="profile-content"></div>
-    </div>
-
-    <div class="full-page" id="page-status">
-        <div class="page-header"><button class="back-btn" onclick="closePage('page-status')">←</button><div class="page-title">Ta的状态库</div></div>
-        <div class="page-content">
-            <textarea id="new-status-input" rows="4" placeholder="一行代表一个状态，如：&#10;在线&#10;忙线中&#10;在公司摸鱼" style="width:100%; padding:8px; border-radius:6px; border:1px solid #ddd; margin-bottom:8px; font-size:0.8rem;"></textarea>
-            <button class="btn btn-primary" onclick="addStatus()">批量添加</button>
-            <div id="status-list" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;"></div>
-        </div>
-    </div>
-
+    <!-- 字卡管理 -->
     <div class="full-page" id="page-cards">
-        <div class="page-header"><button class="back-btn" onclick="closePage('page-cards')">←</button><div class="page-title">字卡管理</div></div>
+        <div class="page-header"><button class="back-btn" onclick="closeFullPage('page-cards')">←</button><div class="page-title">字卡管理</div></div>
         <div class="page-content">
-            <textarea id="new-card-input" rows="4" placeholder="一行代表一张字卡..." style="width:100%; padding:8px; border-radius:6px; border:1px solid #ccc; margin-bottom:8px; font-size:0.8rem;"></textarea>
-            <div style="display:flex; gap:6px; margin-bottom:6px;">
-                <button class="btn btn-primary" onclick="addCards()" style="flex:1;">批量添加</button>
-                <button class="btn" onclick="dedupeCards()" style="flex:1;">一键去重</button>
-            </div>
-            <button class="btn" onclick="exportCards()">导出字卡</button>
-            <button class="btn" onclick="document.getElementById('import-card-file').click()">导入字卡</button>
-            <input type="file" id="import-card-file" style="display:none;" onchange="importCards(event)" accept=".txt">
-            <div id="cards-list" style="margin-top:12px;"></div>
-        </div>
-    </div>
-
-    <div class="full-page" id="page-emoji">
-        <div class="page-header"><button class="back-btn" onclick="closePage('page-emoji')">←</button><div class="page-title">表情包管理</div></div>
-        <div class="page-content">
-            <div class="setting-group">
-                <h3>我的专属表情包</h3>
-                <div style="display:flex; gap:6px; margin:8px 0;">
-                    <input type="text" id="new-emoji-me-text" placeholder="输入文字" style="flex:1;">
-                    <button class="btn" onclick="addEmojiText('me')">添加</button>
-                    <button class="btn" onclick="document.getElementById('emoji-file-me').click()">传图</button>
-                    <input type="file" id="emoji-file-me" accept="image/*" multiple style="display:none;" onchange="handleMultiEmojiUpload('me', this)">
+            <div class="add-area">
+                <textarea id="new-card-input" rows="3" placeholder="一行代表一张字卡..."></textarea>
+                <div style="display:flex; gap:6px;">
+                    <button class="btn btn-primary" onclick="addCards()" style="flex:1;">批量添加</button>
+                    <button class="btn" onclick="dedupeCards()" style="flex:1;">一键去重</button>
                 </div>
-                <div id="emoji-list-me" style="display:grid; grid-template-columns: repeat(4, 1fr); gap:6px;"></div>
             </div>
-            <div class="setting-group">
-                <h3>Ta的专属表情包</h3>
-                <div style="display:flex; gap:6px; margin:8px 0;">
-                    <input type="text" id="new-emoji-ta-text" placeholder="输入文字" style="flex:1;">
-                    <button class="btn" onclick="addEmojiText('ta')">添加</button>
-                    <button class="btn" onclick="document.getElementById('emoji-file-ta').click()">传图</button>
-                    <input type="file" id="emoji-file-ta" accept="image/*" multiple style="display:none;" onchange="handleMultiEmojiUpload('ta', this)">
-                </div>
-                <div id="emoji-list-ta" style="display:grid; grid-template-columns: repeat(4, 1fr); gap:6px;"></div>
-            </div>
+            <div id="cards-list"></div>
         </div>
     </div>
 
-    <div class="full-page" id="page-pat">
-        <div class="page-header"><button class="back-btn" onclick="closePage('page-pat')">←</button><div class="page-title">拍一拍动作</div></div>
+    <!-- 信箱 -->
+    <div class="full-page" id="page-letters">
+        <div class="page-header"><button class="back-btn" onclick="closeFullPage('page-letters')">←</button><div class="page-title">专属信箱</div></div>
         <div class="page-content">
-            <textarea id="new-pat-action-input" rows="3" placeholder="一行代表一个动作，如：&#10;揉了揉&#10;亲了亲&#10;抱了抱" style="width:100%; padding:8px; border-radius:6px; border:1px solid #ddd; margin-bottom:8px; font-size:0.8rem;"></textarea>
-            <button class="btn btn-primary" onclick="addPatAction()">批量添加</button>
-            <div id="pat-action-list" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;"></div>
+            <div class="add-area" style="flex-direction:row;">
+                <textarea id="my-letter-input" placeholder="写一封信给Ta..." rows="2" style="flex:1;"></textarea>
+                <button class="btn btn-primary" onclick="sendMyLetter()" style="margin-left:6px;">寄出</button>
+            </div>
+            <div id="letters-list" style="display:flex; flex-direction:column; gap:8px;"></div>
         </div>
     </div>
 
-    <div class="full-page" id="page-data">
-        <div class="page-header"><button class="back-btn" onclick="closePage('page-data')">←</button><div class="page-title">数据管理</div></div>
-        <div class="page-content">
-            <button class="btn btn-primary" onclick="exportData()">📤 导出全部数据</button>
-            <button class="btn btn-primary" onclick="document.getElementById('import-data-file').click()">📥 导入恢复</button>
-            <input type="file" id="import-data-file" style="display:none;" onchange="importData(event)" accept=".json">
-            <button class="btn btn-danger" onclick="clearChat()">🗑️ 清空聊天记录</button>
-            <button class="btn btn-danger" onclick="resetAll()">⚠️ 重置所有数据</button>
-        </div>
-    </div>
-
-    <div class="full-page" id="page-prob">
-        <div class="page-header"><button class="back-btn" onclick="closePage('page-prob')">←</button><div class="page-title">偏好设置</div></div>
-        <div class="page-content">
-            <div class="setting-group">
-                <h3>对话与回复逻辑</h3>
-                <div class="setting-item">
-                    <label>回复速度</label>
-                    <select id="set-speed" onchange="updateSpeed(this.value)">
-                        <option value="fast">秒回 (0.5秒)</option>
-                        <option value="normal">正常 (1-2秒)</option>
-                        <option value="slow">深思熟虑 (2-5分钟)</option>
-                        <option value="very_slow">极度深思 (5-8分钟)</option>
-                    </select>
-                </div>
-                <div class="setting-item"><label>最多回复句数: <span id="val-msgCount">1</span> 句</label><input type="range" id="prob-msgCount" min="1" max="5" value="1" oninput="updateProb('msgCount', this.value)"></div>
-                <div class="setting-item"><label>最多拼字卡句数: <span id="val-spliceSent">3</span> 句</label><input type="range" id="prob-spliceSent" min="2" max="6" value="3" oninput="updateProb('spliceSent', this.value)"></div>
-                <div class="setting-item"><label>引用历史消息概率: <span id="val-quote">30</span>%</label><input type="range" id="prob-quote" min="0" max="100" value="30" oninput="updateProb('quote', this.value)"></div>
-                <div class="setting-item"><label>拼字卡概率: <span id="val-splice">40</span>%</label><input type="range" id="prob-splice" min="0" max="100" value="40" oninput="updateProb('splice', this.value)"></div>
-                <div class="setting-item"><label>主动发消息概率: <span id="val-proactiveMsg">10</span>%</label><input type="range" id="prob-proactiveMsg" min="0" max="100" value="10" oninput="updateProb('proactiveMsg', this.value)"></div>
-                <div class="setting-item"><label>保存你的话为字卡: <span id="val-saveMsg">30</span>%</label><input type="range" id="prob-saveMsg" min="0" max="100" value="30" oninput="updateProb('saveMsg', this.value)"></div>
-            </div>
-            <div class="setting-group">
-                <h3>拍一拍概率 (%)</h3>
-                <div class="setting-item"><label>Ta主动拍你概率: <span id="val-patTaProb">20</span>%</label><input type="range" id="prob-patTaProb" min="0" max="100" value="20" oninput="updateProb('patTaProb', this.value)"></div>
-            </div>
-            <div class="setting-group">
-                <h3>特殊事件概率 (%)</h3>
-                <div class="setting-item"><label>接通电话: <span id="val-call">50</span>%</label><input type="range" id="prob-call" min="0" max="100" value="50" oninput="updateProb('call', this.value)"></div>
-                <div class="setting-item"><label>对方主动挂断概率: <span id="val-patHangup">30</span>%</label><input type="range" id="prob-patHangup" min="0" max="100" value="30" oninput="updateProb('patHangup', this.value)"></div>
-                <div class="setting-item"><label>Ta随机改状态概率: <span id="val-statusChange">15</span>%</label><input type="range" id="prob-statusChange" min="0" max="100" value="15" oninput="updateProb('statusChange', this.value)"></div>
-                <div class="setting-item"><label>主动打电话: <span id="val-callin">10</span>%</label><input type="range" id="prob-callin" min="0" max="100" value="10" oninput="updateProb('callin', this.value)"></div>
-                <div class="setting-item"><label>主动发朋友圈: <span id="val-momentPost">20</span>%</label><input type="range" id="prob-momentPost" min="0" max="100" value="20" oninput="updateProb('momentPost', this.value)"></div>
-                <div class="setting-item"><label>Ta对我动态的互动概率: <span id="val-moment">80</span>%</label><input type="range" id="prob-moment" min="0" max="100" value="80" oninput="updateProb('moment', this.value)"></div>
-                <div class="setting-item"><label>Ta回复我评论的概率: <span id="val-momentReply">80</span>%</label><input type="range" id="prob-momentReply" min="0" max="100" value="80" oninput="updateProb('momentReply', this.value)"></div>
-            </div>
-            <div class="setting-group">
-                <h3>背景设置</h3>
-                <div class="setting-item"><label>背景图片</label><input type="file" accept="image/*" onchange="uploadBg(event)" style="background:transparent; padding:0; border:none;"></div>
-            </div>
-            <button class="btn btn-danger" onclick="resetSettings()" style="width:100%; padding:8px;">恢复默认</button>
-        </div>
-    </div>
-
+    <!-- 朋友圈 -->
     <div class="full-page" id="page-moments">
-        <div class="page-header"><button class="back-btn" onclick="closePage('page-moments')">←</button><div class="page-title">灵魂动态</div></div>
+        <div class="page-header"><button class="back-btn" onclick="closeFullPage('page-moments')">←</button><div class="page-title">灵魂动态</div></div>
         <div class="page-content">
             <div class="add-area">
                 <textarea id="my-moment-input" placeholder="记录此刻..." rows="2"></textarea>
@@ -387,24 +549,115 @@
         </div>
     </div>
 
-    <div class="modal" id="confirm-modal">
-        <div class="modal-box">
-            <div class="page-title" id="confirm-title" style="margin-bottom:10px;">提示</div>
-            <div id="confirm-text" style="font-size:0.8rem; margin-bottom:12px; color:#555;"></div>
-            <div style="display:flex; gap:6px;">
-                <button class="btn" onclick="closeModal()" style="background:#eee;">取消</button>
-                <button class="btn btn-primary" onclick="confirmModalAction()">确定</button>
+    <!-- 偏好设置 -->
+    <div class="full-page" id="page-settings">
+        <div class="page-header"><button class="back-btn" onclick="closeFullPage('page-settings')">←</button><div class="page-title">偏好设置</div></div>
+        <div class="page-content">
+            <div class="setting-group">
+                <h3 style="font-size:1rem; margin-bottom:8px; opacity:0.8;">基础资料</h3>
+                <div class="setting-item"><label>Ta的名字</label><input type="text" id="set-ta-name" onchange="updateTaName(this.value)"></div>
+                <div class="setting-item"><label>Ta的头像</label><input type="file" accept="image/*" onchange="uploadAvatar('ta', event)" style="background:transparent; padding:0; border:none;"></div>
+                <div class="setting-item"><label>我的昵称</label><input type="text" id="set-user-name" onchange="updateUserName(this.value)"></div>
+                <div class="setting-item"><label>我的头像</label><input type="file" accept="image/*" onchange="uploadAvatar('user', event)" style="background:transparent; padding:0; border:none;"></div>
             </div>
+
+            <div class="setting-group">
+                <h3 style="font-size:1rem; margin-bottom:8px; opacity:0.8;">状态</h3>
+                <div class="setting-item"><label>我的状态</label><input type="text" id="set-my-status" oninput="updateMyStatus(this.value)" placeholder="如：在线、发呆中"></div>
+                <h3 style="font-size:1rem; margin:12px 0 8px; opacity:0.8;">Ta的状态库</h3>
+                <div style="display:flex; gap:6px; margin-bottom:6px;">
+                    <input type="text" id="new-status-input" placeholder="如：在公司摸鱼" style="flex:1;">
+                    <button class="btn" onclick="addStatus()">添加</button>
+                </div>
+                <div id="status-list" style="display:flex; flex-wrap:wrap; gap:4px;"></div>
+                <p style="font-size:0.7rem; opacity:0.55; margin-top:6px;">Ta 会从这些状态里随机挑一条换上</p>
+            </div>
+
+            <div class="setting-group">
+                <h3 style="font-size:1rem; margin-bottom:8px; opacity:0.8;">拍一拍动作库</h3>
+                <div style="display:flex; gap:6px; margin-bottom:6px;">
+                    <input type="text" id="new-pat-action-input" placeholder="如：揉了揉" style="flex:1;">
+                    <button class="btn" onclick="addPatAction()">添加</button>
+                </div>
+                <div id="pat-action-list" style="display:flex; flex-wrap:wrap; gap:4px;"></div>
+                <p style="font-size:0.7rem; opacity:0.55; margin-top:6px;">效果：「我」+ 动作 + 「Ta」</p>
+            </div>
+
+            <div class="setting-group">
+                <h3 style="font-size:1rem; margin-bottom:8px; opacity:0.8;">我的专属表情包</h3>
+                <div style="display:flex; gap:6px; margin-bottom:6px;">
+                    <input type="text" id="new-emoji-me-text" placeholder="输入文字" style="flex:1;">
+                    <button class="btn" onclick="addEmoji('me', 'text')">添加</button>
+                    <button class="btn" style="text-align:center; margin:0; background:#eee;" onclick="document.getElementById('emoji-file-me').click()">传图</button>
+                    <input type="file" id="emoji-file-me" accept="image/*" multiple style="display:none;" onchange="handleMultiEmojiUpload('me', this)">
+                </div>
+                <div id="emoji-list-me" style="display:grid; grid-template-columns: repeat(4, 1fr); gap:6px;"></div>
+            </div>
+
+            <div class="setting-group">
+                <h3 style="font-size:1rem; margin-bottom:8px; opacity:0.8;">Ta的专属表情包</h3>
+                <div style="display:flex; gap:6px; margin-bottom:6px;">
+                    <input type="text" id="new-emoji-ta-text" placeholder="输入文字" style="flex:1;">
+                    <button class="btn" onclick="addEmoji('ta', 'text')">添加</button>
+                    <button class="btn" style="text-align:center; margin:0; background:#eee;" onclick="document.getElementById('emoji-file-ta').click()">传图</button>
+                    <input type="file" id="emoji-file-ta" accept="image/*" multiple style="display:none;" onchange="handleMultiEmojiUpload('ta', this)">
+                </div>
+                <div id="emoji-list-ta" style="display:grid; grid-template-columns: repeat(4, 1fr); gap:6px;"></div>
+            </div>
+
+            <div class="setting-group">
+                <h3 style="font-size:1rem; margin-bottom:8px; opacity:0.8;">对话与回复逻辑</h3>
+                <div class="setting-item">
+                    <label>回复速度</label>
+                    <select id="set-speed" onchange="updateSpeed(this.value)">
+                        <option value="fast">秒回 (0.5秒)</option>
+                        <option value="normal">正常 (1-2秒)</option>
+                        <option value="slow">深思熟虑 (2-5分钟)</option>
+                        <option value="very_slow">极度深思 (5-8分钟)</option>
+                    </select>
+                </div>
+                <div class="setting-item"><label>最多回复句数: <span id="val-msgCount">1</span> 句</label><input type="range" id="prob-msgCount" min="1" max="5" value="1" oninput="updateProb('msgCount', this.value)"></div>
+
+                <div class="setting-item"><label>最多拼字卡句数: <span id="val-spliceSent">3</span> 句</label><input type="range" id="prob-spliceSent" min="2" max="6" value="3" oninput="updateProb('spliceSent', this.value)"></div>
+
+                <div class="setting-item"><label>引用历史消息概率: <span id="val-quote">30</span>%</label><input type="range" id="prob-quote" min="0" max="100" value="30" oninput="updateProb('quote', this.value)"></div>
+                <div class="setting-item"><label>拼字卡概率: <span id="val-splice">40</span>%</label><input type="range" id="prob-splice" min="0" max="100" value="40" oninput="updateProb('splice', this.value)"></div>
+                <div class="setting-item"><label>主动发消息概率: <span id="val-proactiveMsg">10</span>%</label><input type="range" id="prob-proactiveMsg" min="0" max="100" value="10" oninput="updateProb('proactiveMsg', this.value)"></div>
+                <div class="setting-item"><label>保存你的话为字卡: <span id="val-saveMsg">30</span>%</label><input type="range" id="prob-saveMsg" min="0" max="100" value="30" oninput="updateProb('saveMsg', this.value)"></div>
+            </div>
+
+            <div class="setting-group">
+                <h3 style="font-size:1rem; margin-bottom:8px; opacity:0.8;">拍一拍概率 (%)</h3>
+                <div class="setting-item"><label>Ta主动拍你概率: <span id="val-patTaProb">20</span>%</label><input type="range" id="prob-patTaProb" min="0" max="100" value="20" oninput="updateProb('patTaProb', this.value)"></div>
+            </div>
+
+            <div class="setting-group">
+                <h3 style="font-size:1rem; margin-bottom:8px; opacity:0.8;">特殊事件概率 (%)</h3>
+                <div class="setting-item"><label>接通电话: <span id="val-call">50</span>%</label><input type="range" id="prob-call" min="0" max="100" value="50" oninput="updateProb('call', this.value)"></div>
+                <div class="setting-item"><label>对方主动挂断概率: <span id="val-patHangup">30</span>%</label><input type="range" id="prob-patHangup" min="0" max="100" value="30" oninput="updateProb('patHangup', this.value)"></div>
+                <div class="setting-item"><label>Ta随机改状态概率: <span id="val-statusChange">15</span>%</label><input type="range" id="prob-statusChange" min="0" max="100" value="15" oninput="updateProb('statusChange', this.value)"></div>
+                <div class="setting-item"><label>主动打电话: <span id="val-callin">10</span>%</label><input type="range" id="prob-callin" min="0" max="100" value="10" oninput="updateProb('callin', this.value)"></div>
+                <div class="setting-item"><label>主动写信概率: <span id="val-letter">20</span>%</label><input type="range" id="prob-letter" min="0" max="100" value="20" oninput="updateProb('letter', this.value)"></div>
+                <div class="setting-item"><label>主动发朋友圈: <span id="val-momentPost">20</span>%</label><input type="range" id="prob-momentPost" min="0" max="100" value="20" oninput="updateProb('momentPost', this.value)"></div>
+                <div class="setting-item"><label>Ta对我动态的互动概率: <span id="val-moment">80</span>%</label><input type="range" id="prob-moment" min="0" max="100" value="80" oninput="updateProb('moment', this.value)"></div>
+                <div class="setting-item"><label>Ta回复我评论的概率: <span id="val-momentReply">80</span>%</label><input type="range" id="prob-momentReply" min="0" max="100" value="80" oninput="updateProb('momentReply', this.value)"></div>
+            </div>
+
+            <div class="setting-group">
+                <h3 style="font-size:1rem; margin-bottom:8px; opacity:0.8;">背景设置</h3>
+                <div class="setting-item"><label>背景图片</label><input type="file" accept="image/*" onchange="uploadBg(event)" style="background:transparent; padding:0; border:none;"></div>
+            </div>
+            <button class="btn" onclick="resetSettings()" style="width:100%; padding:10px; background:#ffcccc; color:#a00; border:none; font-weight:bold; font-size:0.9rem;">恢复默认</button>
         </div>
     </div>
 
-    <div class="modal" id="call-keep-modal">
-        <div class="modal-box">
-            <div style="font-size:1.5rem; margin-bottom:8px;">📞</div>
-            <div style="font-size:1rem; font-weight:600; margin-bottom:15px; color:#333;" id="call-keep-text">不再陪陪我吗？这就走了...</div>
-            <div style="display:flex; gap:6px;">
-                <button class="btn" onclick="confirmEndCall()" style="background:#ff4d4f; color:white; border:none;">继续挂断</button>
-                <button class="btn btn-primary" onclick="cancelEndCall()">留下陪Ta</button>
+    <div class="confirm-modal" id="card-confirm">
+        <div class="confirm-box">
+            <div class="confirm-title" id="card-confirm-title">Ta 想把你的话存进字卡</div>
+            <div class="confirm-text" id="card-confirm-text"></div>
+            <div class="confirm-actions">
+                <button class="btn" onclick="resolveCardSave(false)">拒绝</button>
+                <button class="btn btn-primary" onclick="resolveCardSave(true)">同意</button>
             </div>
         </div>
     </div>
@@ -412,159 +665,335 @@
     <div class="toast" id="toast"></div>
 
     <script>
-        const DEFAULT_CARDS = ["怎么会呢，我的宇宙里，只有你这一颗星星。", "说过的情话，只对你一个人生效。", "别人是过客，你是归途。"];
-        const DEFAULT_EMOJIS_ME = ['😀','😃','😄','😁','😆','😅','😂','🤣','😊','😇'];
-        const DEFAULT_EMOJIS_TA = ['😀','😃','😄','😁','😆','😅','😂','🤣','😊','😇'];
-        const DEFAULT_PAT_ACTIONS = ["拍了拍", "亲了亲", "抱了抱"];
-        
-        let appData = JSON.parse(localStorage.getItem('soul_app_data_v10')) || {
+        // ================= 默认数据 =================
+        const DEFAULT_CARDS = ["怎么会呢，我的宇宙里，只有你这一颗星星。", "说过的情话，只对你一个人生效。", "别人是过客，你是归途。", "我的心很小，装下你，就再也装不下别人了。"];
+        const DEFAULT_EMOJIS_ME = ['😀','😃','😄','😁','😆','😅','😂','🤣','😊','😇','🙂','😉','😍','🥰','😘','😋','😜','🤪','😎','🥳'];
+        const DEFAULT_EMOJIS_TA = ['🌹','🌸','🌺','🌻','🌼','🌷','💐','💖','💘','💝','💟','❣️','💕','💞','💓','💗','💌','💋','👩‍❤️‍👨','💍'];
+        const DEFAULT_PAT_ACTIONS = ["拍了拍", "亲了亲", "抱了抱", "蹭了蹭"];
+        const DEFAULT_STATUS_LIST = ["在线", "忙线中", "发呆中", "在公司摸鱼", "刚睡醒", "想你了"];
+        const WEEK_NAMES = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+
+        let appData = JSON.parse(localStorage.getItem('soul_app_data')) || {
             cards: [...DEFAULT_CARDS],
-            chatHistory: [], moments: [],
+            chatHistory: [],
+            letters: [],
+            moments: [],
             emojis: { me: [...DEFAULT_EMOJIS_ME], ta: [...DEFAULT_EMOJIS_TA] },
+            patActions: [...DEFAULT_PAT_ACTIONS],
+            statusList: [...DEFAULT_STATUS_LIST],
             settings: {
-                taName: "家彻", taStatus: "在线", taAvatar: "https://api.dicebear.com/7.x/adventurer/svg?seed=Felix",
-                userName: "我", userAvatar: "https://api.dicebear.com/7.x/adventurer/svg?seed=User", userStatus: "在线",
-                statusList: ["在线", "忙线中", "发呆中", "在公司摸鱼", "刚睡醒", "想你了"],
-                patActions: [...DEFAULT_PAT_ACTIONS],
+                taName: "家彻",
+                taStatus: "在线",
+                taAvatar: "https://api.dicebear.com/7.x/adventurer/svg?seed=Felix",
+                userName: "我",
+                userAvatar: "https://api.dicebear.com/7.x/adventurer/svg?seed=User",
+                userStatus: "在线",
+                bgImage: "none",
                 speed: "normal",
-                probs: { msgCount: 1, spliceSent: 3, quote: 30, splice: 40, proactiveMsg: 10, saveMsg: 30, patTaProb: 20, call: 50, patHangup: 30, statusChange: 15, callin: 10, momentPost: 20, moment: 80, momentReply: 80 }
+                probs: {
+                    quote: 30, splice: 40, spliceSent: 3, msgCount: 1,
+                    call: 50, callin: 10, letter: 20,
+                    momentPost: 20, moment: 80, momentReply: 80,
+                    saveMsg: 30, proactiveMsg: 10,
+                    patTaProb: 20, patHangup: 30, statusChange: 15
+                }
             }
         };
 
-        if(!appData.moments) appData.moments = [];
-        if(!appData.settings.statusList) appData.settings.statusList = ["在线", "忙线中", "发呆中", "在公司摸鱼", "刚睡醒", "想你了"];
-        if(!appData.settings.patActions) appData.settings.patActions = [...DEFAULT_PAT_ACTIONS];
-        
-        let callTimerInterval = null;
-        let callSeconds = 0;
-        let currentMyQuote = null;
-        let currentMomentImg = null;
-        let pendingStatusAsk = null;
-        let isPleading = false;
-
-        function pad2(n) { return String(n).padStart(2, '0'); }
-        function timeLabel(ts) { const d = new Date(ts); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()); }
-        function dayLabel(ts) { const d = new Date(ts); const week = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六']; return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + week[d.getDay()]; }
-        function momentTimeLabel(ts) { const d = new Date(ts); return `${d.getMonth() + 1}月${d.getDate()}日 ${pad2(d.getHours())}:${pad2(d.getMinutes())}`; }
-        
-        function saveData() { 
-            try {
-                localStorage.setItem('soul_app_data_v10', JSON.stringify(appData)); 
-            } catch(e) {
-                const currentHistory = [...appData.chatHistory];
-                appData.chatHistory = appData.chatHistory.slice(-200);
-                try { localStorage.setItem('soul_app_data_v10', JSON.stringify(appData)); } catch(e2){}
-                appData.chatHistory = currentHistory;
-            }
-            updateUI(); 
+        // ================= 兼容旧数据 =================
+        if (!appData.cards) appData.cards = [...DEFAULT_CARDS];
+        if (!appData.letters) appData.letters = [];
+        if (!appData.moments) appData.moments = [];
+        if (!appData.emojis || !Array.isArray(appData.emojis.me)) {
+            appData.emojis = { me: [...DEFAULT_EMOJIS_ME], ta: [...DEFAULT_EMOJIS_TA] };
+        }
+        if (!appData.patActions || !Array.isArray(appData.patActions) || appData.patActions.length === 0) {
+            appData.patActions = [...DEFAULT_PAT_ACTIONS];
+        }
+        delete appData.pats;
+        if (!appData.statusList || !Array.isArray(appData.statusList) || appData.statusList.length === 0) {
+            appData.statusList = [...DEFAULT_STATUS_LIST];
         }
 
+        const P = appData.settings.probs;
+        if (P.statusChange === undefined) P.statusChange = 15;
+        if (P.momentReply === undefined) P.momentReply = 80;
+        if (!appData.settings.userStatus) appData.settings.userStatus = '在线';
+        if (P.patTaProb === undefined) P.patTaProb = 20;
+        if (P.patHangup === undefined) P.patHangup = 30;
+        if (P.spliceSent === undefined) P.spliceSent = 3;
+        delete P.spliceChars;
+        delete P.patReplyProb;
+        delete P.spliceNum;
+        if (P.saveMsg === undefined) P.saveMsg = 30;
+        if (!appData.settings.userName) appData.settings.userName = '我';
+        if (!appData.settings.userAvatar) appData.settings.userAvatar = "https://api.dicebear.com/7.x/adventurer/svg?seed=User";
+
+        let callTimerInterval = null;
+        let callConnectTimeout = null;
+        let callAutoHangupTimeout = null;
+        let callSeconds = 0;
+        let unreadLetters = 0;
+        let currentMyQuote = null;
+        let currentMomentImg = null;
+        let aiReplyTimeout = null;
+        let pendingCardText = null;
+
+        // ================= 工具函数 =================
+        function pad2(n) { return String(n).padStart(2, '0'); }
+        function timeLabel(ts) {
+            const d = new Date(ts);
+            return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+        }
+        function dayLabel(ts) {
+            const d = new Date(ts);
+            return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + WEEK_NAMES[d.getDay()];
+        }
+        function dayKey(ts) {
+            const d = new Date(ts);
+            return d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate();
+        }
+        function momentTimeLabel(ts) {
+            const d = new Date(ts);
+            return `${d.getMonth() + 1}月${d.getDate()}日 ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+        }
+        function cardKey(s) {
+            return (s || '')
+                .replace(/[\s\u3000\u00A0]/g, '')
+                .replace(/[\p{P}\p{S}]/gu, '')
+                .toLowerCase();
+        }
+
+        // ================= 核心 UI 更新 =================
         function updateUI() {
             document.getElementById('main-ta-avatar').src = appData.settings.taAvatar;
             document.getElementById('main-ta-name').textContent = appData.settings.taName;
             document.getElementById('main-ta-status').textContent = appData.settings.taStatus;
+
             document.getElementById('main-my-avatar').src = appData.settings.userAvatar;
             document.getElementById('main-my-name').textContent = appData.settings.userName;
-            document.getElementById('main-my-status').textContent = appData.settings.userStatus;
+            document.getElementById('main-my-status').textContent = appData.settings.userStatus || '在线';
+
             document.getElementById('drawer-user-avatar').src = appData.settings.userAvatar;
             document.getElementById('drawer-user-name').textContent = appData.settings.userName;
+            document.getElementById('drawer-user-status').textContent = appData.settings.userStatus || '在线';
+
+            document.getElementById('set-ta-name').value = appData.settings.taName;
+            document.getElementById('set-user-name').value = appData.settings.userName;
+            document.getElementById('set-my-status').value = appData.settings.userStatus || '';
+            document.getElementById('set-speed').value = appData.settings.speed;
+
+            const setVal = (id, val) => {
+                const el = document.getElementById(`prob-${id}`);
+                if (el) el.value = val;
+                const sp = document.getElementById(`val-${id}`);
+                if (sp) sp.textContent = val;
+            };
+            setVal('quote', P.quote); setVal('splice', P.splice); setVal('spliceSent', P.spliceSent); setVal('msgCount', P.msgCount);
+            setVal('call', P.call); setVal('callin', P.callin); setVal('letter', P.letter);
+            setVal('momentPost', P.momentPost); setVal('moment', P.moment); setVal('momentReply', P.momentReply);
+            setVal('saveMsg', P.saveMsg); setVal('proactiveMsg', P.proactiveMsg);
+            setVal('patTaProb', P.patTaProb);
+            setVal('patHangup', P.patHangup);
+            setVal('statusChange', P.statusChange);
+
+            if (appData.settings.bgImage !== 'none') {
+                document.body.style.backgroundImage = `url(${appData.settings.bgImage})`;
+                document.querySelector('.call-screen').style.backgroundImage = `url(${appData.settings.bgImage})`;
+                document.querySelectorAll('.full-page').forEach(pg => pg.style.backgroundImage = `url(${appData.settings.bgImage})`);
+            } else {
+                document.body.style.backgroundImage = 'none';
+            }
+
+            const letterDot = document.getElementById('letter-dot');
+            if (unreadLetters > 0) letterDot.classList.add('show');
+            else letterDot.classList.remove('show');
+
+            renderEmojiManageList('me');
+            renderEmojiManageList('ta');
+            renderPatActionList();
+            renderStatusList();
+            saveData();
         }
 
+        function saveData() { localStorage.setItem('soul_app_data', JSON.stringify(appData)); }
+
+        // ================= 交互逻辑 =================
+        function toggleDrawer() { document.getElementById('drawer').classList.toggle('show'); document.getElementById('drawer-overlay').classList.toggle('show'); }
+        document.getElementById('drawer-overlay').onclick = toggleDrawer;
+
+        function openFullPage(id) {
+            if (document.getElementById('drawer').classList.contains('show')) toggleDrawer();
+            document.getElementById(id).classList.add('active');
+            if (id === 'page-letters') { unreadLetters = 0; updateUI(); renderLetters(); }
+            if (id === 'page-moments') { renderMoments(); }
+            if (id === 'page-cards') { renderCardsList(); }
+            if (id === 'page-settings') { updateUI(); }
+        }
+        function closeFullPage(id) { document.getElementById(id).classList.remove('active'); }
+        function closeAllFullPages() { document.querySelectorAll('.full-page').forEach(el => el.classList.remove('active')); }
+
+        // ================= 微信同款横幅 =================
+        let bannerTimeout, bannerClickAction;
+
+        function showBanner(title, text, avatar, clickAction) {
+            document.getElementById('banner-title').textContent = title;
+            document.getElementById('banner-text').textContent = text;
+            document.getElementById('banner-avatar').src = avatar || appData.settings.taAvatar;
+            bannerClickAction = clickAction;
+            document.getElementById('banner').classList.add('show');
+            clearTimeout(bannerTimeout);
+            bannerTimeout = setTimeout(() => document.getElementById('banner').classList.remove('show'), 4000);
+        }
+        function handleBannerClick() {
+            document.getElementById('banner').classList.remove('show');
+            if (bannerClickAction) bannerClickAction();
+        }
+
+        // ================= 聊天核心渲染 =================
         function renderChat() {
             const container = document.getElementById('chat-container');
-            Array.from(container.children).forEach(c => { if(c.id !== 'typing-indicator') c.remove(); });
-            let lastDayKey = null;
-            
-            // 只渲染最近 100 条，防止卡顿
-            const recentMsgs = appData.chatHistory.slice(-100);
+            const typingIndicator = document.getElementById('typing-indicator');
 
-            recentMsgs.forEach(msg => {
-                const d = new Date(msg.timestamp);
-                const dk = d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate();
+            Array.from(container.children).forEach(child => {
+                if (child.id !== 'typing-indicator') container.removeChild(child);
+            });
+
+            let lastMsgSender = null;
+            let lastMsgTime = 0;
+            let lastDayKey = null;
+
+            appData.chatHistory.forEach((msg) => {
+                const dk = dayKey(msg.timestamp);
                 if (dk !== lastDayKey) {
                     lastDayKey = dk;
                     const divider = document.createElement('div');
                     divider.className = 'day-divider';
                     divider.textContent = dayLabel(msg.timestamp);
-                    container.insertBefore(divider, document.getElementById('typing-indicator'));
+                    container.insertBefore(divider, typingIndicator);
+                    lastMsgSender = null;
+                    lastMsgTime = 0;
                 }
 
                 if (msg.sender === 'tip') {
-                    const tip = document.createElement('div');
-                    tip.className = 'system-tip';
-                    if (msg.action) { tip.classList.add('clickable'); tip.onclick = msg.action; }
-                    tip.textContent = msg.text;
-                    container.insertBefore(tip, document.getElementById('typing-indicator'));
+                    const tipDiv = document.createElement('div');
+                    tipDiv.className = 'system-tip';
+                    tipDiv.textContent = msg.text;
+                    container.insertBefore(tipDiv, typingIndicator);
+                    lastMsgSender = 'tip';
                     return;
                 }
 
+                const block = document.createElement('div');
+                block.className = 'msg-block';
+
                 const row = document.createElement('div');
-                row.className = `msg-row ${msg.sender === 'user' ? 'user' : 'system'}`;
-                
-                const avatar = document.createElement('img');
-                avatar.className = 'msg-avatar';
-                avatar.src = msg.sender === 'user' ? appData.settings.userAvatar : appData.settings.taAvatar;
-                avatar.onclick = () => { if (msg.sender === 'user') openProfilePage('me'); else if (msg.sender === 'system') openProfilePage('ta'); };
-                
+                row.className = `msg-row ${msg.sender}`;
+
+                const isContinuous = (msg.sender === lastMsgSender && (msg.timestamp - lastMsgTime < 5 * 60 * 1000));
+                const avatarImg = document.createElement('img');
+                avatarImg.className = 'msg-avatar';
+                if (isContinuous) avatarImg.classList.add('hidden');
+                avatarImg.src = msg.sender === 'user' ? appData.settings.userAvatar : appData.settings.taAvatar;
+                avatarImg.ondblclick = () => { if (msg.sender === 'system') triggerPat(); };
+
                 const bubble = document.createElement('div');
                 bubble.className = 'message';
+
+                let innerHTML = '';
+                if (msg.text.startsWith('data:image') || msg.text.startsWith('http')) {
+                    bubble.classList.add('emoji-img');
+                    innerHTML = `<img src="${msg.text}" alt="表情">`;
+                }
+                else if (/^[\uD800-\uDBFF\uDC00-\uDFFF\s]+$/.test(msg.text) || (msg.text.length <= 2 && !/[\u4e00-\u9fa5]/.test(msg.text))) {
+                    bubble.classList.add('emoji-text');
+                    innerHTML = msg.text;
+                }
+                else {
+                    if (msg.quoteText) {
+                        innerHTML += `<div class="quote-box"><span class="quote-name">${msg.sender === 'system' ? appData.settings.userName : appData.settings.taName}</span><span>${msg.quoteText}</span></div>`;
+                    }
+                    innerHTML += `<div>${msg.text}</div>`;
+                }
+
+                let footerHTML = `<div class="msg-footer">`;
+                footerHTML += `<span>${timeLabel(msg.timestamp)}</span>`;
+                if (msg.sender === 'user') {
+                    let isRead = false;
+                    const lastTaMsg = [...appData.chatHistory].reverse().find(m => m.sender === 'system');
+                    if (lastTaMsg && lastTaMsg.timestamp > msg.timestamp) isRead = true;
+                    footerHTML += `<span class="msg-status ${isRead ? 'read' : ''}">${isRead ? '已读' : '未读'}</span>`;
+                }
+                footerHTML += `</div>`;
                 
-                let inner = '';
-                if (msg.quoteText) inner += `<div class="quote-box"><span>${msg.quoteText}</span></div>`;
-                if (msg.text.startsWith('data:image') || msg.text.startsWith('http')) { bubble.classList.add('emoji-img'); inner += `<img src="${msg.text}" alt="表情">`; }
-                else if (/^[\uD800-\uDBFF\uDC00-\uDFFF\s]+$/.test(msg.text) || (msg.text.length <= 2 && !/[\u4e00-\u9fa5]/.test(msg.text))) { bubble.classList.add('emoji-text'); inner += msg.text; }
-                else { inner += `<div>${msg.text}</div>`; }
-                
-                let footer = `<div class="msg-footer"><span>${timeLabel(msg.timestamp)}</span>`;
-                if (msg.sender === 'user') footer += `<span class="msg-status ${msg.isRead ? 'read' : ''}">${msg.isRead ? '已读' : '未读'}</span>`;
-                footer += `</div>`;
-                bubble.innerHTML = inner + footer;
+                if (msg.text.startsWith('data:image') || msg.text.startsWith('http') || /^[\uD800-\uDBFF\uDC00-\uDFFF\s]+$/.test(msg.text)) {
+                    innerHTML = innerHTML; 
+                } else {
+                    innerHTML += footerHTML;
+                }
+
+                bubble.innerHTML = innerHTML;
 
                 let pressTimer;
-                bubble.addEventListener('touchstart', () => { pressTimer = setTimeout(() => setQuote(msg.text, msg.sender), 600); });
+                const handlePress = () => {
+                    if (msg.text.startsWith('data:image') || msg.text.startsWith('http')) return;
+                    setMyQuote(msg.text, msg.sender);
+                };
+                bubble.addEventListener('contextmenu', (e) => { e.preventDefault(); handlePress(); });
+                bubble.addEventListener('touchstart', () => { pressTimer = setTimeout(handlePress, 600); });
                 bubble.addEventListener('touchend', () => clearTimeout(pressTimer));
-                bubble.addEventListener('contextmenu', (e) => { e.preventDefault(); setQuote(msg.text, msg.sender); });
+                bubble.addEventListener('touchmove', () => clearTimeout(pressTimer));
 
-                row.appendChild(avatar);
+                row.appendChild(avatarImg);
                 row.appendChild(bubble);
-                container.insertBefore(row, document.getElementById('typing-indicator'));
+                block.appendChild(row);
+
+                container.insertBefore(block, typingIndicator);
+                lastMsgSender = msg.sender;
+                lastMsgTime = msg.timestamp;
             });
-            container.scrollTop = container.scrollHeight;
+
+            setTimeout(() => { container.scrollTop = container.scrollHeight; }, 50);
         }
 
-        function addMessage(sender, text, extra = {}) {
-            appData.chatHistory.push({ sender, text, timestamp: Date.now(), ...extra });
+        function addMessage(sender, text, quoteText = null) {
+            appData.chatHistory.push({ sender, text, quoteText, timestamp: Date.now() });
             saveData(); renderChat();
-            if (sender === 'user') triggerAI(text);
+            if (sender === 'user') triggerRandomEvents(text);
         }
 
-        function setQuote(text, sender) {
-            currentMyQuote = text;
-            document.getElementById('my-quote-preview').classList.add('show');
-            document.getElementById('my-quote-text').textContent = (sender === 'user' ? '我: ' : 'Ta: ') + text;
-            document.getElementById('user-input').focus();
-        }
-        function cancelMyQuote() {
-            currentMyQuote = null;
-            document.getElementById('my-quote-preview').classList.remove('show');
+        // ================= 拍一拍（谁 + 动作 + 谁） =================
+        let lastPatTime = 0;
+        function randomAction() {
+            const arr = appData.patActions;
+            if (!arr || arr.length === 0) return '拍了拍';
+            return arr[Math.floor(Math.random() * arr.length)];
         }
 
-        function handleSend() {
-            const input = document.getElementById('user-input');
-            if (!input.value.trim()) return;
-            addMessage('user', input.value.trim(), { quoteText: currentMyQuote, isRead: false });
-            input.value = ''; input.placeholder = '长按气泡引用...'; cancelMyQuote();
+        function triggerPat() {
+            const now = Date.now();
+            if (now - lastPatTime < 1000) return;
+            lastPatTime = now;
+
+            const tipText = `${appData.settings.userName}${randomAction()}${appData.settings.taName}`;
+            appData.chatHistory.push({ sender: 'tip', text: tipText, timestamp: Date.now() });
+            saveData(); renderChat();
         }
 
-        document.getElementById('send-btn').onclick = handleSend;
-        document.getElementById('user-input').addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); }
-        });
+        function triggerTaPat() {
+            const tipText = `${appData.settings.taName}${randomAction()}${appData.settings.userName}`;
+            appData.chatHistory.push({ sender: 'tip', text: tipText, timestamp: Date.now() });
+            saveData(); renderChat();
+        }
 
-        document.getElementById('emoji-btn').onclick = () => {
+        document.getElementById('pat-btn').onclick = () => triggerPat();
+
+        // ================= 表情包 =================
+        function showEmojiPanel(type) {
             const panel = document.getElementById('emoji-panel');
             panel.innerHTML = '';
-            appData.emojis.me.forEach(emoji => {
+            const list = appData.emojis[type];
+            list.forEach(emoji => {
                 const span = document.createElement('span');
                 span.className = 'emoji-item';
                 if (emoji.startsWith('data:image') || emoji.startsWith('http')) {
@@ -572,275 +1001,224 @@
                 } else {
                     span.textContent = emoji;
                 }
-                span.onclick = () => { addMessage('user', emoji); panel.classList.remove('show'); };
+                span.onclick = () => {
+                    addMessage('user', emoji);
+                    panel.classList.remove('show');
+                };
                 panel.appendChild(span);
             });
             panel.classList.toggle('show');
-        };
-
-        document.getElementById('pat-btn').onclick = () => {
-            const actions = appData.settings.patActions || ["拍了拍"];
-            const act = actions[Math.floor(Math.random() * actions.length)];
-            const tipText = `${appData.settings.userName}${act}${appData.settings.taName}`;
-            appData.chatHistory.push({ sender: 'tip', text: tipText, timestamp: Date.now() });
-            saveData(); renderChat();
-        };
-
-        function triggerAI(userText) {
-            setTimeout(() => {
-                const lastUser = appData.chatHistory.filter(m => m.sender === 'user').pop();
-                if (lastUser) { lastUser.isRead = true; saveData(); renderChat(); }
-            }, 1000);
-
-            document.getElementById('typing-indicator').style.display = 'block';
-            setTimeout(() => {
-                document.getElementById('typing-indicator').style.display = 'none';
-                if (Math.random() < 0.1) {
-                    pendingStatusAsk = appData.settings.userStatus;
-                    showModal('Ta 想把你的状态', `Ta 觉得你的状态“${pendingStatusAsk}”很不错，想加进自己的状态库，你同意吗？`, () => {
-                        appData.settings.taStatus = pendingStatusAsk;
-                        saveData(); renderChat();
-                        addMessage('tip', `你同意了 Ta 使用“${pendingStatusAsk}”状态`);
-                    });
-                }
-                const card = appData.cards[Math.floor(Math.random() * appData.cards.length)];
-                if (card) addMessage('system', card);
-            }, 1500);
         }
+        document.getElementById('emoji-btn').onclick = () => showEmojiPanel('me');
 
-        const callFloat = document.getElementById('call-float');
-        let isDragging = false, startX, startY, initialX, initialY;
-
-        document.getElementById('call-ta-btn').onclick = () => {
-            callSeconds = 0;
-            document.getElementById('call-float-avatar').src = appData.settings.taAvatar;
-            document.getElementById('call-float-name').textContent = appData.settings.taName;
-            document.getElementById('call-float-timer').textContent = '00:00';
-            callFloat.classList.add('show');
-            clearInterval(callTimerInterval);
-            callTimerInterval = setInterval(() => {
-                callSeconds++;
-                document.getElementById('call-float-timer').textContent = pad2(Math.floor(callSeconds/60)) + ':' + pad2(callSeconds%60);
-            }, 1000);
-        };
-
-        callFloat.addEventListener('touchstart', startDrag);
-        callFloat.addEventListener('mousedown', startDrag);
-        document.addEventListener('touchmove', drag, {passive: false});
-        document.addEventListener('mousemove', drag);
-        document.addEventListener('touchend', endDrag);
-        document.addEventListener('mouseup', endDrag);
-
-        function startDrag(e) {
-            if (e.target.closest('.call-float-btn')) return; 
-            isDragging = true;
-            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-            startX = clientX; startY = clientY;
-            initialX = callFloat.offsetLeft; initialY = callFloat.offsetTop;
-            callFloat.style.transition = 'none';
-        }
-        function drag(e) {
-            if (!isDragging) return;
-            e.preventDefault(); 
-            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-            const dx = clientX - startX; const dy = clientY - startY;
-            callFloat.style.left = (initialX + dx) + 'px';
-            callFloat.style.top = (initialY + dy) + 'px';
-            callFloat.style.right = 'auto'; 
-        }
-        function endDrag() { isDragging = false; callFloat.style.transition = ''; }
-
-        function askEndCall() {
-            if (!isPleading && Math.random() < appData.settings.probs.patHangup / 100) {
-                document.getElementById('call-keep-modal').classList.add('show');
-                isPleading = true; 
-            } else {
-                confirmEndCall();
-            }
-        }
-        function confirmEndCall() {
-            document.getElementById('call-keep-modal').classList.remove('show');
-            clearInterval(callTimerInterval);
-            callFloat.classList.remove('show');
-            const duration = pad2(Math.floor(callSeconds/60)) + ':' + pad2(callSeconds%60);
-            addMessage('tip', `通话已挂断 (通话时长 ${duration})`);
-            isPleading = false;
-        }
-        function cancelEndCall() { document.getElementById('call-keep-modal').classList.remove('show'); }
-
-        function toggleDrawer() { document.getElementById('drawer').classList.toggle('show'); document.getElementById('drawer-overlay').classList.toggle('show'); }
-        document.getElementById('drawer-overlay').onclick = toggleDrawer;
-        function openSettingsPanel() { if(document.getElementById('drawer').classList.contains('show')) toggleDrawer(); document.getElementById('page-settings').classList.add('active'); }
-        function openMomentsPage() { if(document.getElementById('drawer').classList.contains('show')) toggleDrawer(); document.getElementById('page-moments').classList.add('active'); renderMoments(); }
-        function closePage(id) { document.getElementById(id).classList.remove('active'); }
-        function openMyProfile() { openProfilePage('me'); }
-
-        function openProfilePage(who) {
-            document.getElementById('page-profile').classList.add('active');
-            document.getElementById('profile-title').textContent = who === 'ta' ? 'Ta的资料' : '我的资料';
-            let html = '';
-            if (who === 'ta') {
-                html = `
-                    <div class="setting-item"><label>Ta的名字</label><input type="text" value="${appData.settings.taName}" onchange="appData.settings.taName=this.value; saveData();"></div>
-                    <div class="setting-item">
-                        <label>Ta的头像</label>
-                        <div style="display:flex; align-items:center; gap:10px;">
-                            <img src="${appData.settings.taAvatar}" style="width:40px; height:40px; border-radius:50%; object-fit:cover; border:1px solid #ddd;">
-                            <button class="btn" onclick="document.getElementById('avatar-file-ta').click()" style="width:auto; margin:0; padding:4px 8px;">选择图片</button>
-                            <input type="file" id="avatar-file-ta" accept="image/*" style="display:none;" onchange="uploadAvatar('ta', event)">
-                        </div>
-                    </div>
-                    <div class="setting-item"><label>Ta的头像链接 (备用)</label><input type="text" value="${appData.settings.taAvatar}" onchange="appData.settings.taAvatar=this.value; saveData();"></div>
-                `;
-            } else {
-                html = `
-                    <div class="setting-item"><label>我的名字</label><input type="text" value="${appData.settings.userName}" onchange="appData.settings.userName=this.value; saveData();"></div>
-                    <div class="setting-item"><label>我的状态</label><input type="text" value="${appData.settings.userStatus}" onchange="appData.settings.userStatus=this.value; saveData();"></div>
-                    <div class="setting-item">
-                        <label>我的头像</label>
-                        <div style="display:flex; align-items:center; gap:10px;">
-                            <img src="${appData.settings.userAvatar}" style="width:40px; height:40px; border-radius:50%; object-fit:cover; border:1px solid #ddd;">
-                            <button class="btn" onclick="document.getElementById('avatar-file-me').click()" style="width:auto; margin:0; padding:4px 8px;">选择图片</button>
-                            <input type="file" id="avatar-file-me" accept="image/*" style="display:none;" onchange="uploadAvatar('me', event)">
-                        </div>
-                    </div>
-                    <div class="setting-item"><label>我的头像链接 (备用)</label><input type="text" value="${appData.settings.userAvatar}" onchange="appData.settings.userAvatar=this.value; saveData();"></div>
-                `;
-            }
-            document.getElementById('profile-content').innerHTML = html;
-        }
-
-        function uploadAvatar(who, e) {
-            const file = e.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = (ev) => {
-                    if (who === 'ta') appData.settings.taAvatar = ev.target.result;
-                    else appData.settings.userAvatar = ev.target.result;
-                    saveData(); renderChat(); openProfilePage(who); showToast('头像更新成功');
-                };
-                reader.readAsDataURL(file);
-            }
-        }
-
-        function openStatusPage() { document.getElementById('page-status').classList.add('active'); renderStatusList(); }
-        function renderStatusList() {
-            const list = document.getElementById('status-list');
+        function renderEmojiManageList(type) {
+            const list = document.getElementById(`emoji-list-${type}`);
             if (!list) return;
             list.innerHTML = '';
-            appData.settings.statusList.forEach((st, i) => {
-                const span = document.createElement('span');
-                span.style.cssText = 'background:#fff; padding:4px 8px; border-radius:8px; font-size:0.8rem; display:flex; align-items:center; gap:6px; box-shadow:0 1px 4px rgba(0,0,0,0.05);';
-                span.innerHTML = `${st} <b style="color:#ff4d4f; cursor:pointer;">✕</b>`;
-                span.querySelector('b').onclick = () => { appData.settings.statusList.splice(i, 1); saveData(); renderStatusList(); };
-                list.appendChild(span);
+            appData.emojis[type].forEach((emoji, index) => {
+                const div = document.createElement('div');
+                div.style.position = 'relative';
+
+                if (emoji.startsWith('data:image') || emoji.startsWith('http')) {
+                    div.innerHTML = `<img src="${emoji}" style="width:100%; aspect-ratio:1; object-fit:cover; border-radius:6px;" alt="表情">`;
+                } else {
+                    div.innerHTML = `<div style="width:100%; aspect-ratio:1; display:flex; justify-content:center; align-items:center; background:#eee; border-radius:6px; font-size:1.2rem;">${emoji}</div>`;
+                }
+
+                const delBtn = document.createElement('button');
+                delBtn.textContent = '✕';
+                delBtn.style.cssText = 'position:absolute; top:-4px; right:-4px; background:#ff4d4f; color:white; border:none; border-radius:50%; width:18px; height:18px; font-size:0.7rem; cursor:pointer;';
+                delBtn.onclick = () => { appData.emojis[type].splice(index, 1); saveData(); renderEmojiManageList(type); };
+                div.appendChild(delBtn);
+
+                list.appendChild(div);
             });
-        }
-        function addStatus() {
-            const input = document.getElementById('new-status-input');
-            const val = input.value;
-            if (!val.trim()) return;
-            val.split('\n').map(l=>l.trim()).filter(l=>l!=='').forEach(line => {
-                if (!appData.settings.statusList.includes(line)) appData.settings.statusList.push(line);
-            });
-            input.value = ''; saveData(); renderStatusList(); showToast('添加成功');
         }
 
-        function openEmojiPage() { document.getElementById('page-emoji').classList.add('active'); renderEmojiLists(); }
-        function renderEmojiLists() {
-            ['me', 'ta'].forEach(type => {
-                const list = document.getElementById(`emoji-list-${type}`);
-                if(!list) return;
-                list.innerHTML = '';
-                appData.emojis[type].forEach((emoji, i) => {
-                    const div = document.createElement('div');
-                    div.style.position = 'relative';
-                    if (emoji.startsWith('data:image') || emoji.startsWith('http')) {
-                        div.innerHTML = `<img src="${emoji}" style="width:100%; aspect-ratio:1; object-fit:cover; border-radius:6px;">`;
-                    } else {
-                        div.innerHTML = `<div style="width:100%; aspect-ratio:1; display:flex; justify-content:center; align-items:center; background:#eee; border-radius:6px; font-size:1.2rem;">${emoji}</div>`;
-                    }
-                    div.innerHTML += `<button style="position:absolute; top:-4px; right:-4px; background:#ff4d4f; color:#fff; border:none; border-radius:50%; width:16px; height:16px; font-size:0.6rem; cursor:pointer;" onclick="appData.emojis['${type}'].splice(${i},1); saveData(); renderEmojiLists();">✕</button>`;
-                    list.appendChild(div);
-                });
-            });
+        function addEmoji(type, mode, e) {
+            if (mode === 'text') {
+                const input = document.getElementById(`new-emoji-${type}-text`);
+                if (input.value.trim()) {
+                    appData.emojis[type].push(input.value.trim());
+                    input.value = '';
+                    saveData(); renderEmojiManageList(type);
+                }
+            }
         }
-        function addEmojiText(type) {
-            const input = document.getElementById(`new-emoji-${type}-text`);
-            if (input.value.trim()) { appData.emojis[type].push(input.value.trim()); input.value = ''; saveData(); renderEmojiLists(); }
-        }
+
         function handleMultiEmojiUpload(type, inputElement) {
-            Array.from(inputElement.files).forEach(file => {
+            const files = Array.from(inputElement.files);
+            if (files.length === 0) return;
+
+            let processedCount = 0;
+            let imagesData = [];
+
+            files.forEach(file => {
                 const reader = new FileReader();
-                reader.onload = (ev) => { appData.emojis[type].push(ev.target.result); saveData(); renderEmojiLists(); inputElement.value = ''; };
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+                        const MAX_SIZE = 200;
+                        if (width > height && width > MAX_SIZE) {
+                            height *= MAX_SIZE / width;
+                            width = MAX_SIZE;
+                        } else if (height > MAX_SIZE) {
+                            width *= MAX_SIZE / height;
+                            height = MAX_SIZE;
+                        }
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        
+                        const compressedBase64 = canvas.toDataURL('image/jpeg', 0.7);
+                        imagesData.push(compressedBase64);
+
+                        processedCount++;
+                        if (processedCount === files.length) {
+                            imagesData.forEach(base64 => appData.emojis[type].push(base64));
+                            saveData();
+                            renderEmojiManageList(type);
+                            showToast(`成功添加 ${files.length} 张图片`);
+                            inputElement.value = ''; 
+                        }
+                    };
+                    img.src = ev.target.result;
+                };
                 reader.readAsDataURL(file);
             });
         }
 
-        function openPatPage() { document.getElementById('page-pat').classList.add('active'); renderPatActions(); }
-        function renderPatActions() {
+        // ================= 拍一拍动作库管理 =================
+        function renderPatActionList() {
             const list = document.getElementById('pat-action-list');
             if (!list) return;
             list.innerHTML = '';
-            appData.settings.patActions.forEach((act, i) => {
-                list.innerHTML += `<span style="background:#fff; padding:4px 8px; border-radius:8px; font-size:0.8rem; display:flex; align-items:center; gap:6px; box-shadow:0 1px 4px rgba(0,0,0,0.05);">${act} <b style="color:#ff4d4f; cursor:pointer;" onclick="appData.settings.patActions.splice(${i},1); saveData(); renderPatActions();">✕</b></span>`;
+            appData.patActions.forEach((act, index) => {
+                const span = document.createElement('span');
+                span.style.cssText = 'background:rgba(255,255,255,0.9); padding:4px 8px; border-radius:8px; font-size:0.8rem; display:flex; align-items:center; gap:6px; box-shadow:0 1px 3px rgba(0,0,0,0.05);';
+                span.innerHTML = `${act} <b style="color:#ff4d4f; cursor:pointer;">✕</b>`;
+                span.querySelector('b').onclick = () => {
+                    appData.patActions.splice(index, 1);
+                    saveData(); renderPatActionList();
+                };
+                list.appendChild(span);
             });
         }
         function addPatAction() {
             const input = document.getElementById('new-pat-action-input');
-            const val = input.value;
-            if (!val.trim()) return;
-            val.split('\n').map(l=>l.trim()).filter(l=>l!=='').forEach(line => {
-                if (!appData.settings.patActions.includes(line)) appData.settings.patActions.push(line);
-            });
-            input.value = ''; saveData(); renderPatActions(); showToast('添加成功');
+            const val = input.value.trim();
+            if (!val) return;
+            if (!appData.patActions.includes(val)) appData.patActions.push(val);
+            input.value = '';
+            saveData(); renderPatActionList();
         }
 
-        // ===== 核心防卡：字卡分页 =====
-        let cardsRenderedCount = 0;
-        const CARDS_PAGE_SIZE = 50;
-
-        function openCardsPage() { if(document.getElementById('drawer').classList.contains('show')) toggleDrawer(); document.getElementById('page-cards').classList.add('active'); renderCards(); }
-        function renderCards() {
-            const list = document.getElementById('cards-list');
+        // ================= 状态管理 =================
+        function renderStatusList() {
+            const list = document.getElementById('status-list');
+            if (!list) return;
             list.innerHTML = '';
-            cardsRenderedCount = 0;
-            loadMoreCards();
-        }
-        function loadMoreCards() {
-            const list = document.getElementById('cards-list');
-            const nextBatch = appData.cards.slice(cardsRenderedCount, cardsRenderedCount + CARDS_PAGE_SIZE);
-            nextBatch.forEach((c, index) => {
-                const realIndex = cardsRenderedCount + index;
-                list.innerHTML += `<div class="list-item"><span>${c}</span><span class="delete-btn" onclick="appData.cards.splice(${realIndex},1); saveData(); renderCards();">✕</span></div>`;
+            appData.statusList.forEach((st, index) => {
+                const span = document.createElement('span');
+                const isCurrent = st === appData.settings.taStatus;
+                span.style.cssText = `background:${isCurrent ? 'rgba(184,169,166,0.9)' : 'rgba(255,255,255,0.9)'}; color:${isCurrent ? '#fff' : '#4a423f'}; padding:4px 8px; border-radius:8px; font-size:0.8rem; display:flex; align-items:center; gap:6px; box-shadow:0 1px 3px rgba(0,0,0,0.05);`;
+                span.innerHTML = `${st} <b style="color:${isCurrent ? '#fff' : '#ff4d4f'}; cursor:pointer;">✕</b>`;
+                span.querySelector('b').onclick = () => {
+                    appData.statusList.splice(index, 1);
+                    if (appData.statusList.length === 0) appData.statusList = [...DEFAULT_STATUS_LIST];
+                    saveData(); renderStatusList();
+                };
+                list.appendChild(span);
             });
-            cardsRenderedCount += nextBatch.length;
-            if (cardsRenderedCount < appData.cards.length) {
-                const btn = document.createElement('button');
-                btn.className = 'btn';
-                btn.textContent = `加载更多 (剩余 ${appData.cards.length - cardsRenderedCount} 条)`;
-                btn.onclick = () => { btn.remove(); loadMoreCards(); };
-                list.appendChild(btn);
+        }
+
+        function addStatus() {
+            const input = document.getElementById('new-status-input');
+            const val = input.value.trim();
+            if (!val) return;
+            if (!appData.statusList.includes(val)) appData.statusList.push(val);
+            input.value = '';
+            saveData(); renderStatusList();
+        }
+
+        function updateMyStatus(val) {
+            appData.settings.userStatus = val.trim();
+            document.getElementById('main-my-status').textContent = val.trim() || '在线';
+            saveData();
+        }
+
+        function randomizeTaStatus() {
+            const pool = appData.statusList.filter(s => s !== appData.settings.taStatus);
+            if (pool.length === 0) return;
+            appData.settings.taStatus = pool[Math.floor(Math.random() * pool.length)];
+            updateUI();
+            saveData();
+            if (!document.getElementById('page-chat').classList.contains('active')
+                && !document.getElementById('page-settings').classList.contains('active')) {
+                showBanner(appData.settings.taName, `状态改成了「${appData.settings.taStatus}」`, appData.settings.taAvatar, () => { closeAllFullPages(); });
             }
         }
-        function cardKey(s) {
-            return (s || '').replace(/[\s\u3000\u00A0]/g, '').replace(/[\p{P}\p{S}]/gu, '').toLowerCase();
+
+        // ================= 字卡管理 =================
+        function renderCardsList() {
+            const list = document.getElementById('cards-list');
+            list.innerHTML = '';
+            if (appData.cards.length === 0) {
+                list.innerHTML = '<div style="text-align:center; opacity:0.5; padding:10px; font-size:0.9rem;">暂无字卡</div>';
+                return;
+            }
+            appData.cards.forEach((card, index) => {
+                const div = document.createElement('div');
+                div.className = 'list-item';
+                div.innerHTML = `<span style="flex:1; padding-right:8px; word-break:break-all;">${card}</span> <button class="delete-btn">删除</button>`;
+                div.querySelector('.delete-btn').onclick = () => {
+                    if (confirm('确认删除这张字卡吗？')) {
+                        appData.cards.splice(index, 1);
+                        saveData(); renderCardsList();
+                    }
+                };
+                list.appendChild(div);
+            });
         }
+
         function addCards() {
             const inputEl = document.getElementById('new-card-input');
             const val = inputEl.value;
-            if (!val || !val.trim()) { showToast('请输入字卡内容'); return; }
+            if (!val || !val.trim()) {
+                showToast('请输入字卡内容');
+                return;
+            }
+
             const lines = val.split('\n').map(l => l.trim()).filter(l => l !== '');
-            let addedCount = 0;
+            const existing = new Set(appData.cards.map(cardKey));
+            let addedCount = 0, dupCount = 0;
+
             lines.forEach(line => {
-                if (!appData.cards.includes(line)) { appData.cards.push(line); addedCount++; }
+                const k = cardKey(line);
+                if (k && !existing.has(k)) {
+                    appData.cards.push(line);
+                    existing.add(k);
+                    addedCount++;
+                } else {
+                    dupCount++;
+                }
             });
+
             inputEl.value = '';
-            saveData(); renderCards();
-            showToast(`成功添加 ${addedCount} 张字卡`);
+            saveData();
+            renderCardsList();
+
+            if (addedCount > 0) {
+                showToast(`成功添加 ${addedCount} 张字卡${dupCount > 0 ? `，跳过 ${dupCount} 张重复` : ''}`);
+            } else {
+                showToast('字卡已存在，无需重复添加');
+            }
         }
+
         function dedupeCards() {
             const seen = new Set();
             const kept = [];
@@ -852,83 +1230,192 @@
                 else { seen.add(k); kept.push(card); }
             });
             appData.cards = kept;
-            saveData(); renderCards();
+            saveData();
+            renderCardsList();
             showToast(removed > 0 ? `已清理 ${removed} 条重复字卡` : '没有发现重复字卡');
         }
-        function exportCards() { downloadFile(new Blob([appData.cards.join('\n')], {type: 'text/plain'}), 'cards.txt'); }
-        function importCards(e) {
-            const file = e.target.files[0]; if(!file) return;
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-                ev.target.result.split('\n').map(l=>l.trim()).filter(l=>l!=='').forEach(l => { if(!appData.cards.includes(l)) appData.cards.push(l); });
-                saveData(); renderCards(); showToast('导入成功');
-            };
-            reader.readAsText(file);
-        }
-        // ============================
 
-        function openDataPage() { document.getElementById('page-data').classList.add('active'); }
-        function exportData() { downloadFile(new Blob([JSON.stringify(appData, null, 2)], {type: 'application/json'}), 'soul_backup.json'); }
-        function importData(e) {
-            const file = e.target.files[0]; if(!file) return;
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-                try { appData = JSON.parse(ev.target.result); saveData(); renderChat(); showToast('数据恢复成功'); } 
-                catch(err) { showToast('文件格式错误'); }
-            };
-            reader.readAsText(file);
+        // ================= 聊天发送逻辑 =================
+        function setMyQuote(text, sender) {
+            currentMyQuote = { text, sender };
+            document.getElementById('my-quote-preview').classList.add('show');
+            document.getElementById('my-quote-text').textContent = (sender === 'system' ? `${appData.settings.taName}: ` : '我: ') + text;
+            document.getElementById('user-input').focus();
         }
-        function downloadFile(blob, name) {
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a'); a.href = url; a.download = name; a.click(); URL.revokeObjectURL(url);
+        function cancelMyQuote() {
+            currentMyQuote = null;
+            document.getElementById('my-quote-preview').classList.remove('show');
         }
-        function clearChat() { if(confirm('确定清空聊天记录吗？')) { appData.chatHistory = []; saveData(); renderChat(); showToast('已清空'); } }
-        function resetAll() { if(confirm('确定重置所有数据吗？不可恢复！')) { localStorage.removeItem('soul_app_data_v10'); location.reload(); } }
 
-        function openProbPage() {
-            document.getElementById('page-prob').classList.add('active');
-            const p = appData.settings.probs;
-            const setVal = (id, val) => {
-                const el = document.getElementById(`prob-${id}`);
-                if (el) el.value = val;
-                const sp = document.getElementById(`val-${id}`);
-                if (sp) sp.textContent = val;
-            };
-            setVal('msgCount', p.msgCount); setVal('spliceSent', p.spliceSent);
-            setVal('quote', p.quote); setVal('splice', p.splice);
-            setVal('proactiveMsg', p.proactiveMsg); setVal('saveMsg', p.saveMsg);
-            setVal('patTaProb', p.patTaProb); setVal('call', p.call); 
-            setVal('patHangup', p.patHangup); setVal('statusChange', p.statusChange);
-            setVal('callin', p.callin); setVal('momentPost', p.momentPost);
-            setVal('moment', p.moment); setVal('momentReply', p.momentReply);
-            if(document.getElementById('set-speed')) document.getElementById('set-speed').value = appData.settings.speed;
+        function showTyping() { document.getElementById('typing-indicator').classList.add('show'); }
+        function hideTyping() { document.getElementById('typing-indicator').classList.remove('show'); }
+
+        function handleSend() {
+            const input = document.getElementById('user-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const quoteToSend = currentMyQuote ? currentMyQuote.text : null;
+            addMessage('user', text, quoteToSend);
+
+            input.value = '';
+            input.style.height = 'auto';
+            document.getElementById('emoji-panel').classList.remove('show');
+            cancelMyQuote();
+
+            if (aiReplyTimeout) clearTimeout(aiReplyTimeout);
+
+            let baseDelay = 1500;
+            if (appData.settings.speed === 'fast') baseDelay = 500;
+            if (appData.settings.speed === 'slow') baseDelay = 120000;
+            if (appData.settings.speed === 'very_slow') baseDelay = 300000 + Math.random() * 180000;
+
+            showTyping();
+            aiReplyTimeout = setTimeout(() => {
+                hideTyping();
+                const maxCount = P.msgCount;
+                const actualCount = Math.floor(Math.random() * maxCount) + 1;
+                for (let i = 0; i < actualCount; i++) {
+                    setTimeout(() => { generateAIMessage(text); }, i * 1500);
+                }
+            }, baseDelay);
         }
-        function updateSpeed(val) { appData.settings.speed = val; saveData(); }
-        function updateProb(type, val) { 
-            appData.settings.probs[type] = parseInt(val, 10); 
-            const sp = document.getElementById(`val-${type}`);
-            if (sp) sp.textContent = val;
-            saveData(); 
+        document.getElementById('send-btn').onclick = handleSend;
+        document.getElementById('user-input').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); }
+        });
+
+        function getSplicedText() {
+            if (appData.cards.length < 2) return null;
+            const maxSent = Math.min(6, Math.max(2, parseInt(P.spliceSent, 10) || 3));
+            const count = 2 + Math.floor(Math.random() * (maxSent - 1));
+            const parts = [];
+            for (let i = 0; i < count; i++) {
+                let card = appData.cards[Math.floor(Math.random() * appData.cards.length)];
+                if (card) {
+                    card = card.replace(/[。！？；，]+$/, '');
+                    parts.push(card);
+                }
+            }
+            return parts.length ? parts.join('，') + '。' : null;
         }
-        function uploadBg(e) {
-            const file = e.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = (ev) => { 
-                    appData.settings.bgImage = ev.target.result; 
-                    document.body.style.backgroundImage = `url(${appData.settings.bgImage})`;
-                    saveData(); 
-                };
-                reader.readAsDataURL(file);
+
+        function pickCard() {
+            if (!appData.cards || appData.cards.length === 0) return '';
+            return appData.cards[Math.floor(Math.random() * appData.cards.length)];
+        }
+        function pickSplicedOrCard() {
+            return getSplicedText() || pickCard();
+        }
+
+        function generateAIMessage(userText = "") {
+            let replyText = "";
+            let isEmoji = false;
+
+            if (Math.random() * 100 < 30 && appData.emojis.ta.length > 0) {
+                replyText = appData.emojis.ta[Math.floor(Math.random() * appData.emojis.ta.length)];
+                isEmoji = true;
+            }
+            else if (Math.random() * 100 < P.splice) {
+                replyText = pickSplicedOrCard();
+            }
+            else {
+                replyText = pickCard();
+            }
+
+            if (!replyText) return;
+
+            let quoteStr = null;
+            if (!isEmoji && Math.random() * 100 < P.quote) {
+                const userMsgs = appData.chatHistory.filter(m => m.sender === 'user' && !m.text.startsWith('data:image'));
+                if (userMsgs.length > 0) quoteStr = userMsgs[Math.floor(Math.random() * userMsgs.length)].text;
+            }
+
+            addMessage('system', replyText, quoteStr);
+        }
+
+        // ================= 存字卡确认 =================
+        function askSaveCard(text) {
+            pendingCardText = text;
+            document.getElementById('card-confirm-title').textContent = `${appData.settings.taName} 想把你的话存进字卡`;
+            document.getElementById('card-confirm-text').textContent = text;
+            document.getElementById('card-confirm').classList.add('show');
+        }
+        function resolveCardSave(agree) {
+            document.getElementById('card-confirm').classList.remove('show');
+            const text = pendingCardText;
+            pendingCardText = null;
+            if (!agree || !text) return;
+            const k = cardKey(text);
+            if (k && !appData.cards.some(c => cardKey(c) === k)) {
+                appData.cards.push(text);
+                saveData();
+                if (document.getElementById('page-cards').classList.contains('active')) renderCardsList();
+                showToast('已收进字卡');
             }
         }
-        function resetSettings() {
-            if (confirm('恢复默认会清空全部聊天记录、字卡与设置，确定吗？')) {
-                localStorage.removeItem('soul_app_data_v10');
-                location.reload();
+
+        // ================= 随机事件与主动行为 =================
+        let proactiveInterval;
+
+        function startProactiveMessages() {
+            clearInterval(proactiveInterval);
+            proactiveInterval = setInterval(() => {
+                if (Math.random() * 100 < P.statusChange) {
+                    randomizeTaStatus();
+                }
+
+                if (Math.random() * 100 < P.patTaProb) {
+                    triggerTaPat();
+                    if (!document.getElementById('page-chat').classList.contains('active')) {
+                        showBanner(appData.settings.taName, "拍了拍你", appData.settings.taAvatar, () => { closeAllFullPages(); });
+                    }
+                }
+
+                if (Math.random() * 100 < P.proactiveMsg) {
+                    generateAIMessage();
+                    if (!document.getElementById('page-chat').classList.contains('active')) {
+                        showBanner(appData.settings.taName, "发来一条新消息", appData.settings.taAvatar, () => { closeAllFullPages(); });
+                    }
+                }
+            }, 60000);
+        }
+
+        function triggerRandomEvents(userText) {
+            if (!userText.startsWith('data:image') && userText.length < 50) {
+                if (Math.random() * 100 < P.saveMsg) {
+                    const k = cardKey(userText);
+                    if (k && !appData.cards.some(c => cardKey(c) === k)) {
+                        setTimeout(() => { askSaveCard(userText); }, 2000);
+                    }
+                }
+            }
+
+            if (Math.random() * 100 < P.momentPost) {
+                setTimeout(() => {
+                    const text = (Math.random() * 100 < 50) ? pickSplicedOrCard() : pickCard();
+                    if (!text) return;
+                    let img = null;
+                    if (Math.random() > 0.5 && appData.emojis.ta.length > 0) {
+                        const randomEmoji = appData.emojis.ta[Math.floor(Math.random() * appData.emojis.ta.length)];
+                        if (randomEmoji.startsWith('data:image')) img = randomEmoji;
+                    }
+                    appData.moments.push({ sender: 'ta', text: text, img: img, time: Date.now(), likes: [], comments: [] });
+                    saveData();
+                    if (!document.getElementById('page-moments').classList.contains('active')) {
+                        showBanner(appData.settings.taName, "发布了一条新动态", appData.settings.taAvatar, () => { closeAllFullPages(); openFullPage('page-moments'); });
+                    }
+                }, 5000);
+            }
+            
+            if (Math.random() * 100 < P.callin) {
+                setTimeout(() => {
+                    startIncomingCall();
+                }, 4000);
             }
         }
 
+        // ================= 朋友圈 =================
         function selectMomentEmoji() {
             const input = document.createElement('input');
             input.type = 'file'; input.accept = 'image/*';
@@ -938,7 +1425,7 @@
                     const reader = new FileReader();
                     reader.onload = (ev) => {
                         currentMomentImg = ev.target.result;
-                        document.getElementById('moment-preview-img').innerHTML = `<img src="${currentMomentImg}" style="width:100px; border-radius:8px; margin-top:8px;">`;
+                        document.getElementById('moment-preview-img').innerHTML = `<img src="${currentMomentImg}" style="width:60px; border-radius:6px; margin-top:6px;" alt="预览">`;
                     };
                     reader.readAsDataURL(file);
                 }
@@ -948,34 +1435,39 @@
         function postMoment() {
             const input = document.getElementById('my-moment-input');
             if (!input.value.trim() && !currentMomentImg) return;
+
             appData.moments.push({ sender: 'user', text: input.value.trim(), img: currentMomentImg, time: Date.now(), likes: [], comments: [] });
             input.value = ''; currentMomentImg = null;
             document.getElementById('moment-preview-img').innerHTML = '';
             saveData(); renderMoments(); showToast('发布成功');
-            if (Math.random() * 100 < appData.settings.probs.moment) {
+
+            if (Math.random() * 100 < P.moment) {
                 setTimeout(() => {
                     const m = appData.moments[appData.moments.length - 1];
                     if (Math.random() > 0.5) m.likes.push(appData.settings.taName);
-                    const line = appData.cards[Math.floor(Math.random() * appData.cards.length)];
+                    const line = pickCard();
                     if (Math.random() > 0.5 && line) m.comments.push({ name: appData.settings.taName, text: line, replyTo: null });
                     saveData(); renderMoments();
                 }, 3000);
             }
         }
+
         function renderMoments() {
             const list = document.getElementById('moments-list');
             list.innerHTML = '';
             [...appData.moments].reverse().forEach(m => {
                 const div = document.createElement('div');
                 div.className = 'moment-card';
+
                 const avatarSrc = m.sender === 'ta' ? appData.settings.taAvatar : appData.settings.userAvatar;
                 const nameStr = m.sender === 'ta' ? appData.settings.taName : appData.settings.userName;
+
                 div.innerHTML = `
                     <div class="moment-header">
                         <img src="${avatarSrc}" class="moment-avatar" alt="">
                         <div class="moment-user-info">
-                            <div class="moment-name" style="font-size:0.85rem; font-weight:bold;">${nameStr}</div>
-                            <div class="moment-time" style="font-size:0.6rem; color:#999;">${momentTimeLabel(m.time)}</div>
+                            <div class="moment-name">${nameStr}</div>
+                            <div class="moment-time">${momentTimeLabel(m.time)}</div>
                         </div>
                     </div>
                     <div class="moment-content">
@@ -988,10 +1480,12 @@
                     </div>
                     <div class="slot"></div>
                 `;
+
                 const slot = div.querySelector('.slot');
                 const box = document.createElement('div');
                 box.className = 'moment-interactions';
                 let hasInteraction = false;
+
                 if (m.likes && m.likes.length > 0) {
                     const l = document.createElement('div');
                     l.className = 'interaction-line';
@@ -999,6 +1493,7 @@
                     box.appendChild(l);
                     hasInteraction = true;
                 }
+
                 (m.comments || []).forEach((c, ci) => {
                     const line = document.createElement('div');
                     line.className = 'interaction-line comment-line';
@@ -1015,16 +1510,26 @@
                     box.appendChild(line);
                     hasInteraction = true;
                 });
+
                 if (hasInteraction) slot.appendChild(box);
+
                 div.querySelector('.like-btn').onclick = () => likeMoment(m.time);
                 div.querySelector('.comment-btn').onclick = () => commentMoment(m.time);
                 list.appendChild(div);
             });
         }
+
         function likeMoment(time) {
             const m = appData.moments.find(x => x.time === time);
-            if (m) { if (!m.likes) m.likes = []; if (!m.likes.includes(appData.settings.userName)) { m.likes.push(appData.settings.userName); saveData(); renderMoments(); } }
+            if (m) {
+                if (!m.likes) m.likes = [];
+                if (!m.likes.includes(appData.settings.userName)) {
+                    m.likes.push(appData.settings.userName);
+                    saveData(); renderMoments();
+                }
+            }
         }
+
         function addComment(time, text, replyTo) {
             const m = appData.moments.find(x => x.time === time);
             if (!m) return null;
@@ -1033,6 +1538,7 @@
             saveData(); renderMoments();
             return m;
         }
+
         function commentMoment(time) {
             const text = prompt('输入评论内容：');
             if (text && text.trim()) {
@@ -1041,51 +1547,303 @@
                 if (m) maybeTaReplyComment(m);
             }
         }
+
         function replyComment(time, index) {
             const m = appData.moments.find(x => x.time === time);
             if (!m || !m.comments || !m.comments[index]) return;
             const target = m.comments[index];
-            if (target.name === appData.settings.userName) { showToast('这是你自己的评论哦'); return; }
+            if (target.name === appData.settings.userName) {
+                showToast('这是你自己的评论哦');
+                return;
+            }
             const text = prompt(`回复 ${target.name}：`);
-            if (text && text.trim()) { addComment(time, text.trim(), target.name); showToast('已回复'); maybeTaReplyComment(m); }
+            if (text && text.trim()) {
+                addComment(time, text.trim(), target.name);
+                showToast('已回复');
+                maybeTaReplyComment(m);
+            }
         }
+
+        function taReplyLine() {
+            return pickCard();
+        }
+
         function maybeTaReplyComment(m) {
             if (!m) return;
-            if (Math.random() * 100 >= appData.settings.probs.momentReply) return;
+            if (Math.random() * 100 >= P.momentReply) return;
             const delay = 3000 + Math.random() * 5000;
             setTimeout(() => {
                 const target = appData.moments.find(x => x.time === m.time);
                 if (!target) return;
-                const line = appData.cards[Math.floor(Math.random() * appData.cards.length)];
+                const line = pickCard();
                 if (!line) return;
                 if (!target.comments) target.comments = [];
-                target.comments.push({ name: appData.settings.taName, text: line, replyTo: appData.settings.userName });
+                target.comments.push({
+                    name: appData.settings.taName,
+                    text: line,
+                    replyTo: appData.settings.userName
+                });
                 saveData();
-                if (document.getElementById('page-moments').classList.contains('active')) renderMoments();
+                if (document.getElementById('page-moments').classList.contains('active')) {
+                    renderMoments();
+                } else {
+                    showBanner(appData.settings.taName, "回复了你的评论", appData.settings.taAvatar, () => { closeAllFullPages(); openFullPage('page-moments'); });
+                }
             }, delay);
         }
 
-        let modalAction = null;
-        function showModal(title, text, action) {
-            document.getElementById('confirm-title').textContent = title;
-            document.getElementById('confirm-text').textContent = text;
-            document.getElementById('confirm-modal').classList.add('show');
-            modalAction = action;
+        // ================= 信件 =================
+        function renderLetters() {
+            const list = document.getElementById('letters-list');
+            list.innerHTML = '';
+            [...appData.letters].reverse().forEach(letter => {
+                const card = document.createElement('div');
+                card.className = 'letter-card';
+                card.innerHTML = `
+                    <div style="font-weight:600; font-size:0.9rem;">${letter.sender === 'me' ? '我寄出的信' : `${appData.settings.taName}寄来的信`}</div>
+                    <div class="letter-text">${letter.text}</div>
+                    <div class="letter-date">${new Date(letter.time).toLocaleString()}</div>
+                `;
+                list.appendChild(card);
+            });
         }
-        function closeModal() { document.getElementById('confirm-modal').classList.remove('show'); modalAction = null; }
-        function confirmModalAction() { if(modalAction) modalAction(); closeModal(); }
+        function sendMyLetter() {
+            const input = document.getElementById('my-letter-input');
+            if (!input.value.trim()) return;
+            appData.letters.push({ sender: 'me', text: input.value.trim(), time: Date.now() });
+            input.value = '';
+            saveData(); renderLetters(); showToast('信件已寄出');
+        }
+
+        // ================= 全新悬浮/全屏通话界面逻辑 =================
+        function fmtCallTime(s) {
+            return pad2(Math.floor(s / 60)) + ':' + pad2(s % 60);
+        }
+
+        const btnRejectHTML = `
+            <div class="call-btn-group" onclick="endCall()">
+                <button class="call-action-btn btn-reject">
+                    <svg viewBox="0 0 24 24"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08c-.18-.17-.29-.42-.29-.7 0-.28.11-.53.29-.71C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.18.18.29.43.29.71 0 .28-.11.53-.29.7l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28-.79-.74-1.69-1.36-2.67-1.85-.33-.16-.56-.5-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg>
+                </button>
+                <span class="btn-label">拒绝</span>
+            </div>
+        `;
+        const btnAcceptHTML = `
+            <div class="call-btn-group" onclick="acceptCall()">
+                <button class="call-action-btn btn-accept">
+                    <svg viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
+                </button>
+                <span class="btn-label">接听</span>
+            </div>
+        `;
+
+        function startIncomingCall() {
+            if (document.getElementById('call-screen').classList.contains('active')) return;
+            document.getElementById('call-screen').classList.remove('minimized');
+            callSeconds = 0;
+            document.getElementById('call-avatar-img').src = appData.settings.taAvatar;
+            document.getElementById('call-name-display').textContent = appData.settings.taName;
+            document.getElementById('call-status-text').textContent = '邀请您进行视频通话';
+            document.getElementById('call-action-area').innerHTML = btnRejectHTML + btnAcceptHTML;
+            document.getElementById('call-screen').classList.add('active');
+        }
+
+        function startOutgoingCall() {
+            if (document.getElementById('call-screen').classList.contains('active')) return;
+            if (Math.random() * 100 > P.call) {
+                showToast('对方正忙，请稍后再拨...');
+                return;
+            }
+            document.getElementById('call-screen').classList.remove('minimized');
+            callSeconds = 0;
+            document.getElementById('call-avatar-img').src = appData.settings.taAvatar;
+            document.getElementById('call-name-display').textContent = appData.settings.taName;
+            document.getElementById('call-status-text').textContent = '正在接通...';
+            document.getElementById('call-action-area').innerHTML = `
+                <div class="call-btn-group" onclick="endCall()">
+                    <button class="call-action-btn btn-reject">
+                        <svg viewBox="0 0 24 24"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08c-.18-.17-.29-.42-.29-.7 0-.28.11-.53.29-.71C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.18.18.29.43.29.71 0 .28-.11.53-.29.7l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28-.79-.74-1.69-1.36-2.67-1.85-.33-.16-.56-.5-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg>
+                    </button>
+                    <span class="btn-label">取消</span>
+                </div>
+            `;
+            document.getElementById('call-screen').classList.add('active');
+
+            callConnectTimeout = setTimeout(() => {
+                minimizeCall();
+                document.getElementById('call-status-text').textContent = '通话中 00:00';
+                callTimerInterval = setInterval(() => {
+                    callSeconds++;
+                    document.getElementById('call-status-text').textContent = '通话中 ' + fmtCallTime(callSeconds);
+                }, 1000);
+
+                if (Math.random() * 100 < P.patHangup) {
+                    const delay = 6000 + Math.random() * 14000;
+                    callAutoHangupTimeout = setTimeout(() => endCall(), delay);
+                }
+            }, 900);
+        }
+
+        function acceptCall() {
+            minimizeCall();
+            document.getElementById('call-status-text').textContent = '通话中 00:00';
+            document.getElementById('call-action-area').innerHTML = `
+                <div class="call-btn-group" onclick="endCall()">
+                    <button class="call-action-btn btn-reject">
+                        <svg viewBox="0 0 24 24"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08c-.18-.17-.29-.42-.29-.7 0-.28.11-.53.29-.71C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.18.18.29.43.29.71 0 .28-.11.53-.29.7l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28-.79-.74-1.69-1.36-2.67-1.85-.33-.16-.56-.5-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg>
+                    </button>
+                    <span class="btn-label">挂断</span>
+                </div>
+            `;
+            callTimerInterval = setInterval(() => {
+                callSeconds++;
+                document.getElementById('call-status-text').textContent = '通话中 ' + fmtCallTime(callSeconds);
+            }, 1000);
+
+            if (Math.random() * 100 < P.patHangup) {
+                const delay = 6000 + Math.random() * 14000;
+                callAutoHangupTimeout = setTimeout(() => endCall(), delay);
+            }
+        }
+        
+        function minimizeCall() {
+            document.getElementById('call-screen').classList.add('minimized');
+        }
+
+        function endCall() {
+            clearTimeout(callConnectTimeout); callConnectTimeout = null;
+            clearTimeout(callAutoHangupTimeout); callAutoHangupTimeout = null;
+            if (callTimerInterval) { clearInterval(callTimerInterval); callTimerInterval = null; }
+            
+            if (callSeconds > 0) {
+                const tipText = `通话已结束（${fmtCallTime(callSeconds)}）`;
+                appData.chatHistory.push({ sender: 'tip', text: tipText, timestamp: Date.now() });
+                saveData(); renderChat();
+            }
+
+            callSeconds = 0;
+            const screen = document.getElementById('call-screen');
+            screen.classList.remove('active');
+            screen.classList.remove('minimized');
+            document.getElementById('call-action-area').innerHTML = '';
+        }
+
+        document.getElementById('call-ta-btn').onclick = startOutgoingCall;
+
+        // ================= 设置修改 =================
+        function updateTaName(val) { appData.settings.taName = val.trim() || '家彻'; updateUI(); }
+        function updateUserName(val) { appData.settings.userName = val.trim() || '我'; updateUI(); }
+        function updateSpeed(val) { appData.settings.speed = val; updateUI(); }
+        function updateProb(type, val) { P[type] = parseInt(val, 10); updateUI(); }
+
+        function uploadAvatar(who, e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    if (who === 'ta') appData.settings.taAvatar = ev.target.result;
+                    else appData.settings.userAvatar = ev.target.result;
+                    updateUI();
+                    renderChat();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+        function uploadBg(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (ev) => { appData.settings.bgImage = ev.target.result; updateUI(); };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function resetSettings() {
+            if (confirm('恢复默认会清空全部聊天记录、字卡与设置，确定吗？')) {
+                localStorage.removeItem('soul_app_data');
+                location.reload();
+            }
+        }
 
         function showToast(msg) {
-            const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
-            setTimeout(() => t.classList.remove('show'), 2000);
+            const t = document.getElementById('toast');
+            t.textContent = msg; t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2500);
         }
 
-        function init() {
-            updateUI(); renderChat();
-            if (appData.settings.bgImage && appData.settings.bgImage !== 'none') {
-                document.body.style.backgroundImage = `url(${appData.settings.bgImage})`;
+        // ================= 灵动岛拖拽功能 =================
+        function initDrag() {
+            const dragElement = document.getElementById("call-card-drag");
+            const screen = document.getElementById("call-screen");
+            let startX = 0, startY = 0, initialLeft = 0, initialTop = 0;
+
+            dragElement.addEventListener("touchstart", dragStart, { passive: false });
+            dragElement.addEventListener("mousedown", dragStart);
+
+            function dragStart(e) {
+                if (!screen.classList.contains('minimized')) return;
+                if (e.target.closest('.call-btn-group')) return;
+
+                const evt = e.touches ? e.touches[0] : e;
+                startX = evt.clientX;
+                startY = evt.clientY;
+                
+                screen.style.transform = "none"; 
+                const rect = screen.getBoundingClientRect();
+                screen.style.left = rect.left + "px";
+                screen.style.top = rect.top + "px";
+                
+                initialLeft = rect.left;
+                initialTop = rect.top;
+
+                document.addEventListener("touchmove", dragMove, { passive: false });
+                document.addEventListener("touchend", dragEnd);
+                document.addEventListener("mousemove", dragMove);
+                document.addEventListener("mouseup", dragEnd);
+                
+                if(e.cancelable) e.preventDefault();
             }
-            if (appData.chatHistory.length === 0) addMessage('system', "怎么会呢，我的宇宙里，只有你这一颗星星。");
+
+            function dragMove(e) {
+                const evt = e.touches ? e.touches[0] : e;
+                const dx = evt.clientX - startX;
+                const dy = evt.clientY - startY;
+                
+                let newLeft = initialLeft + dx;
+                let newTop = initialTop + dy;
+
+                const maxLeft = window.innerWidth - screen.offsetWidth;
+                const maxTop = window.innerHeight - screen.offsetHeight;
+                
+                if (newLeft < 0) newLeft = 0;
+                if (newLeft > maxLeft) newLeft = maxLeft;
+                if (newTop < 0) newTop = 0;
+                if (newTop > maxTop) newTop = maxTop;
+
+                screen.style.left = newLeft + "px";
+                screen.style.top = newTop + "px";
+                
+                if(e.cancelable) e.preventDefault();
+            }
+
+            function dragEnd() {
+                document.removeEventListener("touchmove", dragMove);
+                document.removeEventListener("touchend", dragEnd);
+                document.removeEventListener("mousemove", dragMove);
+                document.removeEventListener("mouseup", dragEnd);
+            }
+        }
+
+        // ================= 初始化 =================
+        function init() {
+            updateUI();
+            renderChat();
+            initDrag();
+            if (appData.chatHistory.length === 0) {
+                const first = pickCard();
+                if (first) setTimeout(() => addMessage('system', first), 500);
+            }
+            startProactiveMessages();
         }
         init();
     </script>
