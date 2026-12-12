@@ -5,11 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
     <title>龙狸</title>
     <style>
-        /* 🔥 极限缩放 0.65 */
-        body { zoom: 0.65; -webkit-text-size-adjust: 100%; }
-        :root { --bg-color: #f5f0ed; --bubble-user: rgba(255, 228, 235, 0.9); --bubble-system: rgba(225, 235, 245, 0.9); --text-color: #4a423f; --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; --border-radius: 12px; --box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04); }
+        :root {
+            --bg-color: #f5f0ed;
+            --bubble-user: rgba(255, 228, 235, 0.9);
+            --bubble-system: rgba(225, 235, 245, 0.9);
+            --text-color: #4a423f;
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --border-radius: 14px;
+            --box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+        }
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-        body { font-family: var(--font-family); background-color: var(--bg-color); color: var(--text-color); height: 100vh; display: flex; flex-direction: column; overflow: hidden; transition: background 0.5s ease; background-size: cover; background-position: center; background-attachment: fixed; font-size: 12px; touch-action: manipulation; }
+        
+        /* 锁定屏幕高度，防止输入框悬空 */
+        html, body { height: 100%; overflow: hidden; }
+        /* 基础字号设置为基础 12px，彻底变小 */
+        body { font-family: var(--font-family); background-color: var(--bg-color); color: var(--text-color); display: flex; flex-direction: column; transition: background 0.5s ease; background-size: cover; background-position: center; background-attachment: fixed; font-size: 12px; touch-action: manipulation; }
         
         /* 侧边栏 */
         .drawer-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.3); backdrop-filter: blur(2px); z-index: 1000; display: none; opacity: 0; transition: opacity 0.3s; }
@@ -17,7 +27,7 @@
         .drawer { position: fixed; top: 0; left: -220px; width: 220px; height: 100%; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(20px); z-index: 1001; box-shadow: 5px 0 20px rgba(0,0,0,0.1); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: flex; flex-direction: column; padding: 12px; overflow-y: auto; }
         .drawer.show { transform: translateX(220px); }
         .drawer-profile { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid rgba(0,0,0,0.05); cursor: pointer;}
-        .drawer-avatar { width: 40px; height: 40px; border-radius: 50%; background: #ddd; object-fit: cover; border: 1.5px solid white; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+        .drawer-avatar { width: 36px; height: 36px; border-radius: 50%; background: #ddd; object-fit: cover; border: 1.5px solid white; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
         .drawer-info h3 { font-size: 0.85rem; margin-bottom: 1px; }
         .drawer-info p { font-size: 0.65rem; opacity: 0.6; }
         .drawer-menu { flex: 1; display: flex; flex-direction: column; gap: 4px; }
@@ -26,15 +36,15 @@
         .menu-item .icon { font-size: 0.9rem; }
 
         /* 顶部导航 */
-        header { padding: 5px 8px; display: flex; justify-content: space-between; align-items: center; background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(15px); border-bottom: 1px solid rgba(255, 255, 255, 0.3); z-index: 10; gap: 3px; min-height: 45px; }
-        .header-left, .header-right { display: flex; align-items: center; gap: 4px; cursor: pointer; flex: 0 1 auto; min-width: 0; }
+        header { padding: 6px 10px; display: flex; justify-content: space-between; align-items: center; background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(15px); border-bottom: 1px solid rgba(255, 255, 255, 0.3); z-index: 10; gap: 4px; min-height: 44px; flex-shrink: 0; }
+        .header-left, .header-right { display: flex; align-items: center; gap: 6px; cursor: pointer; flex: 0 1 auto; min-width: 0; }
         .header-right { justify-content: flex-end; }
         .header-avatar { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(255,255,255,0.9); flex-shrink: 0; background: #eee; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
         .header-user-info { display: flex; flex-direction: column; min-width: 0; }
         .header-right .header-user-info { align-items: flex-end; text-align: right; }
-        .header-name { font-size: 0.75rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-        .header-status { font-size: 0.55rem; opacity: 0.7; margin-top: 0px; }
-        .header-actions { display: flex; align-items: center; gap: 3px; margin: 0 3px; flex-shrink: 0; }
+        .header-name { font-size: 0.85rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+        .header-status { font-size: 0.6rem; opacity: 0.7; margin-top: 0px; }
+        .header-actions { display: flex; align-items: center; gap: 4px; margin: 0 4px; flex-shrink: 0; }
         .top-action-btn { background: rgba(255,255,255,0.8); border: 1px solid rgba(255,255,255,0.6); border-radius: 50%; width: 26px; height: 26px; display: flex; justify-content: center; align-items: center; font-size: 0.8rem; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,0.08); transition: transform 0.2s; }
         .top-action-btn:active { transform: scale(0.92); }
 
@@ -47,97 +57,107 @@
         /* 聊天界面 */
         #chat-container { flex: 1; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 8px; scroll-behavior: smooth; position: relative; }
         .msg-block { width: 100%; display: flex; flex-direction: column; gap: 2px; }
-        .day-divider { align-self: center; font-size: 0.55rem; color: #877c78; background: rgba(255,255,255,0.8); padding: 2px 8px; border-radius: 10px; margin: 4px auto 2px; letter-spacing: 0.5px; backdrop-filter: blur(5px); font-weight: 500; }
-        .msg-row { display: flex; width: 100%; align-items: flex-start; gap: 5px; animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; opacity: 0; transform: scale(0.95); }
+        .day-divider { align-self: center; font-size: 0.6rem; color: #877c78; background: rgba(255,255,255,0.8); padding: 2px 8px; border-radius: 10px; margin: 4px auto 2px; letter-spacing: 0.5px; backdrop-filter: blur(5px); font-weight: 500; }
+        .msg-row { display: flex; width: 100%; align-items: flex-start; gap: 6px; animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; opacity: 0; transform: scale(0.95); }
         @keyframes popIn { to { opacity: 1; transform: scale(1); } }
         .msg-row.system { flex-direction: row; justify-content: flex-start; }
         .msg-row.user { flex-direction: row-reverse; justify-content: flex-start; }
-        .msg-avatar { width: 26px; height: 26px; border-radius: 6px; object-fit: cover; flex-shrink: 0; background: #eee; border: 1px solid rgba(0,0,0,0.05); cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+        
+        /* 聊天气泡头像缩小到 28px */
+        .msg-avatar { width: 28px; height: 28px; border-radius: 6px; object-fit: cover; flex-shrink: 0; background: #eee; border: 1px solid rgba(0,0,0,0.05); cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
         .msg-avatar.hidden { visibility: hidden; }
+        
+        /* 气泡字号强制缩减为 0.85rem，内边距缩小 */
         .message { max-width: 70%; padding: 6px 10px 16px 10px; border-radius: var(--border-radius); box-shadow: var(--box-shadow); line-height: 1.4; font-size: 0.85rem; word-wrap: break-word; backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.6); position: relative; user-select: none; letter-spacing: 0.5px; }
         .msg-row.system .message { background-color: var(--bubble-system); color: #3a4550; border-bottom-left-radius: 4px; border-top-left-radius: 4px; }
         .msg-row.user .message { background-color: var(--bubble-user); color: #5a3a40; border-bottom-right-radius: 4px; border-top-right-radius: 4px; }
-        .message.emoji-text { background: transparent; box-shadow: none; border: none; backdrop-filter: none; font-size: 1.8rem; padding: 0 5px; line-height: 1; }
+        
+        .message.emoji-text { background: transparent; box-shadow: none; border: none; backdrop-filter: none; font-size: 1.6rem; padding: 0 4px; line-height: 1; }
         .message.emoji-img { background: transparent; box-shadow: none; border: none; backdrop-filter: none; padding: 0; }
-        .message.emoji-img img { max-width: 80px; max-height: 80px; border-radius: 6px; object-fit: cover; display: block; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+        .message.emoji-img img { max-width: 80px; max-height: 80px; border-radius: 8px; object-fit: cover; display: block; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+        
         .quote-box { background: rgba(255, 255, 255, 0.4); border-left: 2px solid rgba(255, 255, 255, 0.9); padding: 3px 5px; border-radius: 4px; margin-bottom: 4px; font-size: 0.65rem; color: #555; display: flex; flex-direction: column; gap: 1px; backdrop-filter: blur(5px); }
         .quote-box .quote-name { font-weight: 600; color: #777; }
+        
         .msg-footer { position: absolute; bottom: 2px; right: 5px; display: flex; align-items: center; gap: 2px; font-size: 0.45rem; color: rgba(0,0,0,0.35); }
         .msg-status { color: #aaa; transition: color 0.3s; }
         .msg-status.read { color: #7b8d9a; font-weight: 600; }
+        
         .system-tip { text-align: center; font-size: 0.6rem; color: #777; margin: 4px 0; width: 100%; animation: fadeIn 0.3s; }
         .system-tip.clickable { color: #1a73e8; cursor: pointer; text-decoration: underline; }
 
         /* 输入区 */
         .input-area-wrapper { position: relative; background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(15px); border-top: 1px solid rgba(255, 255, 255, 0.3); flex-shrink: 0; padding-bottom: env(safe-area-inset-bottom); }
         .input-area { padding: 4px 6px; display: flex; gap: 4px; align-items: center; justify-content: center; position: relative; }
-        .input-box { flex: 0 1 60%; }
+        .input-box { flex: 0 1 55%; }
         textarea { width: 100%; padding: 5px 8px; border: none; border-radius: 12px; background: rgba(255, 255, 255, 0.98); font-size: 0.85rem; resize: none; outline: none; height: 30px; line-height: 1.3; box-shadow: inset 0 1px 3px rgba(0,0,0,0.08); touch-action: manipulation; }
-        .icon-btn { background: rgba(255, 255, 255, 0.95); color: #555; border: 1px solid rgba(255, 255, 255, 0.8); border-radius: 50%; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: var(--box-shadow); flex-shrink: 0; font-size: 0.8rem; transition: transform 0.2s; }
+        
+        /* 底部按钮缩小 */
+        .icon-btn { background: rgba(255, 255, 255, 0.95); color: #555; border: 1px solid rgba(255, 255, 255, 0.8); border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: var(--box-shadow); flex-shrink: 0; font-size: 0.9rem; transition: transform 0.2s; }
         .icon-btn:active { transform: scale(0.92); }
         .icon-btn svg { width: 14px; height: 14px; fill: currentColor; }
         .action-group { display: flex; gap: 2px; }
-        .emoji-panel { display: none; position: absolute; bottom: 100%; left: 0; background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(15px); border-radius: 10px; padding: 6px; box-shadow: 0 -4px 15px rgba(0,0,0,0.08); grid-template-columns: repeat(5, 1fr); gap: 4px; width: 100%; border: 1px solid rgba(255,255,255,0.6); z-index: 20; max-height: 150px; overflow-y: auto; }
+        
+        .my-quote-preview { display: none; background: rgba(0,0,0,0.06); padding: 4px 6px; font-size: 0.75rem; color: #555; border-bottom: 1px solid rgba(0,0,0,0.05); align-items: center; justify-content: space-between; }
+        .my-quote-preview.show { display: flex; }
+        .my-quote-preview span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 80%; }
+        .my-quote-preview button { background: none; border: none; color: #ff4d4f; font-size: 1rem; cursor: pointer; }
+
+        /* 表情面板 */
+        .emoji-panel { display: none; position: absolute; bottom: 100%; left: 0; background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(15px); border-radius: 12px; padding: 8px; box-shadow: 0 -4px 15px rgba(0,0,0,0.08); grid-template-columns: repeat(5, 1fr); gap: 6px; width: 100%; border: 1px solid rgba(255,255,255,0.6); z-index: 20; max-height: 180px; overflow-y: auto; }
         .emoji-panel.show { display: grid; }
-        .emoji-item { font-size: 1.2rem; cursor: pointer; text-align: center; padding: 3px; border-radius: 4px; display: flex; justify-content: center; align-items: center; }
+        .emoji-item { font-size: 1.4rem; cursor: pointer; text-align: center; padding: 4px; border-radius: 6px; display: flex; justify-content: center; align-items: center; }
         .emoji-item img { width: 100%; height: 100%; object-fit: contain; border-radius: 4px; }
 
-        /* 悬浮通话 */
-        .call-float { position: fixed; top: 50px; right: 8px; width: 90px; height: 36px; background: rgba(30, 30, 35, 0.95); backdrop-filter: blur(10px); border-radius: 18px; display: none; align-items: center; justify-content: space-between; padding: 0 4px 0 2px; z-index: 9999; box-shadow: 0 6px 20px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1); touch-action: none; cursor: grab; }
+        /* 悬浮通话小窗 */
+        .call-float { position: fixed; top: 60px; right: 10px; width: 110px; height: 40px; background: rgba(30, 30, 35, 0.95); backdrop-filter: blur(10px); border-radius: 20px; display: none; align-items: center; justify-content: space-between; padding: 0 5px 0 3px; z-index: 9999; box-shadow: 0 6px 20px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1); touch-action: none; cursor: grab; }
         .call-float.show { display: flex; }
-        .call-float img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; pointer-events: none; border: 1px solid rgba(255,255,255,0.2); }
-        .call-float-info { display: flex; flex-direction: column; pointer-events: none; margin-left: 3px; flex: 1; }
-        .call-float-name { color: #fff; font-size: 0.55rem; font-weight: 500; }
-        .call-float-timer { color: #34c759; font-size: 0.45rem; display: flex; align-items: center; gap: 2px; margin-top: 0px;}
-        .call-float-btn { width: 24px; height: 24px; background: #ff3b30; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
-        .call-float-btn svg { width: 12px; height: 12px; fill: white; }
+        .call-float img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; pointer-events: none; border: 1px solid rgba(255,255,255,0.2); }
+        .call-float-info { display: flex; flex-direction: column; pointer-events: none; margin-left: 4px; flex: 1; }
+        .call-float-name { color: #fff; font-size: 0.65rem; font-weight: 500; }
+        .call-float-timer { color: #34c759; font-size: 0.5rem; display: flex; align-items: center; gap: 2px; margin-top: 0px;}
+        .call-float-btn { width: 28px; height: 28px; background: #ff3b30; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+        .call-float-btn svg { width: 14px; height: 14px; fill: white; }
 
         /* 全屏页面 */
         .full-page { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-color); background-size: cover; background-position: center; z-index: 500; display: none; flex-direction: column; }
         .full-page.active { display: flex; }
-        .page-header { padding: 6px 8px; display: flex; align-items: center; background: rgba(255,255,255,0.8); border-bottom: 1px solid rgba(0,0,0,0.05); flex-shrink: 0; }
-        .back-btn { background: none; border: none; font-size: 1rem; margin-right: 6px; cursor: pointer; }
-        .page-title { font-size: 0.85rem; font-weight: 600; }
+        .page-header { padding: 8px 10px; display: flex; align-items: center; background: rgba(255,255,255,0.8); border-bottom: 1px solid rgba(0,0,0,0.05); flex-shrink: 0; }
+        .back-btn { background: none; border: none; font-size: 1.1rem; margin-right: 8px; cursor: pointer; }
+        .page-title { font-size: 1rem; font-weight: 600; }
         .page-content { flex: 1; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 8px; }
 
         /* 网格设置 */
-        .grid-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
-        .grid-item { background: rgba(255,255,255,0.9); border-radius: 8px; padding: 8px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; box-shadow: var(--box-shadow); cursor: pointer; }
-        .grid-item .icon { font-size: 1rem; }
-        .grid-item .text { font-size: 0.7rem; font-weight: 500; color: #333; }
+        .grid-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+        .grid-item { background: rgba(255,255,255,0.9); border-radius: 10px; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-shadow: var(--box-shadow); cursor: pointer; }
+        .grid-item .icon { font-size: 1.1rem; }
+        .grid-item .text { font-size: 0.75rem; font-weight: 500; color: #333; }
 
         /* 列表、卡片、设置组 */
-        .list-item { background: rgba(255,255,255,0.85); border-radius: 6px; padding: 6px 8px; box-shadow: var(--box-shadow); display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; margin-bottom: 4px;}
-        .list-item .delete-btn { color: #ff4d4f; background: none; border: none; cursor: pointer; font-size: 0.75rem; }
-        .setting-group { background: rgba(255,255,255,0.8); border-radius: 8px; padding: 8px; margin-bottom: 6px; }
-        .setting-item { margin-bottom: 6px; }
-        .setting-item label { display: block; font-size: 0.75rem; margin-bottom: 3px; font-weight: 600; }
-        .setting-item input[type="text"], .setting-item select, .setting-item input[type="number"] { width: 100%; padding: 5px; border: 1px solid rgba(0,0,0,0.1); border-radius: 4px; font-size: 0.75rem; }
-        .btn { padding: 5px 8px; border-radius: 4px; background: rgba(255,255,255,0.9); cursor: pointer; font-size: 0.75rem; border: 1px solid rgba(0,0,0,0.1); width: 100%; margin-bottom: 4px; }
+        .list-item { background: rgba(255,255,255,0.85); border-radius: 8px; padding: 8px 10px; box-shadow: var(--box-shadow); display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; margin-bottom: 6px;}
+        .list-item .delete-btn { color: #ff4d4f; background: none; border: none; cursor: pointer; font-size: 0.8rem; }
+        .setting-group { background: rgba(255,255,255,0.8); border-radius: 10px; padding: 10px; margin-bottom: 8px; }
+        .setting-item { margin-bottom: 8px; }
+        .setting-item label { display: block; font-size: 0.8rem; margin-bottom: 4px; font-weight: 600; }
+        .setting-item input[type="text"], .setting-item select, .setting-item input[type="number"] { width: 100%; padding: 6px; border: 1px solid rgba(0,0,0,0.1); border-radius: 6px; font-size: 0.8rem; }
+        .btn { padding: 6px 10px; border-radius: 6px; background: rgba(255,255,255,0.9); cursor: pointer; font-size: 0.8rem; border: 1px solid rgba(0,0,0,0.1); width: 100%; margin-bottom: 6px; }
         .btn-primary { background: #b8a9a6; color: white; border: none; }
         .btn-danger { background: #ffcccc; color: #a00; border: none; font-weight: bold; }
 
         /* 朋友圈 */
-        .moment-card { background: rgba(255,255,255,0.9); border-radius: 6px; padding: 8px; box-shadow: var(--box-shadow); display: flex; flex-direction: column; gap: 4px; margin-bottom: 6px; }
-        .moment-header { display: flex; align-items: center; gap: 4px; }
-        .moment-avatar { width: 24px; height: 24px; border-radius: 4px; object-fit: cover; }
-        .moment-content { font-size: 0.8rem; line-height: 1.3; }
-        .moment-img { max-width: 100px; max-height: 100px; border-radius: 4px; margin-top: 3px; }
+        .moment-card { background: rgba(255,255,255,0.9); border-radius: 10px; padding: 10px; box-shadow: var(--box-shadow); display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+        .moment-header { display: flex; align-items: center; gap: 6px; }
+        .moment-avatar { width: 30px; height: 30px; border-radius: 6px; object-fit: cover; }
+        .moment-content { font-size: 0.85rem; line-height: 1.4; }
         .moment-actions { display: flex; gap: 10px; font-size: 0.75rem; color: #666; margin-top: 3px; }
-        .moment-interactions { background: rgba(0,0,0,0.04); padding: 6px; border-radius: 6px; font-size: 0.7rem; margin-top: 4px; display: flex; flex-direction: column; gap: 4px;}
-        .interaction-line { display: flex; gap: 4px; }
-        .interaction-name { color: #7b8d9a; font-weight: 600; }
-        .comment-line { align-items: flex-start; }
-        .comment-line > span:first-child { flex: 1; line-height: 1.4; word-break: break-word; }
-        .reply-btn { flex-shrink: 0; font-size: 0.65rem; color: #9b8a97; cursor: pointer; padding-left: 6px; }
-        .add-area { display: flex; flex-direction: column; gap: 4px; background: rgba(255,255,255,0.8); padding: 8px; border-radius: 6px; margin-bottom: 6px;}
-        .add-area textarea, .add-area input { width: 100%; padding: 5px; border: 1px solid #ccc; border-radius: 4px; font-size: 0.8rem; }
+        .add-area { display: flex; flex-direction: column; gap: 6px; background: rgba(255,255,255,0.8); padding: 10px; border-radius: 8px; margin-bottom: 8px;}
+        .add-area textarea, .add-area input { width: 100%; padding: 6px; border: 1px solid #ccc; border-radius: 6px; font-size: 0.85rem; }
 
         /* 弹窗 */
         .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 12000; display: none; align-items: center; justify-content: center; padding: 15px; }
         .modal.show { display: flex; }
-        .modal-box { background: #fff; border-radius: 10px; padding: 10px; width: 100%; max-width: 260px; text-align: center; }
-        .toast { position: fixed; top: 8px; left: 50%; transform: translateX(-50%) translateY(-8px); background: rgba(0,0,0,0.8); color: white; padding: 4px 10px; border-radius: 12px; font-size: 0.7rem; opacity: 0; transition: all 0.3s; z-index: 10000; pointer-events: none; }
+        .modal-box { background: #fff; border-radius: 12px; padding: 12px; width: 100%; max-width: 280px; text-align: center; }
+        .toast { position: fixed; top: 10px; left: 50%; transform: translateX(-50%) translateY(-10px); background: rgba(0,0,0,0.8); color: white; padding: 6px 12px; border-radius: 15px; font-size: 0.75rem; opacity: 0; transition: all 0.3s; z-index: 10000; pointer-events: none; }
         .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     </style>
 </head>
@@ -169,7 +189,7 @@
         </div>
         
         <div class="header-actions">
-            <div class="top-action-btn" onclick="openMomentsPage()" title="灵魂动态">🌌</div>
+            <div class="top-action-btn" onclick="openMomentsPage()" title="灵魂动态">🎇</div>
             <div class="top-action-btn" onclick="openCardsPage()" title="字卡管理">📇</div>
             <div class="top-action-btn" onclick="openSettingsPanel()" title="设置中心">⚙️</div>
         </div>
@@ -193,9 +213,9 @@
             </div>
 
             <div class="input-area-wrapper">
-                <div class="my-quote-preview" id="my-quote-preview" style="display:none; background:rgba(0,0,0,0.06); padding:4px 6px; font-size:0.75rem; align-items:center; justify-content:space-between;">
-                    <span id="my-quote-text" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:80%;">引用内容...</span>
-                    <button onclick="cancelMyQuote()" style="background:none; border:none; color:#ff4d4f; font-size:0.9rem;">✕</button>
+                <div class="my-quote-preview" id="my-quote-preview">
+                    <span id="my-quote-text">引用内容...</span>
+                    <button onclick="cancelMyQuote()">✕</button>
                 </div>
                 <div class="emoji-panel" id="emoji-panel"></div>
                 <div class="input-area">
@@ -204,7 +224,7 @@
                         <button class="icon-btn" id="pat-btn">👋</button>
                         <button class="icon-btn" id="call-ta-btn" style="background: #e8f0fe; color: #1a73e8;">📞</button>
                     </div>
-                    <div class="input-box"><textarea id="user-input" rows="1" placeholder="输入消息..."></textarea></div>
+                    <div class="input-box"><textarea id="user-input" rows="1" placeholder="长按气泡引用..."></textarea></div>
                     <button class="icon-btn" id="send-btn"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
                 </div>
             </div>
@@ -228,8 +248,8 @@
         <div class="page-header"><button class="back-btn" onclick="closePage('page-settings')">←</button><div class="page-title">设置中心</div></div>
         <div class="page-content">
             <div class="grid-container">
-                <div class="grid-item" onclick="openProfilePage('ta')"><div class="icon">👤</div><div class="text">Ta的资料</div></div>
-                <div class="grid-item" onclick="openProfilePage('me')"><div class="icon">🙋</div><div class="text">我的资料</div></div>
+                <div class="grid-item" onclick="openProfilePage('ta')"><div class="icon">🐲</div><div class="text">Ta的资料</div></div>
+                <div class="grid-item" onclick="openProfilePage('me')"><div class="icon">🐈</div><div class="text">我的资料</div></div>
                 <div class="grid-item" onclick="openStatusPage()"><div class="icon">💭</div><div class="text">Ta的状态库</div></div>
                 <div class="grid-item" onclick="openCardsPage()"><div class="icon">📇</div><div class="text">字卡管理</div></div>
                 <div class="grid-item" onclick="openEmojiPage()"><div class="icon">😀</div><div class="text">表情包管理</div></div>
@@ -248,24 +268,24 @@
     <div class="full-page" id="page-status">
         <div class="page-header"><button class="back-btn" onclick="closePage('page-status')">←</button><div class="page-title">Ta的状态库</div></div>
         <div class="page-content">
-            <textarea id="new-status-input" rows="4" placeholder="一行代表一个状态，如：&#10;在线&#10;忙线中&#10;在公司摸鱼" style="width:100%; padding:6px; border-radius:4px; border:1px solid #ddd; margin-bottom:6px; font-size:0.75rem;"></textarea>
+            <textarea id="new-status-input" rows="4" placeholder="一行代表一个状态，如：&#10;在线&#10;忙线中&#10;在公司摸鱼" style="width:100%; padding:8px; border-radius:6px; border:1px solid #ddd; margin-bottom:8px; font-size:0.8rem;"></textarea>
             <button class="btn btn-primary" onclick="addStatus()">批量添加</button>
-            <div id="status-list" style="display:flex; flex-wrap:wrap; gap:4px; margin-top:10px;"></div>
+            <div id="status-list" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;"></div>
         </div>
     </div>
 
     <div class="full-page" id="page-cards">
         <div class="page-header"><button class="back-btn" onclick="closePage('page-cards')">←</button><div class="page-title">字卡管理</div></div>
         <div class="page-content">
-            <textarea id="new-card-input" rows="4" placeholder="一行代表一张字卡..." style="width:100%; padding:6px; border-radius:4px; border:1px solid #ccc; margin-bottom:6px; font-size:0.75rem;"></textarea>
-            <div style="display:flex; gap:6px; margin-bottom:4px;">
+            <textarea id="new-card-input" rows="4" placeholder="一行代表一张字卡..." style="width:100%; padding:8px; border-radius:6px; border:1px solid #ccc; margin-bottom:8px; font-size:0.8rem;"></textarea>
+            <div style="display:flex; gap:6px; margin-bottom:6px;">
                 <button class="btn btn-primary" onclick="addCards()" style="flex:1;">批量添加</button>
                 <button class="btn" onclick="dedupeCards()" style="flex:1;">一键去重</button>
             </div>
             <button class="btn" onclick="exportCards()">导出字卡</button>
             <button class="btn" onclick="document.getElementById('import-card-file').click()">导入字卡</button>
             <input type="file" id="import-card-file" style="display:none;" onchange="importCards(event)" accept=".txt">
-            <div id="cards-list" style="margin-top:10px;"></div>
+            <div id="cards-list" style="margin-top:12px;"></div>
         </div>
     </div>
 
@@ -274,23 +294,23 @@
         <div class="page-content">
             <div class="setting-group">
                 <h3>我的专属表情包</h3>
-                <div style="display:flex; gap:4px; margin:6px 0;">
+                <div style="display:flex; gap:6px; margin:8px 0;">
                     <input type="text" id="new-emoji-me-text" placeholder="输入文字" style="flex:1;">
                     <button class="btn" onclick="addEmojiText('me')">添加</button>
                     <button class="btn" onclick="document.getElementById('emoji-file-me').click()">传图</button>
                     <input type="file" id="emoji-file-me" accept="image/*" multiple style="display:none;" onchange="handleMultiEmojiUpload('me', this)">
                 </div>
-                <div id="emoji-list-me" style="display:grid; grid-template-columns: repeat(4, 1fr); gap:4px;"></div>
+                <div id="emoji-list-me" style="display:grid; grid-template-columns: repeat(4, 1fr); gap:6px;"></div>
             </div>
             <div class="setting-group">
                 <h3>Ta的专属表情包</h3>
-                <div style="display:flex; gap:4px; margin:6px 0;">
+                <div style="display:flex; gap:6px; margin:8px 0;">
                     <input type="text" id="new-emoji-ta-text" placeholder="输入文字" style="flex:1;">
                     <button class="btn" onclick="addEmojiText('ta')">添加</button>
                     <button class="btn" onclick="document.getElementById('emoji-file-ta').click()">传图</button>
                     <input type="file" id="emoji-file-ta" accept="image/*" multiple style="display:none;" onchange="handleMultiEmojiUpload('ta', this)">
                 </div>
-                <div id="emoji-list-ta" style="display:grid; grid-template-columns: repeat(4, 1fr); gap:4px;"></div>
+                <div id="emoji-list-ta" style="display:grid; grid-template-columns: repeat(4, 1fr); gap:6px;"></div>
             </div>
         </div>
     </div>
@@ -298,9 +318,9 @@
     <div class="full-page" id="page-pat">
         <div class="page-header"><button class="back-btn" onclick="closePage('page-pat')">←</button><div class="page-title">拍一拍动作</div></div>
         <div class="page-content">
-            <textarea id="new-pat-action-input" rows="3" placeholder="一行代表一个动作，如：&#10;揉了揉&#10;亲了亲&#10;抱了抱" style="width:100%; padding:6px; border-radius:4px; border:1px solid #ddd; margin-bottom:6px; font-size:0.75rem;"></textarea>
+            <textarea id="new-pat-action-input" rows="3" placeholder="一行代表一个动作，如：&#10;揉了揉&#10;亲了亲&#10;抱了抱" style="width:100%; padding:8px; border-radius:6px; border:1px solid #ddd; margin-bottom:8px; font-size:0.8rem;"></textarea>
             <button class="btn btn-primary" onclick="addPatAction()">批量添加</button>
-            <div id="pat-action-list" style="display:flex; flex-wrap:wrap; gap:4px; margin-top:10px;"></div>
+            <div id="pat-action-list" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;"></div>
         </div>
     </div>
 
@@ -363,7 +383,7 @@
         <div class="page-content">
             <div class="add-area">
                 <textarea id="my-moment-input" placeholder="记录此刻..." rows="2"></textarea>
-                <div style="display:flex; gap:4px; margin-top:4px;">
+                <div style="display:flex; gap:6px; margin-top:4px;">
                     <button class="btn" onclick="selectMomentEmoji()" style="flex:1;">添加图片</button>
                     <button class="btn btn-primary" onclick="postMoment()" style="flex:1;">发布动态</button>
                 </div>
@@ -373,7 +393,6 @@
         </div>
     </div>
 
-    <!-- 通用弹窗 -->
     <div class="modal" id="confirm-modal">
         <div class="modal-box">
             <div class="page-title" id="confirm-title" style="margin-bottom:10px;">提示</div>
@@ -385,11 +404,10 @@
         </div>
     </div>
 
-    <!-- 电话挽留弹窗 -->
     <div class="modal" id="call-keep-modal">
-        <div class="modal-box" style="max-width:280px;">
-            <div style="font-size:1.2rem; margin-bottom:10px;">📞</div>
-            <div style="font-size:0.9rem; font-weight:600; margin-bottom:15px; color:#333;" id="call-keep-text">不再陪陪我吗？这就走了...</div>
+        <div class="modal-box">
+            <div style="font-size:1.5rem; margin-bottom:8px;">📞</div>
+            <div style="font-size:1rem; font-weight:600; margin-bottom:15px; color:#333;" id="call-keep-text">不再陪陪我吗？这就走了...</div>
             <div style="display:flex; gap:6px;">
                 <button class="btn" onclick="confirmEndCall()" style="background:#ff4d4f; color:white; border:none;">继续挂断</button>
                 <button class="btn btn-primary" onclick="cancelEndCall()">留下陪Ta</button>
@@ -400,13 +418,12 @@
     <div class="toast" id="toast"></div>
 
     <script>
-        // ================= 默认数据 =================
         const DEFAULT_CARDS = ["怎么会呢，我的宇宙里，只有你这一颗星星。", "说过的情话，只对你一个人生效。", "别人是过客，你是归途。"];
         const DEFAULT_EMOJIS_ME = ['😀','😃','😄','😁','😆','😅','😂','🤣','😊','😇'];
         const DEFAULT_EMOJIS_TA = ['😀','😃','😄','😁','😆','😅','😂','🤣','😊','😇'];
         const DEFAULT_PAT_ACTIONS = ["拍了拍", "亲了亲", "抱了抱"];
         
-        let appData = JSON.parse(localStorage.getItem('soul_app_data_v6')) || {
+        let appData = JSON.parse(localStorage.getItem('soul_app_data_v8')) || {
             cards: [...DEFAULT_CARDS],
             chatHistory: [], moments: [],
             emojis: { me: [...DEFAULT_EMOJIS_ME], ta: [...DEFAULT_EMOJIS_TA] },
@@ -420,7 +437,6 @@
             }
         };
 
-        // 兼容旧数据
         if(!appData.moments) appData.moments = [];
         if(!appData.settings.statusList) appData.settings.statusList = ["在线", "忙线中", "发呆中", "在公司摸鱼", "刚睡醒", "想你了"];
         if(!appData.settings.patActions) appData.settings.patActions = [...DEFAULT_PAT_ACTIONS];
@@ -428,36 +444,23 @@
         let callTimerInterval = null;
         let callSeconds = 0;
         let currentMyQuote = null;
-        let pendingStatusAsk = null;
         let currentMomentImg = null;
+        let pendingStatusAsk = null;
+        let isPleading = false;
 
-        // ================= 工具函数 =================
         function pad2(n) { return String(n).padStart(2, '0'); }
-        function timeLabel(ts) {
-            const d = new Date(ts);
-            return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
-        }
-        function dayLabel(ts) {
-            const d = new Date(ts);
-            const week = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
-            return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + week[d.getDay()];
-        }
-        function momentTimeLabel(ts) {
-            const d = new Date(ts);
-            return `${d.getMonth() + 1}月${d.getDate()}日 ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
-        }
-        function saveData() { localStorage.setItem('soul_app_data_v6', JSON.stringify(appData)); updateUI(); }
+        function timeLabel(ts) { const d = new Date(ts); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()); }
+        function dayLabel(ts) { const d = new Date(ts); const week = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六']; return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + week[d.getDay()]; }
+        function momentTimeLabel(ts) { const d = new Date(ts); return `${d.getMonth() + 1}月${d.getDate()}日 ${pad2(d.getHours())}:${pad2(d.getMinutes())}`; }
+        function saveData() { localStorage.setItem('soul_app_data_v8', JSON.stringify(appData)); updateUI(); }
 
-        // ================= UI 渲染 =================
         function updateUI() {
             document.getElementById('main-ta-avatar').src = appData.settings.taAvatar;
             document.getElementById('main-ta-name').textContent = appData.settings.taName;
             document.getElementById('main-ta-status').textContent = appData.settings.taStatus;
-            
             document.getElementById('main-my-avatar').src = appData.settings.userAvatar;
             document.getElementById('main-my-name').textContent = appData.settings.userName;
             document.getElementById('main-my-status').textContent = appData.settings.userStatus;
-            
             document.getElementById('drawer-user-avatar').src = appData.settings.userAvatar;
             document.getElementById('drawer-user-name').textContent = appData.settings.userName;
         }
@@ -500,21 +503,13 @@
                 
                 let inner = '';
                 if (msg.quoteText) inner += `<div class="quote-box"><span>${msg.quoteText}</span></div>`;
-                
-                if (msg.text.startsWith('data:image') || msg.text.startsWith('http')) {
-                    bubble.classList.add('emoji-img');
-                    inner += `<img src="${msg.text}" alt="表情">`;
-                } else if (/^[\uD800-\uDBFF\uDC00-\uDFFF\s]+$/.test(msg.text) || (msg.text.length <= 2 && !/[\u4e00-\u9fa5]/.test(msg.text))) {
-                    bubble.classList.add('emoji-text');
-                    inner += msg.text;
-                } else {
-                    inner += `<div>${msg.text}</div>`;
-                }
+                if (msg.text.startsWith('data:image') || msg.text.startsWith('http')) { bubble.classList.add('emoji-img'); inner += `<img src="${msg.text}" alt="表情">`; }
+                else if (/^[\uD800-\uDBFF\uDC00-\uDFFF\s]+$/.test(msg.text) || (msg.text.length <= 2 && !/[\u4e00-\u9fa5]/.test(msg.text))) { bubble.classList.add('emoji-text'); inner += msg.text; }
+                else { inner += `<div>${msg.text}</div>`; }
                 
                 let footer = `<div class="msg-footer"><span>${timeLabel(msg.timestamp)}</span>`;
                 if (msg.sender === 'user') footer += `<span class="msg-status ${msg.isRead ? 'read' : ''}">${msg.isRead ? '已读' : '未读'}</span>`;
                 footer += `</div>`;
-                
                 bubble.innerHTML = inner + footer;
 
                 let pressTimer;
@@ -537,30 +532,25 @@
 
         function setQuote(text, sender) {
             currentMyQuote = text;
-            document.getElementById('my-quote-preview').style.display = 'flex';
+            document.getElementById('my-quote-preview').classList.add('show');
             document.getElementById('my-quote-text').textContent = (sender === 'user' ? '我: ' : 'Ta: ') + text;
             document.getElementById('user-input').focus();
         }
         function cancelMyQuote() {
             currentMyQuote = null;
-            document.getElementById('my-quote-preview').style.display = 'none';
+            document.getElementById('my-quote-preview').classList.remove('show');
         }
 
-        // ================= 逻辑交互 =================
         function handleSend() {
             const input = document.getElementById('user-input');
             if (!input.value.trim()) return;
             addMessage('user', input.value.trim(), { quoteText: currentMyQuote, isRead: false });
-            input.value = ''; input.placeholder = '输入消息...'; cancelMyQuote();
+            input.value = ''; input.placeholder = '长按气泡引用...'; cancelMyQuote();
         }
 
         document.getElementById('send-btn').onclick = handleSend;
-        
         document.getElementById('user-input').addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' && !e.shiftKey) { 
-                e.preventDefault(); 
-                handleSend(); 
-            }
+            if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); }
         });
 
         function triggerAI(userText) {
@@ -572,7 +562,6 @@
             document.getElementById('typing-indicator').style.display = 'block';
             setTimeout(() => {
                 document.getElementById('typing-indicator').style.display = 'none';
-                
                 if (Math.random() < 0.1) {
                     pendingStatusAsk = appData.settings.userStatus;
                     showModal('Ta 想把你的状态', `Ta 觉得你的状态“${pendingStatusAsk}”很不错，想加进自己的状态库，你同意吗？`, () => {
@@ -581,16 +570,13 @@
                         addMessage('tip', `你同意了 Ta 使用“${pendingStatusAsk}”状态`);
                     });
                 }
-
                 const card = appData.cards[Math.floor(Math.random() * appData.cards.length)];
                 if (card) addMessage('system', card);
             }, 1500);
         }
 
-        // ================= 悬浮通话 =================
         const callFloat = document.getElementById('call-float');
         let isDragging = false, startX, startY, initialX, initialY;
-        let isPleading = false; 
 
         document.getElementById('call-ta-btn').onclick = () => {
             callSeconds = 0;
@@ -598,7 +584,6 @@
             document.getElementById('call-float-name').textContent = appData.settings.taName;
             document.getElementById('call-float-timer').textContent = '00:00';
             callFloat.classList.add('show');
-            
             clearInterval(callTimerInterval);
             callTimerInterval = setInterval(() => {
                 callSeconds++;
@@ -634,7 +619,6 @@
         }
         function endDrag() { isDragging = false; callFloat.style.transition = ''; }
 
-        // 电话挽留逻辑
         function askEndCall() {
             if (!isPleading && Math.random() < appData.settings.probs.patHangup / 100) {
                 document.getElementById('call-keep-modal').classList.add('show');
@@ -651,19 +635,15 @@
             addMessage('tip', `通话已挂断 (通话时长 ${duration})`);
             isPleading = false;
         }
-        function cancelEndCall() {
-            document.getElementById('call-keep-modal').classList.remove('show');
-        }
+        function cancelEndCall() { document.getElementById('call-keep-modal').classList.remove('show'); }
 
-        // ================= 设置与子页面 =================
         function toggleDrawer() { document.getElementById('drawer').classList.toggle('show'); document.getElementById('drawer-overlay').classList.toggle('show'); }
         document.getElementById('drawer-overlay').onclick = toggleDrawer;
-
         function openSettingsPanel() { if(document.getElementById('drawer').classList.contains('show')) toggleDrawer(); document.getElementById('page-settings').classList.add('active'); }
         function openMomentsPage() { if(document.getElementById('drawer').classList.contains('show')) toggleDrawer(); document.getElementById('page-moments').classList.add('active'); renderMoments(); }
         function closePage(id) { document.getElementById(id).classList.remove('active'); }
-
         function openMyProfile() { openProfilePage('me'); }
+
         function openProfilePage(who) {
             document.getElementById('page-profile').classList.add('active');
             document.getElementById('profile-title').textContent = who === 'ta' ? 'Ta的资料' : '我的资料';
@@ -699,7 +679,6 @@
             document.getElementById('profile-content').innerHTML = html;
         }
 
-        // 处理上传头像图片的函数
         function uploadAvatar(who, e) {
             const file = e.target.files[0];
             if (file) {
@@ -707,19 +686,13 @@
                 reader.onload = (ev) => {
                     if (who === 'ta') appData.settings.taAvatar = ev.target.result;
                     else appData.settings.userAvatar = ev.target.result;
-                    saveData(); 
-                    renderChat(); 
-                    openProfilePage(who); 
-                    showToast('头像更新成功');
+                    saveData(); renderChat(); openProfilePage(who); showToast('头像更新成功');
                 };
                 reader.readAsDataURL(file);
             }
         }
 
-        function openStatusPage() {
-            document.getElementById('page-status').classList.add('active');
-            renderStatusList();
-        }
+        function openStatusPage() { document.getElementById('page-status').classList.add('active'); renderStatusList(); }
         function renderStatusList() {
             const list = document.getElementById('status-list');
             if (!list) return;
@@ -861,7 +834,7 @@
             const a = document.createElement('a'); a.href = url; a.download = name; a.click(); URL.revokeObjectURL(url);
         }
         function clearChat() { if(confirm('确定清空聊天记录吗？')) { appData.chatHistory = []; saveData(); renderChat(); showToast('已清空'); } }
-        function resetAll() { if(confirm('确定重置所有数据吗？不可恢复！')) { localStorage.removeItem('soul_app_data_v6'); location.reload(); } }
+        function resetAll() { if(confirm('确定重置所有数据吗？不可恢复！')) { localStorage.removeItem('soul_app_data_v8'); location.reload(); } }
 
         function openProbPage() {
             document.getElementById('page-prob').classList.add('active');
@@ -902,12 +875,11 @@
         }
         function resetSettings() {
             if (confirm('恢复默认会清空全部聊天记录、字卡与设置，确定吗？')) {
-                localStorage.removeItem('soul_app_data_v6');
+                localStorage.removeItem('soul_app_data_v8');
                 location.reload();
             }
         }
 
-        // 朋友圈
         function selectMomentEmoji() {
             const input = document.createElement('input');
             input.type = 'file'; input.accept = 'image/*';
@@ -917,7 +889,7 @@
                     const reader = new FileReader();
                     reader.onload = (ev) => {
                         currentMomentImg = ev.target.result;
-                        document.getElementById('moment-preview-img').innerHTML = `<img src="${currentMomentImg}" style="width:80px; border-radius:4px; margin-top:4px;">`;
+                        document.getElementById('moment-preview-img').innerHTML = `<img src="${currentMomentImg}" style="width:100px; border-radius:8px; margin-top:8px;">`;
                     };
                     reader.readAsDataURL(file);
                 }
@@ -953,7 +925,7 @@
                     <div class="moment-header">
                         <img src="${avatarSrc}" class="moment-avatar" alt="">
                         <div class="moment-user-info">
-                            <div class="moment-name" style="font-size:0.8rem; font-weight:bold;">${nameStr}</div>
+                            <div class="moment-name" style="font-size:0.85rem; font-weight:bold;">${nameStr}</div>
                             <div class="moment-time" style="font-size:0.6rem; color:#999;">${momentTimeLabel(m.time)}</div>
                         </div>
                     </div>
