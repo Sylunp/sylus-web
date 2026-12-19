@@ -39,18 +39,18 @@
         }
 
         /* ================= 侧边栏 ================= */
-        .drawer-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.3); z-index: 1000; display: none; opacity: 0; transition: opacity 0.2s; }
+        .drawer-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.3); z-index: 1000; display: none; opacity: 0; transition: opacity 0.25s; }
         .drawer-overlay.show { display: block; opacity: 1; }
         .drawer {
             position: absolute; top: 0; left: -220px; width: 220px; height: 100%;
-            background: rgba(255, 255, 255, 0.98);
+            background: rgba(255, 255, 255, 0.96);
             z-index: 1001; box-shadow: 5px 0 20px rgba(0,0,0,0.1);
-            transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition: transform 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             display: flex; flex-direction: column; padding: 15px; overflow-y: auto;
         }
         .drawer.show { transform: translateX(220px); }
         .drawer-profile { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(0,0,0,0.05); cursor: pointer;}
-        .drawer-avatar { width: 40px; height: 40px; border-radius: 50%; background: #ddd; object-fit: cover; border: 1px solid white; }
+        .drawer-avatar { width: 40px; height: 40px; border-radius: 50%; background: #ddd; object-fit: cover; border: 1px solid white; box-shadow: 0 1px 5px rgba(0,0,0,0.1); }
         .drawer-info h3 { font-size: 1rem; margin-bottom: 2px; }
         .drawer-info p { font-size: 0.8rem; opacity: 0.6; }
         .drawer-menu { flex: 1; display: flex; flex-direction: column; gap: 4px; }
@@ -63,13 +63,13 @@
         /* ================= 顶部导航 ================= */
         header {
             padding: 8px 10px; display: flex; justify-content: space-between; align-items: center;
-            background: rgba(255, 255, 255, 0.95);
-            border-bottom: 1px solid rgba(0, 0, 0, 0.05); z-index: 10; gap: 8px; min-height: 50px;
+            background: rgba(255, 255, 255, 0.85);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04); z-index: 10; gap: 8px; min-height: 50px;
             flex-shrink: 0; width: 100%;
         }
         .header-left, .header-right { display: flex; align-items: center; gap: 8px; cursor: pointer; flex: 0 1 auto; min-width: 0; }
         .header-right { justify-content: flex-end; }
-        .header-avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(255,255,255,0.9); flex-shrink: 0; background: #eee; }
+        .header-avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(255,255,255,0.9); flex-shrink: 0; background: #eee; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
         .header-user-info { display: flex; flex-direction: column; min-width: 0; }
         .header-right .header-user-info { align-items: flex-end; text-align: right; }
         .header-name { font-size: 1rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
@@ -83,8 +83,8 @@
             flex-shrink: 0;
         }
         .top-action-btn {
-            background: rgba(255,255,255,0.9);
-            border: 1px solid rgba(0,0,0,0.05);
+            background: rgba(255,255,255,0.8);
+            border: 1px solid rgba(255,255,255,0.6);
             border-radius: 50%;
             width: 32px;
             height: 32px;
@@ -93,6 +93,7 @@
             align-items: center;
             font-size: 1rem;
             cursor: pointer;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.04);
             transition: transform 0.15s;
         }
         .top-action-btn:active { transform: scale(0.92); }
@@ -109,11 +110,11 @@
         .page.active { display: flex; }
 
         /* ================= 聊天界面 ================= */
-        #chat-container { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 10px; display: flex; flex-direction: column; gap: 8px; position: relative; width: 100%; -webkit-overflow-scrolling: touch; will-change: scroll-position; }
+        #chat-container { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 10px; display: flex; flex-direction: column; gap: 8px; position: relative; width: 100%; -webkit-overflow-scrolling: touch; }
         #chat-container::-webkit-scrollbar { width: 3px; }
         #chat-container::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 3px; }
 
-        .msg-block { width: 100%; display: flex; flex-direction: column; gap: 2px; content-visibility: auto; }
+        .msg-block { width: 100%; display: flex; flex-direction: column; gap: 2px; }
         .day-divider { align-self: center; font-size: 0.7rem; color: #877c78; background: rgba(255,255,255,0.9); padding: 2px 8px; border-radius: 8px; margin: 5px auto; letter-spacing: 0.5px; font-weight: 500; }
 
         .msg-row { display: flex; width: 100%; align-items: flex-start; gap: 6px; }
@@ -140,7 +141,7 @@
 
         .system-tip { text-align: center; font-size: 0.7rem; color: #777; margin: 3px 0; width: 100%; }
 
-        .typing-indicator { display: none; align-self: flex-start; align-items: center; gap: 6px; padding: 6px 10px; background: rgba(255, 255, 255, 0.88); border-radius: 12px; font-size: 0.7rem; color: #666; margin-top: 3px; }
+        .typing-indicator { display: none; align-self: flex-start; align-items: center; gap: 6px; padding: 6px 10px; background: rgba(255, 255, 255, 0.85); border-radius: 12px; font-size: 0.7rem; color: #666; margin-top: 3px; }
         .typing-indicator.show { display: flex; }
         .typing-dots { display: flex; gap: 3px; }
         .typing-dots span { width: 4px; height: 4px; background-color: #888; border-radius: 50%; animation: bounce 1.4s infinite ease-in-out both; }
@@ -149,7 +150,7 @@
         @keyframes bounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
 
         /* ================= 输入区 ================= */
-        .input-area-wrapper { position: relative; background: rgba(255, 255, 255, 0.92); border-top: 1px solid rgba(0, 0, 0, 0.05); flex-shrink: 0; padding-bottom: env(safe-area-inset-bottom); width: 100%; }
+        .input-area-wrapper { position: relative; background: rgba(255, 255, 255, 0.85); border-top: 1px solid rgba(0, 0, 0, 0.05); flex-shrink: 0; padding-bottom: env(safe-area-inset-bottom); width: 100%; }
 
         .my-quote-preview { display: none; background: rgba(0,0,0,0.06); padding: 6px 10px; font-size: 0.75rem; color: #555; border-bottom: 1px solid rgba(0,0,0,0.05); align-items: center; justify-content: space-between; }
         .my-quote-preview.show { display: flex; }
@@ -165,13 +166,14 @@
             padding: 6px 10px; 
             border: none; 
             border-radius: 16px; 
-            background: #fff; 
+            background: rgba(255, 255, 255, 0.98); 
             color: var(--text-color); 
             font-family: inherit; 
             font-size: 0.85rem; 
             resize: none; 
             outline: none; 
             height: 32px; 
+            transition: height 0.2s; 
             line-height: 1.4; 
             box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
             -webkit-text-size-adjust: 100%; 
@@ -179,12 +181,12 @@
         }
         textarea::placeholder { color: rgba(0,0,0,0.3); }
         
-        .icon-btn { background: #fff; color: #555; border: 1px solid rgba(0,0,0,0.05); border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: var(--box-shadow); flex-shrink: 0; font-size: 1rem; transition: transform 0.15s; }
+        .icon-btn { background: rgba(255, 255, 255, 0.95); color: #555; border: 1px solid rgba(255, 255, 255, 0.8); border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: var(--box-shadow); flex-shrink: 0; font-size: 1rem; transition: transform 0.15s; }
         .icon-btn:active { transform: scale(0.92); }
         
         .action-group { display: flex; gap: 4px; }
 
-        .emoji-panel { display: none; position: absolute; bottom: 100%; left: 0; background: #fff; border-radius: 12px; padding: 8px; box-shadow: 0 -2px 10px rgba(0,0,0,0.08); grid-template-columns: repeat(5, 1fr); gap: 6px; width: 100%; border: 1px solid rgba(0,0,0,0.05); z-index: 20; max-height: 200px; overflow-y: auto; }
+        .emoji-panel { display: none; position: absolute; bottom: 100%; left: 0; background: rgba(255, 255, 255, 0.98); border-radius: 12px; padding: 8px; box-shadow: 0 -2px 10px rgba(0,0,0,0.08); grid-template-columns: repeat(5, 1fr); gap: 6px; width: 100%; border: 1px solid rgba(255,255,255,0.6); z-index: 20; max-height: 200px; overflow-y: auto; }
         .emoji-panel.show { display: grid; }
         .emoji-item { font-size: 1.4rem; cursor: pointer; text-align: center; word-break: break-all; padding: 4px; border-radius: 6px; display: flex; justify-content: center; align-items: center; }
         .emoji-item img { width: 100%; height: 100%; object-fit: contain; border-radius: 6px; }
@@ -193,7 +195,7 @@
         /* ================= 通话界面 ================= */
         .call-screen { 
             position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
-            background: rgba(0, 0, 0, 0.55);
+            background: rgba(0, 0, 0, 0.5);
             z-index: 9999; display: none; align-items: center; justify-content: center; 
         }
         .call-screen.active { display: flex; }
@@ -204,7 +206,7 @@
             border: 1px solid rgba(255, 255, 255, 0.3);
             border-radius: 24px; padding: 30px 20px; 
             display: flex; flex-direction: column; align-items: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
         }
 
         .call-avatar-wrapper { position: relative; width: 100px; height: 100px; display: flex; justify-content: center; align-items: center; margin-bottom: 15px; }
@@ -336,20 +338,20 @@
         /* ================= 独立全屏页面 ================= */
         .full-page { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-color); background-size: cover; background-position: center; z-index: 500; display: none; flex-direction: column; }
         .full-page.active { display: flex; }
-        .page-header { padding: 10px 12px; display: flex; align-items: center; background: rgba(255,255,255,0.92); border-bottom: 1px solid rgba(0,0,0,0.05); flex-shrink: 0; }
+        .page-header { padding: 10px 12px; display: flex; align-items: center; background: rgba(255,255,255,0.85); border-bottom: 1px solid rgba(0,0,0,0.05); flex-shrink: 0; }
         .back-btn { background: none; border: none; font-size: 1.2rem; margin-right: 8px; cursor: pointer; color: var(--text-color); }
         .page-title { font-size: 1.1rem; font-weight: 600; }
         .page-content { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 10px; }
 
         /* 列表 & 卡片 */
-        .list-item { background: rgba(255,255,255,0.92); border-radius: 8px; padding: 10px 12px; box-shadow: var(--box-shadow); display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; margin-bottom: 8px;}
+        .list-item { background: rgba(255,255,255,0.88); border-radius: 8px; padding: 10px 12px; box-shadow: var(--box-shadow); display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; margin-bottom: 8px;}
         .list-item .delete-btn { color: #ff4d4f; background: none; border: none; cursor: pointer; font-size: 0.8rem; }
-        .letter-card { background: rgba(255,255,255,0.92); border-radius: 10px; padding: 12px; box-shadow: var(--box-shadow); border-left: 3px solid #d4c5c0; display: flex; flex-direction: column; gap: 6px; }
+        .letter-card { background: rgba(255,255,255,0.88); border-radius: 10px; padding: 12px; box-shadow: var(--box-shadow); border-left: 3px solid #d4c5c0; display: flex; flex-direction: column; gap: 6px; }
         .letter-date { font-size: 0.7rem; opacity: 0.6; text-align: right; }
         .letter-text { font-size: 0.9rem; line-height: 1.5; white-space: pre-wrap; }
 
         /* 朋友圈 */
-        .moment-card { background: rgba(255,255,255,0.94); border-radius: 10px; padding: 12px; box-shadow: var(--box-shadow); display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+        .moment-card { background: rgba(255,255,255,0.92); border-radius: 10px; padding: 12px; box-shadow: var(--box-shadow); display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
         .moment-header { display: flex; align-items: center; gap: 8px; }
         .moment-avatar { width: 32px; height: 32px; border-radius: 6px; object-fit: cover; }
         .moment-user-info { display: flex; flex-direction: column; justify-content: center; gap: 2px; }
@@ -367,31 +369,31 @@
         .comment-line > span:first-child { flex: 1; line-height: 1.4; word-break: break-word; }
         .reply-btn { flex-shrink: 0; font-size: 0.7rem; color: #9b8a97; cursor: pointer; padding-left: 6px; }
 
-        .add-area { display: flex; flex-direction: column; gap: 8px; background: rgba(255,255,255,0.9); padding: 12px; border-radius: 10px; margin-bottom: 10px;}
+        .add-area { display: flex; flex-direction: column; gap: 8px; background: rgba(255,255,255,0.85); padding: 12px; border-radius: 10px; margin-bottom: 10px;}
         .add-area input[type="text"], .add-area textarea { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 6px; resize: none; font-family: inherit; font-size: 0.9rem;}
 
         /* 设置 */
-        .setting-group { background: rgba(255,255,255,0.9); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+        .setting-group { background: rgba(255,255,255,0.85); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
         .setting-item { margin-bottom: 12px; }
         .setting-item:last-child { margin-bottom: 0; }
         .setting-item label { display: block; font-size: 0.9rem; margin-bottom: 6px; font-weight: 600; }
-        .setting-item input[type="text"], .setting-item input[type="color"], .setting-item input[type="range"], .setting-item select { width: 100%; padding: 8px; border: 1px solid rgba(0,0,0,0.1); border-radius: 6px; background: #fff; font-family: inherit; font-size: 0.85rem; }
-        .btn { padding: 8px 12px; border: none; border-radius: 6px; background: #fff; cursor: pointer; font-size: 0.9rem; border: 1px solid rgba(0,0,0,0.1); font-family: inherit;}
+        .setting-item input[type="text"], .setting-item input[type="color"], .setting-item input[type="range"], .setting-item select { width: 100%; padding: 8px; border: 1px solid rgba(0,0,0,0.1); border-radius: 6px; background: rgba(255,255,255,0.95); font-family: inherit; font-size: 0.85rem; }
+        .btn { padding: 8px 12px; border: none; border-radius: 6px; background: rgba(255,255,255,0.95); cursor: pointer; font-size: 0.9rem; border: 1px solid rgba(0,0,0,0.1); font-family: inherit;}
         .btn-primary { background: #b8a9a6; color: white; border: none; }
 
         /* ================= 数据管理样式 ================= */
-        .data-manage-group { background: #e6e6e6; border-radius: 12px; padding: 16px; margin-bottom: 10px; }
-        .data-manage-title { font-size: 1.1rem; font-weight: 700; color: #666; margin-bottom: 14px; }
+        .data-manage-group { background: #e6e6e6; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+        .data-manage-title { font-size: 1.05rem; font-weight: 700; color: #666; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
         .data-section-title { font-size: 0.95rem; font-weight: 700; color: #555; margin: 14px 0 8px; }
-        .data-btn-row { display: flex; gap: 10px; margin-bottom: 10px; }
+        .data-btn-row { display: flex; gap: 10px; margin-bottom: 8px; }
         .data-btn { flex: 1; background: #999999; color: #fff; border: none; border-radius: 10px; padding: 12px 8px; font-size: 0.95rem; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
-        .data-btn:active { opacity: 0.8; }
+        .data-btn:active { opacity: 0.82; }
         .data-btn-full { width: 100%; background: #999999; color: #fff; border: none; border-radius: 10px; padding: 13px 8px; font-size: 0.95rem; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 10px; }
         .data-btn-danger { width: 100%; background: #d91b24; color: #fff; border: none; border-radius: 10px; padding: 13px 8px; font-size: 0.95rem; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
-        .data-btn:active, .data-btn-full:active, .data-btn-danger:active { opacity: 0.82; }
+        .data-btn-full:active, .data-btn-danger:active { opacity: 0.82; }
 
         /* 微信横幅 */
-        .banner-notification { position: fixed; top: -120px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 340px; background: rgba(30, 30, 30, 0.95); border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; z-index: 10000; transition: top 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 8px 25px rgba(0,0,0,0.3); cursor: pointer; }
+        .banner-notification { position: fixed; top: -120px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 340px; background: rgba(30, 30, 30, 0.92); border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; z-index: 10000; transition: top 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 8px 25px rgba(0,0,0,0.3); cursor: pointer; }
         .banner-notification.show { top: 15px; }
         .banner-icon { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
         .banner-content { flex: 1; display: flex; flex-direction: column; color: white; overflow: hidden;}
@@ -401,7 +403,7 @@
         /* 存字卡确认弹窗 */
         .confirm-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.35); z-index: 12000; display: none; align-items: center; justify-content: center; padding: 20px; }
         .confirm-modal.show { display: flex; }
-        .confirm-box { background: #fff; border-radius: 12px; padding: 16px; width: 100%; max-width: 280px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .confirm-box { background: rgba(255,255,255,0.98); border-radius: 12px; padding: 16px; width: 100%; max-width: 280px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
         .confirm-title { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
         .confirm-text { font-size: 0.9rem; line-height: 1.4; color: #5a504c; background: rgba(0,0,0,0.04); padding: 8px; border-radius: 6px; margin-bottom: 12px; word-break: break-word; max-height: 120px; overflow-y: auto; }
         .confirm-actions { display: flex; gap: 8px; }
@@ -495,7 +497,7 @@
         </div>
     </main>
 
-    <!-- 全新悬浮/全屏通话界面 -->
+    <!-- 通话界面 -->
     <div class="call-screen" id="call-screen">
         <div class="call-card" id="call-card-drag">
             <div class="call-avatar-wrapper">
@@ -505,9 +507,7 @@
                 <div class="call-name" id="call-name-display">Ta</div>
                 <div class="call-status" id="call-status-text">邀请您进行视频通话</div>
             </div>
-            <div class="call-actions" id="call-action-area">
-                <!-- 按钮通过 JS 动态注入 -->
-            </div>
+            <div class="call-actions" id="call-action-area"></div>
         </div>
     </div>
 
@@ -622,9 +622,7 @@
                     </select>
                 </div>
                 <div class="setting-item"><label>最多回复句数: <span id="val-msgCount">1</span> 句</label><input type="range" id="prob-msgCount" min="1" max="5" value="1" oninput="updateProb('msgCount', this.value)"></div>
-
                 <div class="setting-item"><label>最多拼字卡句数: <span id="val-spliceSent">3</span> 句</label><input type="range" id="prob-spliceSent" min="2" max="6" value="3" oninput="updateProb('spliceSent', this.value)"></div>
-
                 <div class="setting-item"><label>引用历史消息概率: <span id="val-quote">30</span>%</label><input type="range" id="prob-quote" min="0" max="100" value="30" oninput="updateProb('quote', this.value)"></div>
                 <div class="setting-item"><label>拼字卡概率: <span id="val-splice">40</span>%</label><input type="range" id="prob-splice" min="0" max="100" value="40" oninput="updateProb('splice', this.value)"></div>
                 <div class="setting-item"><label>主动发消息概率: <span id="val-proactiveMsg">10</span>%</label><input type="range" id="prob-proactiveMsg" min="0" max="100" value="10" oninput="updateProb('proactiveMsg', this.value)"></div>
@@ -653,24 +651,21 @@
                 <div class="setting-item"><label>背景图片</label><input type="file" accept="image/*" onchange="uploadBg(event)" style="background:transparent; padding:0; border:none;"></div>
             </div>
 
-            <!-- 数据管理 -->
+            <!-- 新增：数据管理 -->
             <div class="data-manage-group">
-                <div class="data-manage-title">数据管理</div>
-
+                <div class="data-manage-title">💾 数据管理</div>
                 <div class="data-section-title">聊天记录</div>
                 <div class="data-btn-row">
                     <button class="data-btn" onclick="exportChatHistory()">⬇ 导出记录</button>
                     <button class="data-btn" onclick="document.getElementById('import-chat-file').click()">⬆ 导入记录</button>
                     <input type="file" id="import-chat-file" accept=".json,application/json" style="display:none;" onchange="importChatHistory(event)">
                 </div>
-
                 <div class="data-section-title">全部备份</div>
                 <div class="data-btn-row">
                     <button class="data-btn" onclick="exportAllData()">⬇ 导出全部</button>
                     <button class="data-btn" onclick="document.getElementById('import-all-file').click()">⬆ 导入恢复</button>
                     <input type="file" id="import-all-file" accept=".json,application/json" style="display:none;" onchange="importAllData(event)">
                 </div>
-
                 <div class="data-section-title">数据清理</div>
                 <button class="data-btn-full" onclick="clearCurrentChat()">🗑 清空当前会话</button>
                 <button class="data-btn-danger" onclick="resetAllData()">🗑 重置所有数据</button>
@@ -729,7 +724,6 @@
             }
         };
 
-        // ================= 兼容旧数据 =================
         if (!appData.cards) appData.cards = [...DEFAULT_CARDS];
         if (!appData.letters) appData.letters = [];
         if (!appData.moments) appData.moments = [];
@@ -888,7 +882,6 @@
                 if (child.id !== 'typing-indicator') container.removeChild(child);
             });
 
-            const frag = document.createDocumentFragment();
             let lastMsgSender = null;
             let lastMsgTime = 0;
             let lastDayKey = null;
@@ -900,7 +893,7 @@
                     const divider = document.createElement('div');
                     divider.className = 'day-divider';
                     divider.textContent = dayLabel(msg.timestamp);
-                    frag.appendChild(divider);
+                    container.insertBefore(divider, typingIndicator);
                     lastMsgSender = null;
                     lastMsgTime = 0;
                 }
@@ -909,7 +902,7 @@
                     const tipDiv = document.createElement('div');
                     tipDiv.className = 'system-tip';
                     tipDiv.textContent = msg.text;
-                    frag.appendChild(tipDiv);
+                    container.insertBefore(tipDiv, typingIndicator);
                     lastMsgSender = 'tip';
                     return;
                 }
@@ -925,7 +918,6 @@
                 avatarImg.className = 'msg-avatar';
                 if (isContinuous) avatarImg.classList.add('hidden');
                 avatarImg.src = msg.sender === 'user' ? appData.settings.userAvatar : appData.settings.taAvatar;
-                avatarImg.decoding = 'async';
                 avatarImg.ondblclick = () => { if (msg.sender === 'system') triggerPat(); };
 
                 const bubble = document.createElement('div');
@@ -971,20 +963,19 @@
                     setMyQuote(msg.text, msg.sender);
                 };
                 bubble.addEventListener('contextmenu', (e) => { e.preventDefault(); handlePress(); });
-                bubble.addEventListener('touchstart', () => { pressTimer = setTimeout(handlePress, 600); }, { passive: true });
-                bubble.addEventListener('touchend', () => clearTimeout(pressTimer), { passive: true });
-                bubble.addEventListener('touchmove', () => clearTimeout(pressTimer), { passive: true });
+                bubble.addEventListener('touchstart', () => { pressTimer = setTimeout(handlePress, 600); });
+                bubble.addEventListener('touchend', () => clearTimeout(pressTimer));
+                bubble.addEventListener('touchmove', () => clearTimeout(pressTimer));
 
                 row.appendChild(avatarImg);
                 row.appendChild(bubble);
                 block.appendChild(row);
-                frag.appendChild(block);
 
+                container.insertBefore(block, typingIndicator);
                 lastMsgSender = msg.sender;
                 lastMsgTime = msg.timestamp;
             });
 
-            container.insertBefore(frag, typingIndicator);
             setTimeout(() => { container.scrollTop = container.scrollHeight; }, 50);
         }
 
@@ -1024,7 +1015,6 @@
         function showEmojiPanel(type) {
             const panel = document.getElementById('emoji-panel');
             panel.innerHTML = '';
-            const frag = document.createDocumentFragment();
             const list = appData.emojis[type];
             list.forEach(emoji => {
                 const span = document.createElement('span');
@@ -1038,9 +1028,8 @@
                     addMessage('user', emoji);
                     panel.classList.remove('show');
                 };
-                frag.appendChild(span);
+                panel.appendChild(span);
             });
-            panel.appendChild(frag);
             panel.classList.toggle('show');
         }
         document.getElementById('emoji-btn').onclick = () => showEmojiPanel('me');
@@ -1459,7 +1448,7 @@
                     const reader = new FileReader();
                     reader.onload = (ev) => {
                         currentMomentImg = ev.target.result;
-                        document.getElementById('moment-preview-img').innerHTML = `<img src="${currentMomentImg}" style="width:60px; border-radius:6px; margin-top:6px;" alt="预览" decoding="async">`;
+                        document.getElementById('moment-preview-img').innerHTML = `<img src="${currentMomentImg}" style="width:60px; border-radius:6px; margin-top:6px;" alt="预览">`;
                     };
                     reader.readAsDataURL(file);
                 }
@@ -1498,7 +1487,7 @@
 
                 div.innerHTML = `
                     <div class="moment-header">
-                        <img src="${avatarSrc}" class="moment-avatar" alt="" decoding="async">
+                        <img src="${avatarSrc}" class="moment-avatar" alt="">
                         <div class="moment-user-info">
                             <div class="moment-name">${nameStr}</div>
                             <div class="moment-time">${momentTimeLabel(m.time)}</div>
@@ -1506,7 +1495,7 @@
                     </div>
                     <div class="moment-content">
                         ${m.text ? m.text : ''}
-                        ${m.img ? `<br><img src="${m.img}" class="moment-img" alt="配图" decoding="async">` : ''}
+                        ${m.img ? `<br><img src="${m.img}" class="moment-img" alt="配图">` : ''}
                     </div>
                     <div class="moment-actions">
                         <span class="like-btn">❤️ 赞</span>
