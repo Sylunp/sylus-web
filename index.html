@@ -346,9 +346,82 @@
         /* 列表 & 卡片 */
         .list-item { background: rgba(255,255,255,0.88); border-radius: 8px; padding: 10px 12px; box-shadow: var(--box-shadow); display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; margin-bottom: 8px;}
         .list-item .delete-btn { color: #ff4d4f; background: none; border: none; cursor: pointer; font-size: 0.8rem; }
-        .letter-card { background: rgba(255,255,255,0.88); border-radius: 10px; padding: 12px; box-shadow: var(--box-shadow); border-left: 3px solid #d4c5c0; display: flex; flex-direction: column; gap: 6px; }
-        .letter-date { font-size: 0.7rem; opacity: 0.6; text-align: right; }
-        .letter-text { font-size: 0.9rem; line-height: 1.5; white-space: pre-wrap; }
+
+        /* ================= 问卷功能样式 ================= */
+        .questionnaire-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+        .q-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .q-type-label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #555;
+        }
+        .q-type-label .q-icon {
+            color: #d43f8d;
+            font-size: 0.9rem;
+        }
+        .q-status-badge {
+            background: #e8f8f2;
+            color: #24b47e;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 12px;
+        }
+        .q-status-badge.done {
+            background: #ffeaf3;
+            color: #d43f8d;
+        }
+        .q-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #2c2c2c;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        .q-option {
+            background: #fafafa;
+            border: 1.5px solid transparent;
+            border-radius: 12px;
+            padding: 11px 14px;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .q-option:last-child { margin-bottom: 0; }
+        .q-option.selected {
+            background: #fff0f7;
+            border-color: #f7bddb;
+            color: #d43f8d;
+            font-weight: 600;
+        }
+        .q-option-selected-mark {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.85rem;
+            color: #d43f8d;
+            font-weight: 600;
+        }
 
         /* 朋友圈 */
         .moment-card { background: rgba(255,255,255,0.92); border-radius: 10px; padding: 12px; box-shadow: var(--box-shadow); display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
@@ -435,7 +508,7 @@
         </div>
         <div class="drawer-menu">
             <div class="menu-item" onclick="openFullPage('page-cards')"><span class="icon">📇</span> 字卡管理</div>
-            <div class="menu-item" onclick="openFullPage('page-letters')"><span class="icon">✉️</span> 专属信箱<div class="red-dot" id="letter-dot"></div></div>
+            <div class="menu-item" onclick="openFullPage('page-quiz')"><span class="icon">📋</span> 问卷<div class="red-dot" id="quiz-dot"></div></div>
             <div class="menu-item" onclick="openFullPage('page-moments')"><span class="icon">🌌</span> 灵魂动态</div>
             <div class="menu-item" onclick="openFullPage('page-settings')"><span class="icon">⚙️</span> 偏好设置</div>
         </div>
@@ -451,7 +524,7 @@
         </div>
         
         <div class="header-actions">
-            <div class="top-action-btn" onclick="openFullPage('page-letters')" title="专属信箱">✉️</div>
+            <div class="top-action-btn" onclick="openFullPage('page-quiz')" title="问卷">📋</div>
             <div class="top-action-btn" onclick="openFullPage('page-moments')" title="灵魂动态">🌌</div>
             <div class="top-action-btn" onclick="openFullPage('page-settings')" title="设置">⚙️</div>
         </div>
@@ -526,15 +599,46 @@
         </div>
     </div>
 
-    <!-- 信箱 -->
-    <div class="full-page" id="page-letters">
-        <div class="page-header"><button class="back-btn" onclick="closeFullPage('page-letters')">←</button><div class="page-title">专属信箱</div></div>
+    <!-- 问卷 -->
+    <div class="full-page" id="page-quiz">
+        <div class="page-header"><button class="back-btn" onclick="closeFullPage('page-quiz')">←</button><div class="page-title">问卷 · 选择题</div></div>
         <div class="page-content">
-            <div class="add-area" style="flex-direction:row;">
-                <textarea id="my-letter-input" placeholder="写一封信给Ta..." rows="2" style="flex:1;"></textarea>
-                <button class="btn btn-primary" onclick="sendMyLetter()" style="margin-left:6px;">寄出</button>
+            <!-- 出题区 -->
+            <div class="add-area">
+                <div style="font-weight:600; font-size:0.95rem;">出题给 Ta 选</div>
+                <input type="text" id="new-q-title" placeholder="输入题目，如：喜欢我的这个网站吗？">
+                <div style="display:flex; gap:6px;">
+                    <input type="text" id="new-q-option" placeholder="输入一个选项..." style="flex:1;">
+                    <button class="btn" onclick="addDraftOption()">+ 加选项</button>
+                </div>
+                <div id="draft-options-list" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+                <div style="display:flex; gap:6px; align-items:center;">
+                    <select id="new-q-mode" style="flex:1; padding:7px; border-radius:6px; border:1px solid #ccc; font-size:0.85rem;">
+                        <option value="single">单选问卷</option>
+                        <option value="multi">多选问卷</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="publishQuestion()" style="flex:1;">发布题目</button>
+                </div>
             </div>
-            <div id="letters-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+
+            <!-- 我发布的题目与Ta的作答 -->
+            <div id="quiz-list"></div>
+
+            <!-- Ta 主动发来的问题（我回答） -->
+            <div id="incoming-quiz-area"></div>
+
+            <!-- Ta 专属问题库管理（支持多行批量添加） -->
+            <div class="setting-group">
+                <h3 style="font-size:1rem; margin-bottom:8px; opacity:0.8;">Ta 的专属问题库（独立于日常字卡）</h3>
+                <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:8px;">
+                    <textarea id="new-ta-quiz-input" rows="4" placeholder="一行代表一道问题，可批量添加...&#10;例：喜欢我的这个网站吗？&#10;例：今天最想做的事情是什么？"></textarea>
+                    <div style="display:flex; gap:6px;">
+                        <button class="btn btn-primary" onclick="addTaQuizBankItem()" style="flex:1;">批量添加</button>
+                    </div>
+                </div>
+                <div id="ta-quiz-bank-list" style="display:flex; flex-direction:column; gap:6px;"></div>
+                <p style="font-size:0.7rem; opacity:0.55; margin-top:6px;">每行一道题，默认选项为「喜欢 / 不喜欢」，Ta 有概率从题库里主动出题让你选</p>
+            </div>
         </div>
     </div>
 
@@ -640,7 +744,7 @@
                 <div class="setting-item"><label>对方主动挂断概率: <span id="val-patHangup">30</span>%</label><input type="range" id="prob-patHangup" min="0" max="100" value="30" oninput="updateProb('patHangup', this.value)"></div>
                 <div class="setting-item"><label>Ta随机改状态概率: <span id="val-statusChange">15</span>%</label><input type="range" id="prob-statusChange" min="0" max="100" value="15" oninput="updateProb('statusChange', this.value)"></div>
                 <div class="setting-item"><label>主动打电话: <span id="val-callin">10</span>%</label><input type="range" id="prob-callin" min="0" max="100" value="10" oninput="updateProb('callin', this.value)"></div>
-                <div class="setting-item"><label>主动写信概率: <span id="val-letter">20</span>%</label><input type="range" id="prob-letter" min="0" max="100" value="20" oninput="updateProb('letter', this.value)"></div>
+                <div class="setting-item"><label>Ta主动出题概率: <span id="val-taQuiz">20</span>%</label><input type="range" id="prob-taQuiz" min="0" max="100" value="20" oninput="updateProb('taQuiz', this.value)"></div>
                 <div class="setting-item"><label>主动发朋友圈: <span id="val-momentPost">20</span>%</label><input type="range" id="prob-momentPost" min="0" max="100" value="20" oninput="updateProb('momentPost', this.value)"></div>
                 <div class="setting-item"><label>Ta对我动态的互动概率: <span id="val-moment">80</span>%</label><input type="range" id="prob-moment" min="0" max="100" value="80" oninput="updateProb('moment', this.value)"></div>
                 <div class="setting-item"><label>Ta回复我评论的概率: <span id="val-momentReply">80</span>%</label><input type="range" id="prob-momentReply" min="0" max="100" value="80" oninput="updateProb('momentReply', this.value)"></div>
@@ -651,7 +755,7 @@
                 <div class="setting-item"><label>背景图片</label><input type="file" accept="image/*" onchange="uploadBg(event)" style="background:transparent; padding:0; border:none;"></div>
             </div>
 
-            <!-- 新增：数据管理 -->
+            <!-- 数据管理 -->
             <div class="data-manage-group">
                 <div class="data-manage-title">💾 数据管理</div>
                 <div class="data-section-title">聊天记录</div>
@@ -695,12 +799,18 @@
         const DEFAULT_EMOJIS_TA = ['🌹','🌸','🌺','🌻','🌼','🌷','💐','💖','💘','💝','💟','❣️','💕','💞','💓','💗','💌','💋','👩‍❤️‍👨','💍'];
         const DEFAULT_PAT_ACTIONS = ["拍了拍", "亲了亲", "抱了抱", "蹭了蹭"];
         const DEFAULT_STATUS_LIST = ["在线", "忙线中", "发呆中", "在公司摸鱼", "刚睡醒", "想你了"];
+        const DEFAULT_TA_QUIZ_BANK = [
+            { title: "喜欢我的这个网站吗？", mode: "single", options: ["喜欢", "不喜欢"] },
+            { title: "今天最想做的事情是什么？", mode: "single", options: ["抱抱你", "亲亲你", "陪着你", "想你了"] }
+        ];
         const WEEK_NAMES = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
 
         let appData = JSON.parse(localStorage.getItem('soul_app_data')) || {
             cards: [...DEFAULT_CARDS],
             chatHistory: [],
-            letters: [],
+            quizzes: [],
+            incomingQuizzes: [],
+            taQuizBank: [...DEFAULT_TA_QUIZ_BANK],
             moments: [],
             emojis: { me: [...DEFAULT_EMOJIS_ME], ta: [...DEFAULT_EMOJIS_TA] },
             patActions: [...DEFAULT_PAT_ACTIONS],
@@ -716,7 +826,8 @@
                 speed: "normal",
                 probs: {
                     quote: 30, splice: 40, spliceSent: 3, msgCount: 1,
-                    call: 50, callin: 10, letter: 20,
+                    call: 50, callin: 10,
+                    taQuiz: 20,
                     momentPost: 20, moment: 80, momentReply: 80,
                     saveMsg: 30, proactiveMsg: 10,
                     patTaProb: 20, patHangup: 30, statusChange: 15
@@ -724,8 +835,11 @@
             }
         };
 
+        delete appData.letters;
         if (!appData.cards) appData.cards = [...DEFAULT_CARDS];
-        if (!appData.letters) appData.letters = [];
+        if (!appData.quizzes) appData.quizzes = [];
+        if (!appData.incomingQuizzes) appData.incomingQuizzes = [];
+        if (!appData.taQuizBank || !Array.isArray(appData.taQuizBank)) appData.taQuizBank = [...DEFAULT_TA_QUIZ_BANK];
         if (!appData.moments) appData.moments = [];
         if (!appData.emojis || !Array.isArray(appData.emojis.me)) {
             appData.emojis = { me: [...DEFAULT_EMOJIS_ME], ta: [...DEFAULT_EMOJIS_TA] };
@@ -733,7 +847,6 @@
         if (!appData.patActions || !Array.isArray(appData.patActions) || appData.patActions.length === 0) {
             appData.patActions = [...DEFAULT_PAT_ACTIONS];
         }
-        delete appData.pats;
         if (!appData.statusList || !Array.isArray(appData.statusList) || appData.statusList.length === 0) {
             appData.statusList = [...DEFAULT_STATUS_LIST];
         }
@@ -745,10 +858,9 @@
         if (P.patTaProb === undefined) P.patTaProb = 20;
         if (P.patHangup === undefined) P.patHangup = 30;
         if (P.spliceSent === undefined) P.spliceSent = 3;
-        delete P.spliceChars;
-        delete P.patReplyProb;
-        delete P.spliceNum;
         if (P.saveMsg === undefined) P.saveMsg = 30;
+        if (P.taQuiz === undefined) P.taQuiz = 20;
+        delete P.letter;
         if (!appData.settings.userName) appData.settings.userName = '我';
         if (!appData.settings.userAvatar) appData.settings.userAvatar = "https://api.dicebear.com/7.x/adventurer/svg?seed=User";
 
@@ -756,11 +868,12 @@
         let callConnectTimeout = null;
         let callAutoHangupTimeout = null;
         let callSeconds = 0;
-        let unreadLetters = 0;
+        let quizUnread = 0;
         let currentMyQuote = null;
         let currentMomentImg = null;
         let aiReplyTimeout = null;
         let pendingCardText = null;
+        let draftOptions = [];
 
         // ================= 工具函数 =================
         function pad2(n) { return String(n).padStart(2, '0'); }
@@ -785,6 +898,11 @@
                 .replace(/[\s\u3000\u00A0]/g, '')
                 .replace(/[\p{P}\p{S}]/gu, '')
                 .toLowerCase();
+        }
+        function escapeHtml(s) {
+            return String(s || '').replace(/[&<>"']/g, m => ({
+                '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+            }[m]));
         }
 
         // ================= 核心 UI 更新 =================
@@ -813,7 +931,8 @@
                 if (sp) sp.textContent = val;
             };
             setVal('quote', P.quote); setVal('splice', P.splice); setVal('spliceSent', P.spliceSent); setVal('msgCount', P.msgCount);
-            setVal('call', P.call); setVal('callin', P.callin); setVal('letter', P.letter);
+            setVal('call', P.call); setVal('callin', P.callin);
+            setVal('taQuiz', P.taQuiz);
             setVal('momentPost', P.momentPost); setVal('moment', P.moment); setVal('momentReply', P.momentReply);
             setVal('saveMsg', P.saveMsg); setVal('proactiveMsg', P.proactiveMsg);
             setVal('patTaProb', P.patTaProb);
@@ -828,14 +947,16 @@
                 document.body.style.backgroundImage = 'none';
             }
 
-            const letterDot = document.getElementById('letter-dot');
-            if (unreadLetters > 0) letterDot.classList.add('show');
-            else letterDot.classList.remove('show');
+            const quizDot = document.getElementById('quiz-dot');
+            const pendingIncoming = appData.incomingQuizzes.filter(q => !q.answered).length;
+            if (quizUnread > 0 || pendingIncoming > 0) quizDot.classList.add('show');
+            else quizDot.classList.remove('show');
 
             renderEmojiManageList('me');
             renderEmojiManageList('ta');
             renderPatActionList();
             renderStatusList();
+            renderTaQuizBank();
             saveData();
         }
 
@@ -848,7 +969,7 @@
         function openFullPage(id) {
             if (document.getElementById('drawer').classList.contains('show')) toggleDrawer();
             document.getElementById(id).classList.add('active');
-            if (id === 'page-letters') { unreadLetters = 0; updateUI(); renderLetters(); }
+            if (id === 'page-quiz') { quizUnread = 0; updateUI(); renderQuizPage(); }
             if (id === 'page-moments') { renderMoments(); }
             if (id === 'page-cards') { renderCardsList(); }
             if (id === 'page-settings') { updateUI(); }
@@ -934,9 +1055,9 @@
                 }
                 else {
                     if (msg.quoteText) {
-                        innerHTML += `<div class="quote-box"><span class="quote-name">${msg.sender === 'system' ? appData.settings.userName : appData.settings.taName}</span><span>${msg.quoteText}</span></div>`;
+                        innerHTML += `<div class="quote-box"><span class="quote-name">${msg.sender === 'system' ? appData.settings.userName : appData.settings.taName}</span><span>${escapeHtml(msg.quoteText)}</span></div>`;
                     }
-                    innerHTML += `<div>${msg.text}</div>`;
+                    innerHTML += `<div>${escapeHtml(msg.text)}</div>`;
                 }
 
                 let footerHTML = `<div class="msg-footer">`;
@@ -1123,7 +1244,7 @@
             appData.patActions.forEach((act, index) => {
                 const span = document.createElement('span');
                 span.style.cssText = 'background:rgba(255,255,255,0.9); padding:4px 8px; border-radius:8px; font-size:0.8rem; display:flex; align-items:center; gap:6px; box-shadow:0 1px 3px rgba(0,0,0,0.05);';
-                span.innerHTML = `${act} <b style="color:#ff4d4f; cursor:pointer;">✕</b>`;
+                span.innerHTML = `${escapeHtml(act)} <b style="color:#ff4d4f; cursor:pointer;">✕</b>`;
                 span.querySelector('b').onclick = () => {
                     appData.patActions.splice(index, 1);
                     saveData(); renderPatActionList();
@@ -1149,7 +1270,7 @@
                 const span = document.createElement('span');
                 const isCurrent = st === appData.settings.taStatus;
                 span.style.cssText = `background:${isCurrent ? 'rgba(184,169,166,0.9)' : 'rgba(255,255,255,0.9)'}; color:${isCurrent ? '#fff' : '#4a423f'}; padding:4px 8px; border-radius:8px; font-size:0.8rem; display:flex; align-items:center; gap:6px; box-shadow:0 1px 3px rgba(0,0,0,0.05);`;
-                span.innerHTML = `${st} <b style="color:${isCurrent ? '#fff' : '#ff4d4f'}; cursor:pointer;">✕</b>`;
+                span.innerHTML = `${escapeHtml(st)} <b style="color:${isCurrent ? '#fff' : '#ff4d4f'}; cursor:pointer;">✕</b>`;
                 span.querySelector('b').onclick = () => {
                     appData.statusList.splice(index, 1);
                     if (appData.statusList.length === 0) appData.statusList = [...DEFAULT_STATUS_LIST];
@@ -1197,7 +1318,7 @@
             appData.cards.forEach((card, index) => {
                 const div = document.createElement('div');
                 div.className = 'list-item';
-                div.innerHTML = `<span style="flex:1; padding-right:8px; word-break:break-all;">${card}</span> <button class="delete-btn">删除</button>`;
+                div.innerHTML = `<span style="flex:1; padding-right:8px; word-break:break-all;">${escapeHtml(card)}</span> <button class="delete-btn">删除</button>`;
                 div.querySelector('.delete-btn').onclick = () => {
                     if (confirm('确认删除这张字卡吗？')) {
                         appData.cards.splice(index, 1);
@@ -1256,6 +1377,282 @@
             saveData();
             renderCardsList();
             showToast(removed > 0 ? `已清理 ${removed} 条重复字卡` : '没有发现重复字卡');
+        }
+
+        // ================= 问卷功能 =================
+        function addDraftOption() {
+            const input = document.getElementById('new-q-option');
+            const val = input.value.trim();
+            if (!val) return;
+            if (!draftOptions.includes(val)) draftOptions.push(val);
+            input.value = '';
+            renderDraftOptions();
+        }
+
+        function renderDraftOptions() {
+            const wrap = document.getElementById('draft-options-list');
+            wrap.innerHTML = '';
+            draftOptions.forEach((opt, idx) => {
+                const span = document.createElement('span');
+                span.style.cssText = 'background:rgba(255,255,255,0.95); border:1px solid #e0d8d4; border-radius:8px; padding:4px 8px; font-size:0.8rem; display:flex; align-items:center; gap:6px;';
+                span.innerHTML = `${escapeHtml(opt)} <b style="color:#ff4d4f; cursor:pointer;">✕</b>`;
+                span.querySelector('b').onclick = () => {
+                    draftOptions.splice(idx, 1);
+                    renderDraftOptions();
+                };
+                wrap.appendChild(span);
+            });
+        }
+
+        function publishQuestion() {
+            const titleEl = document.getElementById('new-q-title');
+            const modeEl = document.getElementById('new-q-mode');
+            const title = titleEl.value.trim();
+            const mode = modeEl.value;
+
+            if (!title) { showToast('请先输入题目'); return; }
+            if (draftOptions.length < 2) { showToast('请至少添加2个选项'); return; }
+
+            const q = {
+                id: Date.now(),
+                title,
+                mode,
+                options: [...draftOptions],
+                taSelected: [],
+                taAnswered: false,
+                time: Date.now()
+            };
+            appData.quizzes.push(q);
+            titleEl.value = '';
+            draftOptions = [];
+            renderDraftOptions();
+            saveData();
+            renderQuizPage();
+            showToast('题目已发给 Ta，等待作答...');
+
+            setTimeout(() => {
+                const target = appData.quizzes.find(x => x.id === q.id);
+                if (!target || target.taAnswered) return;
+                if (target.mode === 'single') {
+                    target.taSelected = [target.options[Math.floor(Math.random() * target.options.length)]];
+                } else {
+                    target.taSelected = target.options.filter(() => Math.random() > 0.4);
+                    if (target.taSelected.length === 0) {
+                        target.taSelected = [target.options[Math.floor(Math.random() * target.options.length)]];
+                    }
+                }
+                target.taAnswered = true;
+                saveData();
+                if (document.getElementById('page-quiz').classList.contains('active')) {
+                    renderQuizPage();
+                } else {
+                    const ansStr = target.taSelected.join('、');
+                    showBanner(appData.settings.taName, `回答了你的问题：${ansStr}`, appData.settings.taAvatar, () => {
+                        closeAllFullPages(); openFullPage('page-quiz');
+                    });
+                }
+            }, 2500 + Math.random() * 2500);
+        }
+
+        function renderQuizPage() {
+            renderQuizList();
+            renderIncomingQuizList();
+            renderTaQuizBank();
+            renderDraftOptions();
+        }
+
+        function renderQuizList() {
+            const container = document.getElementById('quiz-list');
+            container.innerHTML = '';
+            const list = [...appData.quizzes].reverse();
+            if (list.length === 0) {
+                container.innerHTML = '<div style="text-align:center; opacity:0.5; padding:8px; font-size:0.85rem;">还没有出过题目</div>';
+                return;
+            }
+            list.forEach(q => {
+                const card = document.createElement('div');
+                card.className = 'questionnaire-card';
+
+                const typeLabel = q.mode === 'multi' ? '问卷 · 多选问卷' : '问卷 · 单选问卷';
+                const statusBadge = q.taAnswered
+                    ? `<div class="q-status-badge done">Ta 已作答</div>`
+                    : `<div class="q-status-badge">待 Ta 选择</div>`;
+
+                let optionsHtml = '';
+                q.options.forEach(opt => {
+                    const selected = q.taSelected.includes(opt);
+                    optionsHtml += `
+                        <div class="q-option ${selected ? 'selected' : ''}">
+                            <span>${escapeHtml(opt)}</span>
+                            ${selected ? `<span class="q-option-selected-mark">✓ ${escapeHtml(appData.settings.taName)}已选</span>` : ''}
+                        </div>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="q-header">
+                        <div class="q-type-label"><span class="q-icon">☑</span> ${typeLabel}</div>
+                        ${statusBadge}
+                    </div>
+                    <div class="q-title">${escapeHtml(q.title)}</div>
+                    <div>${optionsHtml}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function renderIncomingQuizList() {
+            const container = document.getElementById('incoming-quiz-area');
+            container.innerHTML = '';
+            const incoming = [...appData.incomingQuizzes].reverse();
+            if (incoming.length === 0) return;
+
+            const title = document.createElement('div');
+            title.style.cssText = 'font-weight:700; font-size:0.95rem; margin:8px 0 4px; color:#555;';
+            title.textContent = 'Ta 发来的问卷（由你作答）';
+            container.appendChild(title);
+
+            incoming.forEach(q => {
+                const card = document.createElement('div');
+                card.className = 'questionnaire-card';
+
+                const typeLabel = q.mode === 'multi' ? '问卷 · 多选问卷' : '问卷 · 单选问卷';
+                const statusBadge = q.answered
+                    ? `<div class="q-status-badge done">你已作答</div>`
+                    : `<div class="q-status-badge">请选择</div>`;
+
+                let optionsHtml = '';
+                q.options.forEach((opt, idx) => {
+                    const selected = (q.userSelected || []).includes(opt);
+                    optionsHtml += `
+                        <div class="q-option ${selected ? 'selected' : ''}" onclick="answerIncomingQuiz(${q.id}, ${idx})">
+                            <span>${escapeHtml(opt)}</span>
+                            ${selected ? `<span class="q-option-selected-mark">✓ 已选</span>` : ''}
+                        </div>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="q-header">
+                        <div class="q-type-label"><span class="q-icon">☑</span> ${typeLabel}</div>
+                        ${statusBadge}
+                    </div>
+                    <div class="q-title">${escapeHtml(q.title)}</div>
+                    <div>${optionsHtml}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function answerIncomingQuiz(qid, optIndex) {
+            const q = appData.incomingQuizzes.find(x => x.id === qid);
+            if (!q) return;
+            const opt = q.options[optIndex];
+            if (!opt) return;
+
+            if (q.mode === 'single') {
+                q.userSelected = [opt];
+                q.answered = true;
+            } else {
+                if (!q.userSelected) q.userSelected = [];
+                if (q.userSelected.includes(opt)) {
+                    q.userSelected = q.userSelected.filter(x => x !== opt);
+                } else {
+                    q.userSelected.push(opt);
+                }
+                q.answered = q.userSelected.length > 0;
+            }
+            saveData();
+            renderQuizPage();
+
+            if (q.answered) {
+                showToast('已提交给 Ta');
+                const reply = pickCard();
+                if (reply) {
+                    setTimeout(() => addMessage('system', reply), 1200);
+                }
+            }
+        }
+
+        // Ta 专属问题库
+        function renderTaQuizBank() {
+            const list = document.getElementById('ta-quiz-bank-list');
+            if (!list) return;
+            list.innerHTML = '';
+            if (!appData.taQuizBank || appData.taQuizBank.length === 0) {
+                list.innerHTML = '<div style="opacity:0.5; font-size:0.8rem;">暂无题目</div>';
+                return;
+            }
+            appData.taQuizBank.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'list-item';
+                const optsText = item.options && item.options.length ? item.options.join(' / ') : '';
+                div.innerHTML = `<span style="flex:1; word-break:break-all;">${escapeHtml(item.title)} <span style="opacity:0.6; font-size:0.75rem;">(${optsText})</span></span><button class="delete-btn">删除</button>`;
+                div.querySelector('.delete-btn').onclick = () => {
+                    appData.taQuizBank.splice(index, 1);
+                    saveData(); renderTaQuizBank();
+                };
+                list.appendChild(div);
+            });
+        }
+
+        function addTaQuizBankItem() {
+            const input = document.getElementById('new-ta-quiz-input');
+            const raw = input.value;
+            if (!raw || !raw.trim()) {
+                showToast('请输入问题内容');
+                return;
+            }
+
+            const lines = raw.split('\n').map(l => l.trim()).filter(l => l !== '');
+            const existing = new Set(appData.taQuizBank.map(x => cardKey(x.title)));
+            let addedCount = 0, dupCount = 0;
+
+            lines.forEach(line => {
+                const k = cardKey(line);
+                if (k && !existing.has(k)) {
+                    appData.taQuizBank.push({
+                        title: line,
+                        mode: 'single',
+                        options: ['喜欢', '不喜欢']
+                    });
+                    existing.add(k);
+                    addedCount++;
+                } else {
+                    dupCount++;
+                }
+            });
+
+            input.value = '';
+            saveData(); renderTaQuizBank();
+            if (addedCount > 0) {
+                showToast(`成功添加 ${addedCount} 道题${dupCount > 0 ? `，跳过 ${dupCount} 道重复` : ''}`);
+            } else {
+                showToast('题目已存在，无需重复添加');
+            }
+        }
+
+        function taAskQuestionProactively() {
+            if (!appData.taQuizBank || appData.taQuizBank.length === 0) return;
+            const template = appData.taQuizBank[Math.floor(Math.random() * appData.taQuizBank.length)];
+            const q = {
+                id: Date.now(),
+                title: template.title,
+                mode: template.mode || 'single',
+                options: [...template.options],
+                userSelected: [],
+                answered: false,
+                time: Date.now()
+            };
+            appData.incomingQuizzes.push(q);
+            quizUnread++;
+            saveData(); updateUI();
+
+            if (!document.getElementById('page-quiz').classList.contains('active')) {
+                showBanner(appData.settings.taName, `向你发来问卷：${q.title}`, appData.settings.taAvatar, () => {
+                    closeAllFullPages(); openFullPage('page-quiz');
+                });
+            }
         }
 
         // ================= 聊天发送逻辑 =================
@@ -1401,6 +1798,10 @@
                         showBanner(appData.settings.taName, "发来一条新消息", appData.settings.taAvatar, () => { closeAllFullPages(); });
                     }
                 }
+
+                if (Math.random() * 100 < P.taQuiz) {
+                    taAskQuestionProactively();
+                }
             }, 60000);
         }
 
@@ -1435,6 +1836,12 @@
                 setTimeout(() => {
                     startIncomingCall();
                 }, 4000);
+            }
+
+            if (Math.random() * 100 < P.taQuiz) {
+                setTimeout(() => {
+                    taAskQuestionProactively();
+                }, 6000);
             }
         }
 
@@ -1494,7 +1901,7 @@
                         </div>
                     </div>
                     <div class="moment-content">
-                        ${m.text ? m.text : ''}
+                        ${escapeHtml(m.text || '')}
                         ${m.img ? `<br><img src="${m.img}" class="moment-img" alt="配图">` : ''}
                     </div>
                     <div class="moment-actions">
@@ -1512,7 +1919,7 @@
                 if (m.likes && m.likes.length > 0) {
                     const l = document.createElement('div');
                     l.className = 'interaction-line';
-                    l.innerHTML = `<span>❤️</span> <span class="interaction-name">${m.likes.join(', ')}</span>`;
+                    l.innerHTML = `<span>❤️</span> <span class="interaction-name">${escapeHtml(m.likes.join(', '))}</span>`;
                     box.appendChild(l);
                     hasInteraction = true;
                 }
@@ -1522,8 +1929,8 @@
                     line.className = 'interaction-line comment-line';
                     const txt = document.createElement('span');
                     txt.innerHTML = c.replyTo
-                        ? `<span class="interaction-name">${c.name}</span> 回复 <span class="interaction-name">${c.replyTo}</span>：${c.text}`
-                        : `<span class="interaction-name">${c.name}</span>：${c.text}`;
+                        ? `<span class="interaction-name">${escapeHtml(c.name)}</span> 回复 <span class="interaction-name">${escapeHtml(c.replyTo)}</span>：${escapeHtml(c.text)}`
+                        : `<span class="interaction-name">${escapeHtml(c.name)}</span>：${escapeHtml(c.text)}`;
                     const rp = document.createElement('span');
                     rp.className = 'reply-btn';
                     rp.textContent = '回复';
@@ -1613,29 +2020,6 @@
                     showBanner(appData.settings.taName, "回复了你的评论", appData.settings.taAvatar, () => { closeAllFullPages(); openFullPage('page-moments'); });
                 }
             }, delay);
-        }
-
-        // ================= 信件 =================
-        function renderLetters() {
-            const list = document.getElementById('letters-list');
-            list.innerHTML = '';
-            [...appData.letters].reverse().forEach(letter => {
-                const card = document.createElement('div');
-                card.className = 'letter-card';
-                card.innerHTML = `
-                    <div style="font-weight:600; font-size:0.9rem;">${letter.sender === 'me' ? '我寄出的信' : `${appData.settings.taName}寄来的信`}</div>
-                    <div class="letter-text">${letter.text}</div>
-                    <div class="letter-date">${new Date(letter.time).toLocaleString()}</div>
-                `;
-                list.appendChild(card);
-            });
-        }
-        function sendMyLetter() {
-            const input = document.getElementById('my-letter-input');
-            if (!input.value.trim()) return;
-            appData.letters.push({ sender: 'me', text: input.value.trim(), time: Date.now() });
-            input.value = '';
-            saveData(); renderLetters(); showToast('信件已寄出');
         }
 
         // ================= 通话界面逻辑 =================
@@ -1867,7 +2251,9 @@
 
                     appData = parsed;
                     if (!appData.cards) appData.cards = [...DEFAULT_CARDS];
-                    if (!appData.letters) appData.letters = [];
+                    if (!appData.quizzes) appData.quizzes = [];
+                    if (!appData.incomingQuizzes) appData.incomingQuizzes = [];
+                    if (!appData.taQuizBank) appData.taQuizBank = [...DEFAULT_TA_QUIZ_BANK];
                     if (!appData.moments) appData.moments = [];
                     if (!appData.emojis || !Array.isArray(appData.emojis.me)) {
                         appData.emojis = { me: [...DEFAULT_EMOJIS_ME], ta: [...DEFAULT_EMOJIS_TA] };
@@ -1895,7 +2281,7 @@
         }
 
         function resetAllData() {
-            if (!confirm('确定要重置所有数据吗？这将清空聊天、字卡、信件、动态及所有设置！')) return;
+            if (!confirm('确定要重置所有数据吗？这将清空聊天、字卡、问卷、动态及所有设置！')) return;
             localStorage.removeItem('soul_app_data');
             location.reload();
         }
@@ -1972,6 +2358,7 @@
         function init() {
             updateUI();
             renderChat();
+            renderQuizPage();
             initDrag();
             if (appData.chatHistory.length === 0) {
                 const first = pickCard();
