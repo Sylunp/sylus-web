@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -31,14 +32,14 @@
     --pink-main: #d47d97;
     --pink-deep: #e598af;
     --text-main: #f5e6eb;
-    --text-sub: #b89aa4;
-    --glass-bg: rgba(42, 30, 36, 0.58);
-    --glass-border: rgba(255, 210, 225, 0.18);
-    --glass-shadow: 0 8px 28px rgba(0, 0, 0, 0.38);
+    --text-sub: #c4a9b3;
+    --glass-bg: rgba(42, 30, 36, 0.62);
+    --glass-border: rgba(255, 210, 225, 0.2);
+    --glass-shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
     --bubble-user: rgba(212, 125, 151, 0.48);
-    --bubble-ai: rgba(55, 40, 47, 0.68);
+    --bubble-ai: rgba(55, 40, 47, 0.72);
     --bg-wall: linear-gradient(145deg, #1a1216 0%, #2a1b22 50%, #120d10 100%);
-    --panel-bg: rgba(34, 24, 29, 0.95);
+    --panel-bg: rgba(34, 24, 29, 0.96);
   }
 
   * {
@@ -99,39 +100,6 @@
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(14px); }
     to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* 微信式顶部轻弹窗 */
-  #appToast {
-    position: fixed;
-    top: 14px;
-    left: 50%;
-    transform: translate(-50%, -140%);
-    z-index: 9998;
-    max-width: 86%;
-    background: rgba(45, 32, 38, 0.9);
-    color: #fff;
-    padding: 10px 16px;
-    border-radius: 18px;
-    box-shadow: 0 8px 26px rgba(0,0,0,0.28);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 13px;
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s;
-    opacity: 0;
-    pointer-events: none;
-  }
-  #appToast.show {
-    transform: translate(-50%, 0);
-    opacity: 1;
-  }
-  .toast-avatar {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    object-fit: cover;
-    flex-shrink: 0;
   }
 
   /* 主容器 */
@@ -381,7 +349,6 @@
     border-top-right-radius: 6px;
   }
 
-  /* 表情包气泡 */
   .msg-bubble.sticker-bubble {
     padding: 5px;
     background: rgba(255, 255, 255, 0.38);
@@ -405,17 +372,21 @@
     border-radius: 6px;
   }
 
+  /* 修复：已读和时间戳默认清晰可见，点击可切换 */
   .msg-meta {
-    font-size: 11px;
+    font-size: 12px;
     color: var(--text-sub);
-    margin-top: 4px;
+    margin-top: 5px;
     padding: 0 4px;
     display: flex;
     align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
+    gap: 8px;
+    opacity: 0.95;
   }
-  .msg-row.hide-meta-time .msg-meta .time-part {
+  .msg-row.hide-meta .msg-meta {
+    display: none;
+  }
+  .msg-row.ai .msg-meta .read-status {
     display: none;
   }
 
@@ -428,26 +399,21 @@
     border: 1px solid var(--pink-main);
     cursor: pointer;
   }
+  [data-theme="dark"] .card-quick-tag {
+    background: rgba(0,0,0,0.35);
+  }
 
   /* 拍一拍样式（复刻p2） */
   .pat-divider {
     align-self: center;
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    width: 94%;
-    margin: 6px 0;
-    font-size: 13px;
-    color: var(--text-sub);
-  }
-  .pat-row {
-    display: flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    width: 100%;
+    width: 92%;
+    margin: 8px 0;
+    font-size: 13px;
+    color: var(--text-sub);
   }
   .pat-line {
     flex: 1;
@@ -466,15 +432,11 @@
     color: #f5c542;
     font-size: 14px;
   }
-  .pat-time {
-    font-size: 10px;
-    color: var(--text-sub);
-  }
 
-  /* 未接来电胶囊样式（复刻p4）与通话时长 */
+  /* 未接来电胶囊样式（复刻p4） */
   .call-record-row {
     align-self: center;
-    margin: 4px 0;
+    margin: 6px 0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -510,35 +472,6 @@
   }
   [data-theme="dark"] .call-duration-pill {
     background: rgba(0,0,0,0.3);
-  }
-  .record-time {
-    font-size: 10px;
-    color: var(--text-sub);
-  }
-
-  /* 引用条 */
-  #quoteBar {
-    display: none;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 6px 14px;
-    background: rgba(255, 240, 245, 0.9);
-    border-top: 1px solid var(--glass-border);
-    font-size: 12px;
-    color: var(--text-sub);
-  }
-  [data-theme="dark"] #quoteBar {
-    background: rgba(50, 34, 42, 0.92);
-  }
-  #quoteBar.show {
-    display: flex;
-  }
-  .quote-bar-text {
-    flex: 1;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   /* 底部输入栏：三个以内按钮（表情包 / 输入框 / 发送） */
@@ -657,7 +590,7 @@
     display: flex;
     flex-direction: column;
     gap: 14px;
-    padding-bottom: 44px;
+    padding-bottom: 40px;
   }
   .glass-card {
     background: var(--glass-bg);
@@ -807,10 +740,7 @@
     cursor: pointer;
   }
 
-  /* 朋友圈 App */
-  #momentsView {
-    z-index: 22;
-  }
+  /* 朋友圈样式 */
   .moment-card {
     background: var(--glass-bg);
     backdrop-filter: blur(16px);
@@ -833,132 +763,212 @@
     height: 38px;
     border-radius: 50%;
     object-fit: cover;
-    border: 1.5px solid rgba(255,255,255,0.8);
+    border: 1.5px solid rgba(255,255,255,0.85);
   }
   .moment-author {
-    font-size: 14px;
     font-weight: 600;
+    font-size: 14px;
   }
   .moment-time {
     font-size: 11px;
     color: var(--text-sub);
-    margin-left: auto;
   }
   .moment-text {
     font-size: 15px;
     line-height: 1.55;
-    white-space: pre-wrap;
     word-break: break-word;
   }
-  .moment-sticker {
-    max-width: 130px;
-    max-height: 130px;
+  .moment-cards-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 10px;
     border-radius: 12px;
-    object-fit: contain;
+    background: rgba(255, 182, 201, 0.18);
+    border: 1px dashed rgba(255, 122, 158, 0.45);
+    font-size: 13px;
+    color: var(--text-main);
   }
-  .moment-photos {
+  .moment-combined-label {
+    font-size: 11px;
+    color: var(--pink-deep);
+  }
+  .moment-stickers-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .moment-sticker-img {
+    width: 82px;
+    height: 82px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.45);
+    border: 1px solid var(--glass-border);
+    padding: 4px;
+  }
+  .moment-photos-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
   }
-  .moment-photos img {
+  .moment-photo-img {
     width: 100%;
     aspect-ratio: 1;
     object-fit: cover;
-    border-radius: 10px;
+    border-radius: 12px;
     border: 1px solid var(--glass-border);
   }
   .moment-actions {
     display: flex;
     align-items: center;
-    gap: 10px;
+    justify-content: space-between;
     padding-top: 6px;
-    border-top: 1px solid rgba(255, 182, 201, 0.2);
+    border-top: 1px solid rgba(255, 182, 201, 0.18);
   }
-  .moment-btn {
-    border: none;
-    background: rgba(255,255,255,0.55);
-    color: var(--text-main);
-    padding: 5px 12px;
-    border-radius: 12px;
+  .moment-likes-row {
     font-size: 12px;
-    font-family: var(--font-main);
-    cursor: pointer;
-    display: inline-flex;
+    color: var(--pink-deep);
+    display: flex;
     align-items: center;
     gap: 4px;
-  }
-  [data-theme="dark"] .moment-btn {
-    background: rgba(255,255,255,0.1);
-  }
-  .moment-btn.liked {
-    color: var(--pink-deep);
-    font-weight: 600;
-  }
-  .moment-likes {
-    font-size: 12px;
-    color: var(--text-sub);
-    background: rgba(255,255,255,0.35);
-    padding: 6px 10px;
-    border-radius: 10px;
   }
   .moment-comments {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    background: rgba(255,255,255,0.35);
-    border-radius: 12px;
-    padding: 8px 10px;
-  }
-  .moment-comment-item {
-    font-size: 13px;
-    line-height: 1.45;
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
     gap: 8px;
+    background: rgba(255,255,255,0.32);
+    border-radius: 12px;
+    padding: 10px;
+    font-size: 13px;
   }
-  .comment-body {
-    flex: 1;
+  [data-theme="dark"] .moment-comments {
+    background: rgba(0,0,0,0.22);
+  }
+  .comment-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .comment-line {
+    line-height: 1.45;
     word-break: break-word;
   }
-  .comment-sticker-mini {
-    max-width: 64px;
-    max-height: 64px;
-    border-radius: 8px;
-    vertical-align: middle;
-    margin-top: 4px;
-    display: block;
-  }
-  .comment-reply-btn {
-    border: none;
-    background: transparent;
+  .comment-author {
+    font-weight: 600;
     color: var(--pink-deep);
-    font-size: 11px;
-    cursor: pointer;
-    font-family: var(--font-main);
-    flex-shrink: 0;
+    margin-right: 4px;
   }
-  .comment-input-box {
+  .comment-reply-tag {
+    font-size: 12px;
+    color: var(--text-sub);
+    margin-right: 4px;
+  }
+  .comment-sticker {
+    max-width: 70px;
+    max-height: 70px;
+    border-radius: 8px;
+    display: inline-block;
+    margin-top: 3px;
+  }
+  .comment-ops {
+    display: flex;
+    gap: 10px;
+    font-size: 11px;
+    color: var(--text-sub);
+  }
+  .comment-ops span {
+    cursor: pointer;
+  }
+  .comment-ops span:hover {
+    color: var(--pink-deep);
+  }
+  .moment-reply-bar {
     display: flex;
     gap: 6px;
     align-items: center;
-    margin-top: 6px;
+    margin-top: 4px;
   }
-  .comment-input-box input {
+  .moment-reply-input {
     flex: 1;
-    height: 34px;
+    height: 32px;
     border-radius: 14px;
     border: 1px solid var(--glass-border);
-    background: rgba(255,255,255,0.75);
+    background: rgba(255,255,255,0.7);
     padding: 0 10px;
     font-family: var(--font-main);
     font-size: 13px;
     color: var(--text-main);
     outline: none;
   }
-  [data-theme="dark"] .comment-input-box input {
+  [data-theme="dark"] .moment-reply-input {
     background: rgba(0,0,0,0.3);
+  }
+
+  /* 朋友圈发布预览 */
+  .compose-media-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .compose-preview-item {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    border-radius: 10px;
+    border: 1px solid var(--glass-border);
+    background: rgba(255,255,255,0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px;
+  }
+  .compose-preview-item img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 6px;
+  }
+  .compose-del {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--danger);
+    color: #fff;
+    border: none;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .picker-sticker-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    max-height: 160px;
+    overflow-y: auto;
+    padding: 4px 0;
+  }
+  .picker-sticker-cell {
+    aspect-ratio: 1;
+    border-radius: 10px;
+    border: 1px solid var(--glass-border);
+    background: rgba(255,255,255,0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    cursor: pointer;
+  }
+  .picker-sticker-cell img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  .picker-sticker-cell.selected {
+    border: 2px solid var(--pink-deep);
+    background: rgba(255, 182, 201, 0.35);
   }
 
   /* 字卡库 */
@@ -1062,8 +1072,6 @@
   .modal-box {
     width: 100%;
     max-width: 400px;
-    max-height: 86vh;
-    overflow-y: auto;
     background: var(--panel-bg);
     border: 1px solid var(--glass-border);
     border-radius: 22px;
@@ -1072,6 +1080,8 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
+    max-height: 88vh;
+    overflow-y: auto;
   }
   .modal-title {
     font-size: 16px;
@@ -1103,23 +1113,51 @@
     gap: 10px;
   }
 
-  /* 长按消息操作弹窗 */
-  #msgActionMask {
-    z-index: 150;
+  /* 全局弹窗提示（朋友圈/消息互动弹窗） */
+  #globalPopup {
+    position: fixed;
+    top: 18px;
+    left: 50%;
+    transform: translate(-50%, -140%);
+    width: 90%;
+    max-width: 400px;
+    z-index: 500;
+    background: var(--panel-bg);
+    border: 1.5px solid var(--pink-main);
+    border-radius: 20px;
+    padding: 13px 16px;
+    box-shadow: 0 12px 36px rgba(255, 122, 158, 0.32);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s;
+    opacity: 0;
+    pointer-events: none;
   }
-  .msg-action-preview {
+  #globalPopup.show {
+    transform: translate(-50%, 0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .popup-body {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1;
+  }
+  .popup-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--pink-deep);
+  }
+  .popup-desc {
     font-size: 13px;
-    color: var(--text-sub);
-    padding: 8px 10px;
-    border-radius: 10px;
-    background: rgba(255,255,255,0.55);
+    color: var(--text-main);
     word-break: break-word;
   }
-  [data-theme="dark"] .msg-action-preview {
-    background: rgba(255,255,255,0.08);
-  }
 
-  /* 来电弹窗 */
+  /* 来电弹窗（复刻参考图） */
   #incomingCallMask {
     background: rgba(20, 12, 16, 0.65);
     backdrop-filter: blur(12px);
@@ -1298,13 +1336,13 @@
   <div class="splash-title">私语</div>
 </div>
 
-<!-- 微信式顶部轻弹窗 -->
-<div id="appToast">
-  <img class="toast-avatar" id="toastAvatar" src="" alt="">
-  <div>
-    <div id="toastTitle" style="font-weight:600;"></div>
-    <div id="toastBody" style="opacity:0.85;font-size:12px;"></div>
+<!-- 全局弹窗提示 -->
+<div id="globalPopup" onclick="handlePopupClick()">
+  <div class="popup-body">
+    <div class="popup-title" id="popupTitle">提示</div>
+    <div class="popup-desc" id="popupDesc"></div>
   </div>
+  <button class="btn-pill primary" onclick="closeGlobalPopup(event)">查看</button>
 </div>
 
 <div id="app">
@@ -1325,7 +1363,7 @@
 
       <div class="app-item" onclick="openView('momentsView')">
         <div class="app-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><path d="M5 19l2-4"/><path d="M19 19l-2-4"/></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6"/><path d="M4 17l5-3"/><path d="M20 17l-5-3"/></svg>
         </div>
         <div class="app-name">朋友圈</div>
       </div>
@@ -1360,18 +1398,6 @@
     </div>
   </div>
 
-  <!-- 朋友圈 App -->
-  <div class="app-view" id="momentsView">
-    <div class="view-header">
-      <button class="btn-icon" onclick="closeView('momentsView')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
-      </button>
-      <div class="header-title">朋友圈</div>
-      <button class="btn-pill primary" onclick="openPostMomentModal()">发动态</button>
-    </div>
-    <div class="view-body" id="momentsList"></div>
-  </div>
-
   <!-- 聊天 App -->
   <div class="app-view" id="chatView">
     <div class="view-header">
@@ -1392,12 +1418,6 @@
 
     <div class="chat-messages" id="chatMessages"></div>
 
-    <!-- 引用条 -->
-    <div id="quoteBar">
-      <div class="quote-bar-text" id="quoteBarText"></div>
-      <button class="mini-btn" onclick="cancelQuote()">取消引用</button>
-    </div>
-
     <!-- 表情包抽屉 -->
     <div id="stickerDrawer">
       <div class="drawer-head">
@@ -1417,6 +1437,21 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
       </button>
     </div>
+  </div>
+
+  <!-- 朋友圈独立 App -->
+  <div class="app-view" id="momentsView">
+    <div class="view-header">
+      <button class="btn-icon" onclick="closeView('momentsView')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="header-title">朋友圈</div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn-pill" onclick="triggerAiMomentManual()">对方发动态</button>
+        <button class="btn-pill primary" onclick="openComposeMoment()">发动态</button>
+      </div>
+    </div>
+    <div class="view-body" id="momentsFeed"></div>
   </div>
 
   <!-- 表情包独立 App -->
@@ -1546,7 +1581,7 @@
       </div>
 
       <div class="glass-card">
-        <div class="section-title">拟真对话、表情包、拍一拍与收字卡</div>
+        <div class="section-title">拟真对话、表情包与拍一拍</div>
         <div class="setting-row">
           <span class="setting-label">回复延迟 (分钟)</span>
           <input type="number" class="input-mini" id="setDelayMin" min="0.1" step="0.5" onchange="updateSettings()">
@@ -1572,7 +1607,7 @@
           <input type="number" class="input-mini" id="setPatProb" min="0" max="1" step="0.1" onchange="updateSettings()">
         </div>
         <div class="setting-row">
-          <span class="setting-label">对方申请收字卡概率 (0-1)</span>
+          <span class="setting-label">收进字卡库概率 (0-1)</span>
           <input type="number" class="input-mini" id="setCollectProb" min="0" max="1" step="0.1" onchange="updateSettings()">
         </div>
         <div class="setting-row">
@@ -1592,24 +1627,28 @@
           <input type="file" accept="audio/*" multiple id="setSoundFiles" style="max-width:130px;font-size:12px;" onchange="handleSoundUpload(event)">
         </div>
         <div class="setting-row">
-          <span class="setting-label">微信式弹窗提醒</span>
-          <input type="checkbox" class="switch" id="setPopupNotify" onchange="updateSettings()">
+          <span class="setting-label">系统通知</span>
+          <input type="checkbox" class="switch" id="setNotification" onchange="requestNotification()">
         </div>
       </div>
 
       <div class="glass-card">
-        <div class="section-title">朋友圈设置</div>
+        <div class="section-title">朋友圈与拼字卡设置</div>
         <div class="setting-row">
           <span class="setting-label">对方发朋友圈概率 (0-1)</span>
-          <input type="number" class="input-mini" id="setMomentsPostProb" min="0" max="1" step="0.1" onchange="updateSettings()">
+          <input type="number" class="input-mini" id="setMomentsAiProb" min="0" max="1" step="0.1" onchange="updateSettings()">
+        </div>
+        <div class="setting-row">
+          <span class="setting-label">朋友圈检查间隔 (分钟)</span>
+          <input type="number" class="input-mini" id="setMomentsIntervalMin" min="0.5" step="0.5" onchange="updateSettings()">
         </div>
         <div class="setting-row">
           <span class="setting-label">拼字卡概率 (0-1)</span>
-          <input type="number" class="input-mini" id="setSpellCardProb" min="0" max="1" step="0.1" onchange="updateSettings()">
+          <input type="number" class="input-mini" id="setCombineCardProb" min="0" max="1" step="0.1" onchange="updateSettings()">
         </div>
         <div class="setting-row">
-          <span class="setting-label">拼字卡数量 (可调)</span>
-          <input type="number" class="input-mini" id="setSpellCardCount" min="1" max="10" step="1" onchange="updateSettings()">
+          <span class="setting-label">拼字卡数量 (张)</span>
+          <input type="number" class="input-mini" id="setCombineCardCount" min="2" max="10" step="1" onchange="updateSettings()">
         </div>
       </div>
 
@@ -1651,7 +1690,7 @@
     </div>
     <div class="view-body">
       <div class="glass-card">
-        <div class="section-title">全量备份（含表情包、拍一拍、朋友圈、设置）</div>
+        <div class="section-title">全量备份（含朋友圈、表情包、拍一拍、设置）</div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
           <button class="btn-pill primary" onclick="exportAllData()">导出全部数据</button>
           <button class="btn-pill" onclick="document.getElementById('importAllFile').click()">导入全部数据</button>
@@ -1676,7 +1715,7 @@
   </div>
 </div>
 
-<!-- 通用弹窗：单张字卡编辑 -->
+<!-- 通用弹窗：单张字卡编辑 / 用户消息转字卡 -->
 <div class="modal-mask" id="cardEditModal">
   <div class="modal-box">
     <div class="modal-title" id="cardModalTitle">添加字卡</div>
@@ -1685,6 +1724,19 @@
     <div class="modal-actions">
       <button class="btn-pill" onclick="closeModal('cardEditModal')">取消</button>
       <button class="btn-pill primary" onclick="saveCardModal()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 对方请求收进字卡库确认弹窗 -->
+<div class="modal-mask" id="collectCardModal">
+  <div class="modal-box">
+    <div class="modal-title">收进字卡库请求</div>
+    <div id="collectCardPreview" style="font-size:14px;line-height:1.5;padding:10px;border-radius:12px;background:rgba(255,182,201,0.2);"></div>
+    <div style="font-size:13px;color:var(--text-sub);">对方想将你的这条消息收进字卡库的「未分组」，是否同意？</div>
+    <div class="modal-actions">
+      <button class="btn-pill danger" onclick="rejectCollectCard()">不同意</button>
+      <button class="btn-pill primary" onclick="agreeCollectCard()">同意</button>
     </div>
   </div>
 </div>
@@ -1725,61 +1777,34 @@
   </div>
 </div>
 
-<!-- 对方申请收字卡询问弹窗 -->
-<div class="modal-mask" id="collectRequestModal">
-  <div class="modal-box">
-    <div class="modal-title">收进字卡库申请</div>
-    <div id="collectRequestDesc" style="font-size:14px;line-height:1.5;color:var(--text-sub);"></div>
-    <div class="modal-actions">
-      <button class="btn-pill" onclick="rejectCollectRequest()">不同意</button>
-      <button class="btn-pill primary" onclick="approveCollectRequest()">同意</button>
-    </div>
-  </div>
-</div>
-
-<!-- 长按消息操作弹窗 -->
-<div class="modal-mask" id="msgActionMask">
-  <div class="modal-box">
-    <div class="modal-title">消息操作</div>
-    <div class="msg-action-preview" id="msgActionPreview"></div>
-    <div class="modal-actions" style="justify-content:space-between;">
-      <button class="btn-pill" onclick="closeModal('msgActionMask')">取消</button>
-      <div style="display:flex;gap:8px;">
-        <button class="btn-pill danger" id="msgActionDeleteBtn">删除</button>
-        <button class="btn-pill primary" id="msgActionQuoteBtn">引用</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- 发布朋友圈弹窗 -->
-<div class="modal-mask" id="postMomentModal">
+<!-- 朋友圈发布弹窗 -->
+<div class="modal-mask" id="composeMomentModal">
   <div class="modal-box">
     <div class="modal-title">发布朋友圈</div>
-    <textarea class="modal-textarea" id="postMomentText" placeholder="这一刻的想法..."></textarea>
-    <div class="setting-row">
-      <span class="setting-label">附加表情包</span>
-      <select class="select-mini" id="postMomentStickerSelect">
-        <option value="">不选择表情包</option>
-      </select>
+    <textarea class="modal-textarea" id="composeMomentText" placeholder="这一刻的想法..."></textarea>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <button class="btn-pill" onclick="toggleComposeStickerPicker()">选择表情包</button>
+      <button class="btn-pill" onclick="document.getElementById('composePhotoInput').click()">上传照片</button>
+      <input type="file" id="composePhotoInput" accept="image/*" multiple style="display:none" onchange="handleComposePhotos(event)">
     </div>
-    <div class="setting-row">
-      <span class="setting-label">上传照片（可多选）</span>
-      <input type="file" accept="image/*" multiple id="postMomentPhotosInput" style="max-width:140px;font-size:12px;" onchange="handlePostMomentPhotos(event)">
+    <div id="composeStickerPickerWrap" style="display:none;">
+      <div class="section-title" style="margin-top:4px;">点击选择/取消表情包</div>
+      <div class="picker-sticker-grid" id="composeStickerPickerGrid"></div>
     </div>
-    <div class="moment-photos" id="postMomentPhotosPreview"></div>
+    <div class="section-title" style="margin-bottom:0;">已选媒体预览</div>
+    <div class="compose-media-preview" id="composeMediaPreview"></div>
     <div class="modal-actions">
-      <button class="btn-pill" onclick="closeModal('postMomentModal')">取消</button>
+      <button class="btn-pill" onclick="closeModal('composeMomentModal')">取消</button>
       <button class="btn-pill primary" onclick="publishUserMoment()">发布</button>
     </div>
   </div>
 </div>
 
-<!-- 评论表情包选择弹窗 -->
+<!-- 朋友圈评论表情包选择弹窗 -->
 <div class="modal-mask" id="commentStickerModal">
   <div class="modal-box">
-    <div class="modal-title">选择表情包作为评论</div>
-    <div class="sticker-grid" id="commentStickerGrid" style="max-height:260px;"></div>
+    <div class="modal-title">选择评论表情包</div>
+    <div class="picker-sticker-grid" id="commentStickerGrid"></div>
     <div class="modal-actions">
       <button class="btn-pill" onclick="closeModal('commentStickerModal')">取消</button>
     </div>
@@ -1852,20 +1877,21 @@
       quoteProb: 0.3,
       stickerProb: 0.35,
       patProb: 0.3,
-      collectProb: 0.45,
+      collectProb: 0.4,
       multiSentence: false,
       soundEnabled: true,
       randomSound: true,
       sounds: [],
-      popupNotify: true,
+      notificationEnabled: false,
       callEnabled: true,
       callProb: 0.5,
       callMin: 10,
-      momentsPostProb: 0.45,
-      spellCardProb: 0.5,
-      spellCardCount: 2
+      momentsAiProb: 0.5,
+      momentsIntervalMin: 5,
+      combineCardProb: 0.4,
+      combineCardCount: 3
     },
-    groups: ['未分组', '日常', '温柔', '撒娇'],
+    groups: ['日常', '温柔', '撒娇', '未分组'],
     cards: [
       { id: 'c1', group: '日常', text: '今天过得怎么样呀？', blocked: false },
       { id: 'c2', group: '日常', text: '记得按时吃饭哦。', blocked: false },
@@ -1886,8 +1912,10 @@
       {
         id: 'mo1',
         author: 'ai',
-        text: '今天的风很温柔，像你一样。',
-        sticker: '',
+        text: '今天天气很好，分享一张心情字卡。',
+        cards: ['不管发生什么，我都在你身边。'],
+        combinedCardText: '',
+        stickers: [],
         photos: [],
         time: Date.now() - 3600000,
         likes: [],
@@ -1903,34 +1931,32 @@
   let typingTimeout = null;
   let activeAudio = null;
 
-  // 引用状态
-  let currentQuoteText = '';
+  // 收进字卡库待确认消息
+  let pendingCollectText = null;
 
-  // 收字卡申请暂存
-  let pendingCollect = null;
+  // 朋友圈发布草稿
+  let composeSelectedStickers = [];
+  let composeSelectedPhotos = [];
 
-  // 发布朋友圈暂存照片
-  let pendingMomentPhotos = [];
+  // 朋友圈评论回复目标
+  let replyingMomentId = null;
+  let replyingCommentId = null;
+  let replyingCommentAuthor = '';
+  let pendingCommentStickerMomentId = null;
 
-  // 当前评论上下文
-  let activeCommentContext = { momentId: null, replyToName: '', replyToCommentId: null };
-  let activeCommentStickerMomentId = null;
-  let activeCommentStickerReplyTo = '';
-
-  // 长按操作目标
-  let actionMsgId = null;
+  // 弹窗跳转目标
+  let popupTargetView = 'chatView';
 
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
       const parsed = JSON.parse(raw);
-      const settings = { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) };
-      let groups = Array.isArray(parsed.groups) ? parsed.groups : [...DEFAULT_STATE.groups];
-      if (!groups.includes('未分组')) groups.unshift('未分组');
+      const mergedGroups = Array.isArray(parsed.groups) ? [...parsed.groups] : [...DEFAULT_STATE.groups];
+      if (!mergedGroups.includes('未分组')) mergedGroups.push('未分组');
       return {
-        settings,
-        groups,
+        settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) },
+        groups: mergedGroups,
         cards: Array.isArray(parsed.cards) ? parsed.cards : [...DEFAULT_STATE.cards],
         stickers: Array.isArray(parsed.stickers) ? parsed.stickers : [],
         patTexts: Array.isArray(parsed.patTexts) ? parsed.patTexts : [...DEFAULT_STATE.patTexts],
@@ -1986,10 +2012,10 @@
       renderCards();
     } else if (id === 'stickersView') {
       renderStickersManage();
-    } else if (id === 'settingsView') {
-      applySettingsToUI();
     } else if (id === 'momentsView') {
       renderMoments();
+    } else if (id === 'settingsView') {
+      applySettingsToUI();
     }
   }
 
@@ -2025,21 +2051,6 @@
     return state.settings.userAvatar || getDefaultSvgAvatar(false);
   }
 
-  // 微信式顶部轻弹窗
-  let toastTimer = null;
-  function showAppToast(title, body = '', avatar = '') {
-    if (!state.settings.popupNotify) return;
-    const toast = document.getElementById('appToast');
-    document.getElementById('toastAvatar').src = avatar || getPeerAvatar();
-    document.getElementById('toastTitle').textContent = title;
-    document.getElementById('toastBody').textContent = body;
-    toast.classList.add('show');
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toast.classList.remove('show');
-    }, 2800);
-  }
-
   function applySettingsToUI() {
     const s = state.settings;
     document.getElementById('setUserName').value = s.userName;
@@ -2062,13 +2073,14 @@
     document.getElementById('setMultiSentence').checked = s.multiSentence;
     document.getElementById('setSoundEnabled').checked = s.soundEnabled;
     document.getElementById('setRandomSound').checked = s.randomSound;
-    document.getElementById('setPopupNotify').checked = s.popupNotify;
+    document.getElementById('setNotification').checked = s.notificationEnabled;
     document.getElementById('setCallEnabled').checked = s.callEnabled;
     document.getElementById('setCallProb').value = s.callProb;
     document.getElementById('setCallMin').value = s.callMin;
-    document.getElementById('setMomentsPostProb').value = s.momentsPostProb;
-    document.getElementById('setSpellCardProb').value = s.spellCardProb;
-    document.getElementById('setSpellCardCount').value = s.spellCardCount;
+    document.getElementById('setMomentsAiProb').value = s.momentsAiProb;
+    document.getElementById('setMomentsIntervalMin').value = s.momentsIntervalMin;
+    document.getElementById('setCombineCardProb').value = s.combineCardProb;
+    document.getElementById('setCombineCardCount').value = s.combineCardCount;
     document.getElementById('setPatTexts').value = state.patTexts.join('\n');
 
     document.getElementById('chatHeaderAvatar').src = getPeerAvatar();
@@ -2105,13 +2117,13 @@
     s.multiSentence = document.getElementById('setMultiSentence').checked;
     s.soundEnabled = document.getElementById('setSoundEnabled').checked;
     s.randomSound = document.getElementById('setRandomSound').checked;
-    s.popupNotify = document.getElementById('setPopupNotify').checked;
     s.callEnabled = document.getElementById('setCallEnabled').checked;
     s.callProb = Math.min(1, Math.max(0, Number(document.getElementById('setCallProb').value) || 0));
     s.callMin = Math.max(0.1, Number(document.getElementById('setCallMin').value) || 10);
-    s.momentsPostProb = Math.min(1, Math.max(0, Number(document.getElementById('setMomentsPostProb').value) || 0));
-    s.spellCardProb = Math.min(1, Math.max(0, Number(document.getElementById('setSpellCardProb').value) || 0));
-    s.spellCardCount = Math.min(10, Math.max(1, Math.floor(Number(document.getElementById('setSpellCardCount').value) || 2)));
+    s.momentsAiProb = Math.min(1, Math.max(0, Number(document.getElementById('setMomentsAiProb').value) || 0));
+    s.momentsIntervalMin = Math.max(0.2, Number(document.getElementById('setMomentsIntervalMin').value) || 5);
+    s.combineCardProb = Math.min(1, Math.max(0, Number(document.getElementById('setCombineCardProb').value) || 0));
+    s.combineCardCount = Math.max(2, Math.min(10, Number(document.getElementById('setCombineCardCount').value) || 3));
 
     const patRaw = document.getElementById('setPatTexts').value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
     if (patRaw.length > 0) state.patTexts = patRaw;
@@ -2123,8 +2135,7 @@
     renderMoments();
   }
 
-  // 图片压缩读取
-  function readCompressedImage(file, maxDim = 512, quality = 0.8) {
+  function readCompressedImage(file, maxDim = 512, quality = 0.82) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = ev => {
@@ -2172,7 +2183,7 @@
   async function handleBgUpload(e) {
     const file = e.target.files[0];
     if (!file) return;
-    state.settings.chatBg = await readCompressedImage(file, 720, 0.75);
+    state.settings.chatBg = await readCompressedImage(file, 720, 0.78);
     saveState();
     applySettingsToUI();
   }
@@ -2181,7 +2192,7 @@
     const files = Array.from(e.target.files || []);
     if (!files.length) return;
     for (const file of files) {
-      const dataUrl = await readCompressedImage(file, 340, 0.8);
+      const dataUrl = await readCompressedImage(file, 360, 0.82);
       state.stickers.push(dataUrl);
     }
     saveState();
@@ -2195,6 +2206,9 @@
     saveState();
     renderStickersManage();
     renderChatStickerDrawer();
+    if (document.getElementById('composeMomentModal').classList.contains('show')) {
+      renderComposeStickerPicker();
+    }
   }
 
   function renderStickersManage() {
@@ -2260,6 +2274,15 @@
     });
   }
 
+  function requestNotification() {
+    const checked = document.getElementById('setNotification').checked;
+    state.settings.notificationEnabled = checked;
+    if (checked && 'Notification' in window) {
+      Notification.requestPermission();
+    }
+    saveState();
+  }
+
   function playSendSound() {
     if (!state.settings.soundEnabled) return;
     const sounds = state.settings.sounds;
@@ -2286,22 +2309,6 @@
     } catch (e) {}
   }
 
-  function formatTime(ts) {
-    const d = new Date(ts);
-    const M = String(d.getMonth() + 1).padStart(2, '0');
-    const D = String(d.getDate()).padStart(2, '0');
-    const h = String(d.getHours()).padStart(2, '0');
-    const m = String(d.getMinutes()).padStart(2, '0');
-    return `${M}-${D} ${h}:${m}`;
-  }
-
-  function formatShortTime(ts) {
-    const d = new Date(ts);
-    const h = String(d.getHours()).padStart(2, '0');
-    const m = String(d.getMinutes()).padStart(2, '0');
-    return `${h}:${m}`;
-  }
-
   // 聊天渲染
   function renderChat() {
     const s = state.settings;
@@ -2316,29 +2323,25 @@
       if (msg.type === 'pat') {
         const row = document.createElement('div');
         row.className = 'pat-divider';
-        row.innerHTML = `<div class="pat-row">
-            <div class="pat-line"></div>
-            <div class="pat-center">
-              <span class="spark-ico">✨</span>
-              <span>${escapeHtml(msg.senderName)} ${escapeHtml(msg.text)}</span>
-              <span class="spark-ico">✨</span>
-            </div>
-            <div class="pat-line"></div>
+        row.innerHTML = `<div class="pat-line"></div>
+          <div class="pat-center">
+            <span class="spark-ico">✨</span>
+            <span>${escapeHtml(msg.senderName)} ${escapeHtml(msg.text)}</span>
+            <span class="spark-ico">✨</span>
           </div>
-          <div class="pat-time">${formatShortTime(msg.time)}</div>`;
+          <div class="pat-line"></div>`;
         box.appendChild(row);
         return;
       }
 
-      // 2. 未接来电 / 通话时长记录（p4样式 + 时间戳）
+      // 2. 未接来电 / 通话时长记录（p4样式）
       if (msg.type === 'call_missed') {
         const row = document.createElement('div');
         row.className = 'call-record-row';
         row.innerHTML = `<div class="missed-call-pill">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/><line x1="23" y1="1" x2="1" y2="23" stroke="currentColor" stroke-width="2.5"/></svg>
           <span>${escapeHtml(s.userName)}未接听 ${escapeHtml(msg.text)} 的来电</span>
-        </div>
-        <div class="record-time">${formatShortTime(msg.time)}</div>`;
+        </div>`;
         box.appendChild(row);
         return;
       }
@@ -2349,8 +2352,7 @@
         row.innerHTML = `<div class="call-duration-pill">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           <span>通话时长 ${escapeHtml(msg.text)}</span>
-        </div>
-        <div class="record-time">${formatShortTime(msg.time)}</div>`;
+        </div>`;
         box.appendChild(row);
         return;
       }
@@ -2396,36 +2398,34 @@
         bubble.appendChild(textNode);
       }
 
-      // 长按消息操作（引用/删除）
-      attachLongPress(bubble, () => {
-        openMsgActionModal(msg.id);
-      });
-
-      // 点击消息切换时间戳展开/收起
+      // 点击气泡切换时间戳显示
       bubble.addEventListener('click', (e) => {
         e.stopPropagation();
-        if (!state.settings.showTimeRead) {
-          row.classList.toggle('show-meta');
-        }
+        row.classList.toggle('hide-meta');
       });
 
       wrap.appendChild(bubble);
 
+      // 修复后的时间戳+已读（清晰可见）
       const meta = document.createElement('div');
       meta.className = 'msg-meta';
-      if (!s.showTimeRead && !row.classList.contains('show-meta')) {
-        // 由CSS控制隐藏
+      const t = new Date(msg.time);
+      const timeStr = `${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`;
+      if (s.showTimeRead) {
+        meta.innerHTML = `<span>${timeStr}</span><span class="read-status">${msg.sender === 'user' ? escapeHtml(s.readText) : ''}</span>`;
+      } else {
+        meta.innerHTML = `<span>${timeStr}</span>`;
       }
-      const timeStr = formatShortTime(msg.time);
-      meta.innerHTML = `<span class="time-part">${timeStr}</span><span>${msg.sender === 'user' ? escapeHtml(s.readText) : ''}</span>`;
 
-      if (!s.showTimeRead) {
-        // 默认隐藏时间戳，点击气泡后显示
-        meta.style.display = row.classList.contains('show-meta') ? 'flex' : 'none';
-        const obsToggle = () => {
-          meta.style.display = row.classList.contains('show-meta') ? 'flex' : 'none';
+      if (msg.sender === 'user' && msg.type === 'text') {
+        const cardTag = document.createElement('span');
+        cardTag.className = 'card-quick-tag';
+        cardTag.textContent = '+字卡';
+        cardTag.onclick = (e) => {
+          e.stopPropagation();
+          openUserMsgToCardModal(msg.text);
         };
-        bubble.addEventListener('click', obsToggle);
+        meta.appendChild(cardTag);
       }
 
       const delBtn = document.createElement('span');
@@ -2449,7 +2449,6 @@
     return String(str || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
   }
 
-  // 双击检测
   function attachDoubleTap(el, callback) {
     let lastTap = 0;
     el.addEventListener('click', (e) => {
@@ -2462,95 +2461,6 @@
         lastTap = now;
       }
     });
-  }
-
-  // 长按检测
-  function attachLongPress(el, callback) {
-    let timer = null;
-    let moved = false;
-    let longPressed = false;
-
-    const start = (x, y) => {
-      moved = false;
-      longPressed = false;
-      const startX = x, startY = y;
-      timer = setTimeout(() => {
-        if (!moved) {
-          longPressed = true;
-          callback();
-        }
-      }, 520);
-
-      const moveHandler = (nx, ny) => {
-        if (Math.abs(nx - startX) > 10 || Math.abs(ny - startY) > 10) {
-          moved = true;
-          clearTimeout(timer);
-        }
-      };
-
-      const upHandler = () => {
-        clearTimeout(timer);
-        window.removeEventListener('mousemove', onMouseMove);
-        window.removeEventListener('mouseup', upHandler);
-        window.removeEventListener('touchmove', onTouchMove);
-        window.removeEventListener('touchend', upHandler);
-      };
-
-      const onMouseMove = (ev) => moveHandler(ev.clientX, ev.clientY);
-      const onTouchMove = (ev) => {
-        if (ev.touches[0]) moveHandler(ev.touches[0].clientX, ev.touches[0].clientY);
-      };
-
-      window.addEventListener('mousemove', onMouseMove);
-      window.addEventListener('mouseup', upHandler);
-      window.addEventListener('touchmove', onTouchMove, { passive: true });
-      window.addEventListener('touchend', upHandler);
-    };
-
-    el.addEventListener('mousedown', e => start(e.clientX, e.clientY));
-    el.addEventListener('touchstart', e => {
-      if (e.touches.length === 1) start(e.touches[0].clientX, e.touches[0].clientY);
-    }, { passive: true });
-
-    el.addEventListener('click', e => {
-      if (longPressed) {
-        e.stopPropagation();
-        e.preventDefault();
-        longPressed = false;
-      }
-    }, true);
-  }
-
-  // 长按消息操作弹窗
-  function openMsgActionModal(msgId) {
-    const msg = state.messages.find(m => m.id === msgId);
-    if (!msg) return;
-    actionMsgId = msgId;
-    const previewText = msg.type === 'sticker' ? '[表情包]' : msg.text;
-    document.getElementById('msgActionPreview').textContent = `${msg.sender === 'user' ? state.settings.userName : state.settings.peerName}：${previewText}`;
-    document.getElementById('msgActionMask').classList.add('show');
-  }
-
-  document.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('msgActionQuoteBtn').onclick = () => {
-      const msg = state.messages.find(m => m.id === actionMsgId);
-      if (msg) {
-        currentQuoteText = msg.type === 'sticker' ? '[表情包]' : msg.text;
-        document.getElementById('quoteBarText').textContent = `引用：${currentQuoteText}`;
-        document.getElementById('quoteBar').classList.add('show');
-        openView('chatView');
-      }
-      closeModal('msgActionMask');
-    };
-    document.getElementById('msgActionDeleteBtn').onclick = () => {
-      if (actionMsgId) deleteMessage(actionMsgId);
-      closeModal('msgActionMask');
-    };
-  });
-
-  function cancelQuote() {
-    currentQuoteText = '';
-    document.getElementById('quoteBar').classList.remove('show');
   }
 
   function scrollChatToBottom() {
@@ -2587,6 +2497,32 @@
     return out;
   }
 
+  // 全局弹窗
+  let popupTimer = null;
+  function showGlobalPopup(title, desc, targetView = 'chatView') {
+    popupTargetView = targetView;
+    document.getElementById('popupTitle').textContent = title;
+    document.getElementById('popupDesc').textContent = desc;
+    const el = document.getElementById('globalPopup');
+    el.classList.add('show');
+    if (popupTimer) clearTimeout(popupTimer);
+    popupTimer = setTimeout(() => {
+      el.classList.remove('show');
+    }, 4500);
+    triggerNotification(title, desc);
+  }
+
+  function closeGlobalPopup(e) {
+    if (e) e.stopPropagation();
+    document.getElementById('globalPopup').classList.remove('show');
+  }
+
+  function handlePopupClick() {
+    document.getElementById('globalPopup').classList.remove('show');
+    openView(popupTargetView);
+  }
+
+  // 用户发消息
   function sendUserMessage() {
     const input = document.getElementById('chatInput');
     const text = input.value.trim();
@@ -2594,21 +2530,62 @@
     input.value = '';
     playSendSound();
 
-    const newMsg = {
+    state.messages.push({
       id: 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
       type: 'text',
       sender: 'user',
       text,
       time: Date.now(),
       read: true,
-      quote: currentQuoteText
-    };
-    state.messages.push(newMsg);
-    cancelQuote();
+      quote: ''
+    });
     saveState();
     renderChat();
+    scheduleAiReply();
 
-    scheduleAiReply(newMsg);
+    // 对方请求收进字卡库未分组（概率触发）
+    if (Math.random() < state.settings.collectProb) {
+      setTimeout(() => {
+        requestCollectUserMsgCard(text);
+      }, 1400);
+    }
+  }
+
+  // 对方请求把用户消息收进未分组
+  function requestCollectUserMsgCard(text) {
+    if (!text) return;
+    pendingCollectText = text;
+    document.getElementById('collectCardPreview').textContent = `“${text}”`;
+    document.getElementById('collectCardModal').classList.add('show');
+  }
+
+  function agreeCollectCard() {
+    if (pendingCollectText) {
+      const txt = pendingCollectText;
+      pendingCollectText = null;
+      document.getElementById('collectCardModal').classList.remove('show');
+
+      if (!state.groups.includes('未分组')) state.groups.push('未分组');
+
+      if (!state.cards.some(c => c.text === txt && c.group === '未分组')) {
+        state.cards.push({
+          id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
+          group: '未分组',
+          text: txt,
+          blocked: false
+        });
+        saveState();
+        renderCards();
+        showGlobalPopup('已收进字卡库', `已成功收入「未分组」`, 'cardsView');
+      } else {
+        showGlobalPopup('字卡已存在', '「未分组」中已有相同字卡', 'cardsView');
+      }
+    }
+  }
+
+  function rejectCollectCard() {
+    pendingCollectText = null;
+    document.getElementById('collectCardModal').classList.remove('show');
   }
 
   function sendStickerMessage(sender, dataUrl) {
@@ -2624,10 +2601,9 @@
     });
     saveState();
     renderChat();
-    if (sender === 'user') scheduleAiReply(null);
+    if (sender === 'user') scheduleAiReply();
   }
 
-  // 拍一拍
   function triggerUserPat() {
     const texts = state.patTexts.length ? state.patTexts : ['拍了拍对方'];
     const chosen = texts[Math.floor(Math.random() * texts.length)];
@@ -2656,7 +2632,6 @@
     });
     saveState();
     renderChat();
-    showAppToast(state.settings.peerName, `✨ ${chosen}`);
   }
 
   function getUsableCards() {
@@ -2665,51 +2640,10 @@
     return usable.length > 0 ? usable : state.cards.filter(c => !c.blocked);
   }
 
-  // 对方申请将用户消息收入「未分组」字卡库
-  function requestCollectUserCard(msgText) {
-    pendingCollect = msgText;
-    document.getElementById('collectRequestDesc').textContent =
-      `${state.settings.peerName} 申请将你的消息「${msgText}」收进字卡库（未分组），是否同意？`;
-    document.getElementById('collectRequestModal').classList.add('show');
-  }
-
-  function approveCollectRequest() {
-    if (pendingCollect) {
-      if (!state.groups.includes('未分组')) state.groups.unshift('未分组');
-      if (!state.cards.some(c => c.text === pendingCollect)) {
-        state.cards.push({
-          id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
-          group: '未分组',
-          text: pendingCollect,
-          blocked: false
-        });
-      }
-      saveState();
-      renderCards();
-      addAiMessage('好耶，已经收进未分组字卡库啦～');
-    }
-    pendingCollect = null;
-    closeModal('collectRequestModal');
-  }
-
-  function rejectCollectRequest() {
-    pendingCollect = null;
-    closeModal('collectRequestModal');
-    addAiMessage('好吧，那就不收啦～');
-  }
-
-  function scheduleAiReply(userSentMsg) {
+  function scheduleAiReply() {
     const s = state.settings;
     if (typingTimeout) clearTimeout(typingTimeout);
     if (Math.random() < s.ignoreProb) return;
-
-    // 对方申请收字卡（针对刚发的用户文字消息）
-    if (userSentMsg && userSentMsg.type === 'text' && Math.random() < s.collectProb) {
-      const delayCollect = Math.max(1200, s.delayMin * 60 * 1000 * 0.4);
-      setTimeout(() => {
-        requestCollectUserCard(userSentMsg.text);
-      }, delayCollect);
-    }
 
     const delayMs = Math.max(800, s.delayMin * 60 * 1000 * (0.5 + Math.random() * 0.5));
     const typingEl = document.getElementById('typingIndicator');
@@ -2727,7 +2661,6 @@
       if (state.stickers.length > 0 && Math.random() < s.stickerProb) {
         const st = state.stickers[Math.floor(Math.random() * state.stickers.length)];
         sendStickerMessage('ai', st);
-        showAppToast(state.settings.peerName, '回复了你的消息 [表情包]');
         return;
       }
 
@@ -2751,7 +2684,6 @@
       }
 
       addAiMessage(replyText, quoteText);
-      showAppToast(state.settings.peerName, '回复了你的消息');
     }, delayMs);
   }
 
@@ -2767,179 +2699,331 @@
     });
     saveState();
     renderChat();
+    showGlobalPopup('对方回复了你的消息', text, 'chatView');
   }
 
-  // 朋友圈渲染与逻辑
+  function triggerNotification(title, body) {
+    if (!state.settings.notificationEnabled) return;
+    if ('Notification' in window && Notification.permission === 'granted') {
+      try { new Notification(title, { body }); } catch (e) {}
+    }
+  }
+
+  // ================= 朋友圈核心功能 =================
   function renderMoments() {
-    const box = document.getElementById('momentsList');
-    box.innerHTML = '';
+    const feed = document.getElementById('momentsFeed');
+    feed.innerHTML = '';
 
     if (state.moments.length === 0) {
-      box.innerHTML = '<div style="text-align:center;color:var(--text-sub);padding:30px;">暂无朋友圈动态</div>';
+      feed.innerHTML = '<div style="text-align:center;color:var(--text-sub);padding:30px;">暂无朋友圈动态</div>';
       return;
     }
 
     const sorted = [...state.moments].sort((a, b) => b.time - a.time);
 
-    sorted.forEach(m => {
+    sorted.forEach(mo => {
       const card = document.createElement('div');
       card.className = 'moment-card';
 
-      const authorName = m.author === 'user' ? state.settings.userName : state.settings.peerName;
-      const authorAvatar = m.author === 'user' ? getUserAvatar() : getPeerAvatar();
-
+      // 头部
       const head = document.createElement('div');
       head.className = 'moment-head';
-      head.innerHTML = `<img class="moment-avatar" src="${authorAvatar}" alt="">
-        <div class="moment-author">${escapeHtml(authorName)}</div>
-        <div class="moment-time">${formatTime(m.time)}</div>`;
+      const avatar = document.createElement('img');
+      avatar.className = 'moment-avatar';
+      avatar.src = mo.author === 'user' ? getUserAvatar() : getPeerAvatar();
+      head.appendChild(avatar);
+
+      const headInfo = document.createElement('div');
+      headInfo.style.flex = '1';
+      const authorEl = document.createElement('div');
+      authorEl.className = 'moment-author';
+      authorEl.textContent = mo.author === 'user' ? state.settings.userName : state.settings.peerName;
+      const timeEl = document.createElement('div');
+      timeEl.className = 'moment-time';
+      timeEl.textContent = formatMomentTime(mo.time);
+      headInfo.appendChild(authorEl);
+      headInfo.appendChild(timeEl);
+      head.appendChild(headInfo);
+
+      if (mo.author === 'user') {
+        const delBtn = document.createElement('button');
+        delBtn.className = 'mini-btn';
+        delBtn.textContent = '删除';
+        delBtn.onclick = () => deleteMoment(mo.id);
+        head.appendChild(delBtn);
+      }
       card.appendChild(head);
 
-      if (m.text) {
+      // 文字
+      if (mo.text) {
         const txt = document.createElement('div');
         txt.className = 'moment-text';
-        txt.textContent = m.text;
+        txt.textContent = mo.text;
         card.appendChild(txt);
       }
 
-      if (m.sticker) {
-        const st = document.createElement('img');
-        st.className = 'moment-sticker';
-        st.src = m.sticker;
-        card.appendChild(st);
+      // 字卡 / 拼字卡
+      if ((mo.cards && mo.cards.length > 0) || mo.combinedCardText) {
+        const cardBox = document.createElement('div');
+        cardBox.className = 'moment-cards-box';
+        if (mo.combinedCardText) {
+          const label = document.createElement('div');
+          label.className = 'moment-combined-label';
+          label.textContent = `✨ 拼字卡（${mo.cards ? mo.cards.length : ''}张）`;
+          cardBox.appendChild(label);
+
+          const comb = document.createElement('div');
+          comb.textContent = mo.combinedCardText;
+          cardBox.appendChild(comb);
+        } else if (mo.cards && mo.cards.length > 0) {
+          const label = document.createElement('div');
+          label.className = 'moment-combined-label';
+          label.textContent = '📇 字卡';
+          cardBox.appendChild(label);
+
+          mo.cards.forEach(c => {
+            const line = document.createElement('div');
+            line.textContent = `· ${c}`;
+            cardBox.appendChild(line);
+          });
+        }
+        card.appendChild(cardBox);
       }
 
-      if (m.photos && m.photos.length > 0) {
-        const pg = document.createElement('div');
-        pg.className = 'moment-photos';
-        m.photos.forEach(p => {
-          const pi = document.createElement('img');
-          pi.src = p;
-          pg.appendChild(pi);
+      // 表情包
+      if (mo.stickers && mo.stickers.length > 0) {
+        const row = document.createElement('div');
+        row.className = 'moment-stickers-row';
+        mo.stickers.forEach(src => {
+          const img = document.createElement('img');
+          img.className = 'moment-sticker-img';
+          img.src = src;
+          row.appendChild(img);
         });
-        card.appendChild(pg);
+        card.appendChild(row);
       }
 
-      // 点赞列表
-      if (m.likes && m.likes.length > 0) {
-        const lk = document.createElement('div');
-        lk.className = 'moment-likes';
-        lk.textContent = `❤ ${m.likes.join('、')}`;
-        card.appendChild(lk);
+      // 照片
+      if (mo.photos && mo.photos.length > 0) {
+        const grid = document.createElement('div');
+        grid.className = 'moment-photos-grid';
+        mo.photos.forEach(src => {
+          const img = document.createElement('img');
+          img.className = 'moment-photo-img';
+          img.src = src;
+          grid.appendChild(img);
+        });
+        card.appendChild(grid);
       }
 
-      // 操作栏：点赞、评论
+      // 操作与点赞
       const actions = document.createElement('div');
       actions.className = 'moment-actions';
 
+      const likesRow = document.createElement('div');
+      likesRow.className = 'moment-likes-row';
+      if (mo.likes.length > 0) {
+        likesRow.textContent = `❤️ ${mo.likes.join('、')}`;
+      } else {
+        likesRow.textContent = '🤍 暂无点赞';
+      }
+      actions.appendChild(likesRow);
+
+      const btnWrap = document.createElement('div');
+      btnWrap.style.display = 'flex';
+      btnWrap.style.gap = '8px';
+
       const likeBtn = document.createElement('button');
-      const likedByMe = m.likes.includes(state.settings.userName);
-      likeBtn.className = 'moment-btn' + (likedByMe ? ' liked' : '');
-      likeBtn.innerHTML = `❤ ${likedByMe ? '已赞' : '点赞'}`;
-      likeBtn.onclick = () => {
-        const idx = m.likes.indexOf(state.settings.userName);
-        if (idx > -1) m.likes.splice(idx, 1);
-        else m.likes.push(state.settings.userName);
-        saveState();
-        renderMoments();
-      };
-      actions.appendChild(likeBtn);
+      const likedByMe = mo.likes.includes(state.settings.userName);
+      likeBtn.className = 'mini-btn';
+      likeBtn.textContent = likedByMe ? '已赞' : '点赞';
+      likeBtn.onclick = () => toggleLikeMoment(mo.id);
+      btnWrap.appendChild(likeBtn);
 
       const commentBtn = document.createElement('button');
-      commentBtn.className = 'moment-btn';
+      commentBtn.className = 'mini-btn';
       commentBtn.textContent = '评论';
-      commentBtn.onclick = () => {
-        activeCommentContext = { momentId: m.id, replyToName: '', replyToCommentId: null };
-        renderMoments();
-        setTimeout(() => {
-          const inp = document.getElementById(`commentInput_${m.id}`);
-          if (inp) inp.focus();
-        }, 50);
-      };
-      actions.appendChild(commentBtn);
+      commentBtn.onclick = () => focusMomentReply(mo.id, null, '');
+      btnWrap.appendChild(commentBtn);
 
-      const stickerCommentBtn = document.createElement('button');
-      stickerCommentBtn.className = 'moment-btn';
-      stickerCommentBtn.textContent = '表情评论';
-      stickerCommentBtn.onclick = () => openCommentStickerPicker(m.id, '');
-      actions.appendChild(stickerCommentBtn);
-
+      actions.appendChild(btnWrap);
       card.appendChild(actions);
 
-      // 评论列表
-      if (m.comments && m.comments.length > 0) {
-        const cBox = document.createElement('div');
-        cBox.className = 'moment-comments';
-        m.comments.forEach(c => {
+      // 评论区
+      const commentsBox = document.createElement('div');
+      commentsBox.className = 'moment-comments';
+
+      if (mo.comments.length === 0) {
+        commentsBox.innerHTML = '<div style="color:var(--text-sub);font-size:12px;">暂无评论</div>';
+      } else {
+        mo.comments.forEach(c => {
           const item = document.createElement('div');
-          item.className = 'moment-comment-item';
-          const body = document.createElement('div');
-          body.className = 'comment-body';
-          const replyPrefix = c.replyTo ? `回复 ${escapeHtml(c.replyTo)}：` : '';
-          if (c.sticker) {
-            body.innerHTML = `<b>${escapeHtml(c.authorName)}</b>：${replyPrefix}<br><img class="comment-sticker-mini" src="${c.sticker}" alt=""> <span style="font-size:10px;color:var(--text-sub);">${formatShortTime(c.time)}</span>`;
-          } else {
-            body.innerHTML = `<b>${escapeHtml(c.authorName)}</b>：${replyPrefix}${escapeHtml(c.text)} <span style="font-size:10px;color:var(--text-sub);">${formatShortTime(c.time)}</span>`;
+          item.className = 'comment-item';
+
+          const line = document.createElement('div');
+          line.className = 'comment-line';
+          const authorSpan = document.createElement('span');
+          authorSpan.className = 'comment-author';
+          authorSpan.textContent = c.author;
+          line.appendChild(authorSpan);
+
+          if (c.replyTo) {
+            const repTag = document.createElement('span');
+            repTag.className = 'comment-reply-tag';
+            repTag.textContent = `回复 ${c.replyTo}：`;
+            line.appendChild(repTag);
           }
-          item.appendChild(body);
 
-          const replyBtn = document.createElement('button');
-          replyBtn.className = 'comment-reply-btn';
-          replyBtn.textContent = '回复';
-          replyBtn.onclick = () => {
-            activeCommentContext = { momentId: m.id, replyToName: c.authorName, replyToCommentId: c.id };
-            renderMoments();
-            setTimeout(() => {
-              const inp = document.getElementById(`commentInput_${m.id}`);
-              if (inp) inp.focus();
-            }, 50);
-          };
-          item.appendChild(replyBtn);
+          if (c.text) {
+            const tSpan = document.createElement('span');
+            tSpan.textContent = c.text;
+            line.appendChild(tSpan);
+          }
+          item.appendChild(line);
 
-          cBox.appendChild(item);
+          if (c.sticker) {
+            const stImg = document.createElement('img');
+            stImg.className = 'comment-sticker';
+            stImg.src = c.sticker;
+            item.appendChild(stImg);
+          }
+
+          const ops = document.createElement('div');
+          ops.className = 'comment-ops';
+          const replySpan = document.createElement('span');
+          replySpan.textContent = '回复';
+          replySpan.onclick = () => focusMomentReply(mo.id, c.id, c.author);
+          ops.appendChild(replySpan);
+          item.appendChild(ops);
+
+          commentsBox.appendChild(item);
         });
-        card.appendChild(cBox);
       }
 
-      // 评论输入框
-      const cInputBox = document.createElement('div');
-      cInputBox.className = 'comment-input-box';
-      const isReplying = activeCommentContext.momentId === m.id && activeCommentContext.replyToName;
-      const cInput = document.createElement('input');
-      cInput.id = `commentInput_${m.id}`;
-      cInput.placeholder = isReplying ? `回复 ${activeCommentContext.replyToName}...` : '写评论...';
-      cInput.onkeydown = (e) => {
-        if (e.key === 'Enter') submitMomentComment(m.id);
+      // 评论输入条
+      const replyBar = document.createElement('div');
+      replyBar.className = 'moment-reply-bar';
+
+      const isReplyingHere = replyingMomentId === mo.id;
+      const input = document.createElement('input');
+      input.className = 'moment-reply-input';
+      input.type = 'text';
+      input.id = `momentInput_${mo.id}`;
+      input.placeholder = (isReplyingHere && replyingCommentAuthor)
+        ? `回复 ${replyingCommentAuthor}...`
+        : '写下评论...';
+      if (isReplyingHere) {
+        input.value = window.__momentDraftText || '';
+      }
+      input.oninput = (e) => {
+        window.__momentDraftText = e.target.value;
       };
-      cInputBox.appendChild(cInput);
+      replyBar.appendChild(input);
+
+      const stickerBtn = document.createElement('button');
+      stickerBtn.className = 'mini-btn';
+      stickerBtn.textContent = '表情';
+      stickerBtn.onclick = () => openCommentStickerModal(mo.id);
+      replyBar.appendChild(stickerBtn);
 
       const sendBtn = document.createElement('button');
-      sendBtn.className = 'btn-pill primary';
+      sendBtn.className = 'mini-btn';
       sendBtn.textContent = '发送';
-      sendBtn.onclick = () => submitMomentComment(m.id);
-      cInputBox.appendChild(sendBtn);
+      sendBtn.onclick = () => submitMomentComment(mo.id);
+      replyBar.appendChild(sendBtn);
 
-      card.appendChild(cInputBox);
-      box.appendChild(card);
+      commentsBox.appendChild(replyBar);
+      card.appendChild(commentsBox);
+
+      feed.appendChild(card);
     });
   }
 
-  function openCommentStickerPicker(momentId, replyToName) {
-    activeCommentStickerMomentId = momentId;
-    activeCommentStickerReplyTo = replyToName || '';
+  function formatMomentTime(ts) {
+    const d = new Date(ts);
+    const hh = String(d.getHours()).padStart(2, '0');
+    const mm = String(d.getMinutes()).padStart(2, '0');
+    return `${d.getMonth()+1}月${d.getDate()}日 ${hh}:${mm}`;
+  }
+
+  function deleteMoment(id) {
+    if (!confirm('确定删除这条朋友圈吗？')) return;
+    state.moments = state.moments.filter(m => m.id !== id);
+    saveState();
+    renderMoments();
+  }
+
+  function toggleLikeMoment(id) {
+    const mo = state.moments.find(m => m.id === id);
+    if (!mo) return;
+    const me = state.settings.userName;
+    const idx = mo.likes.indexOf(me);
+    if (idx > -1) {
+      mo.likes.splice(idx, 1);
+    } else {
+      mo.likes.push(me);
+      // 用户点赞触发对方互动（1~5min）
+      if (mo.author === 'user') scheduleMomentAiInteraction(mo.id, 'like');
+    }
+    saveState();
+    renderMoments();
+  }
+
+  function focusMomentReply(momentId, commentId, author) {
+    replyingMomentId = momentId;
+    replyingCommentId = commentId;
+    replyingCommentAuthor = author || '';
+    renderMoments();
+    setTimeout(() => {
+      const inp = document.getElementById(`momentInput_${momentId}`);
+      if (inp) inp.focus();
+    }, 50);
+  }
+
+  function submitMomentComment(momentId) {
+    const mo = state.moments.find(m => m.id === momentId);
+    if (!mo) return;
+    const inp = document.getElementById(`momentInput_${momentId}`);
+    const text = inp ? inp.value.trim() : '';
+    if (!text) return;
+    inp.value = '';
+    window.__momentDraftText = '';
+
+    mo.comments.push({
+      id: 'cmt_' + Date.now(),
+      author: state.settings.userName,
+      replyTo: replyingCommentAuthor || '',
+      text,
+      sticker: '',
+      time: Date.now()
+    });
+
+    replyingMomentId = null;
+    replyingCommentId = null;
+    replyingCommentAuthor = '';
+    saveState();
+    renderMoments();
+
+    if (mo.author === 'user') {
+      scheduleMomentAiInteraction(mo.id, 'comment');
+    }
+  }
+
+  function openCommentStickerModal(momentId) {
+    pendingCommentStickerMomentId = momentId;
     const grid = document.getElementById('commentStickerGrid');
     grid.innerHTML = '';
     if (state.stickers.length === 0) {
-      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--text-sub);padding:14px;">请先在「表情包」App上传表情包</div>';
+      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--text-sub);padding:14px;">暂无表情包</div>';
     } else {
       state.stickers.forEach(src => {
         const cell = document.createElement('div');
-        cell.className = 'sticker-cell';
+        cell.className = 'picker-sticker-cell';
         const img = document.createElement('img');
         img.src = src;
         cell.appendChild(img);
         cell.onclick = () => {
-          submitMomentStickerComment(activeCommentStickerMomentId, src, activeCommentStickerReplyTo);
+          addCommentSticker(momentId, src);
           closeModal('commentStickerModal');
         };
         grid.appendChild(cell);
@@ -2948,229 +3032,257 @@
     document.getElementById('commentStickerModal').classList.add('show');
   }
 
-  function submitMomentStickerComment(momentId, stickerSrc, replyTo) {
-    const m = state.moments.find(x => x.id === momentId);
-    if (!m) return;
-    m.comments.push({
-      id: 'mc_' + Date.now(),
-      author: 'user',
-      authorName: state.settings.userName,
+  function addCommentSticker(momentId, src) {
+    const mo = state.moments.find(m => m.id === momentId);
+    if (!mo) return;
+    mo.comments.push({
+      id: 'cmt_' + Date.now(),
+      author: state.settings.userName,
+      replyTo: replyingCommentAuthor || '',
       text: '',
-      sticker: stickerSrc,
-      replyTo: replyTo || '',
+      sticker: src,
       time: Date.now()
     });
+    replyingMomentId = null;
+    replyingCommentId = null;
+    replyingCommentAuthor = '';
     saveState();
     renderMoments();
-    schedulePeerMomentInteraction(momentId, 'comment');
-  }
 
-  function submitMomentComment(momentId) {
-    const inp = document.getElementById(`commentInput_${momentId}`);
-    const text = inp ? inp.value.trim() : '';
-    if (!text) return;
-    const m = state.moments.find(x => x.id === momentId);
-    if (!m) return;
-
-    let replyTo = '';
-    if (activeCommentContext.momentId === momentId && activeCommentContext.replyToName) {
-      replyTo = activeCommentContext.replyToName;
+    if (mo.author === 'user') {
+      scheduleMomentAiInteraction(mo.id, 'comment');
     }
-
-    m.comments.push({
-      id: 'mc_' + Date.now(),
-      author: 'user',
-      authorName: state.settings.userName,
-      text,
-      sticker: '',
-      replyTo,
-      time: Date.now()
-    });
-    activeCommentContext = { momentId: null, replyToName: '', replyToCommentId: null };
-    saveState();
-    renderMoments();
-    schedulePeerMomentInteraction(momentId, 'comment');
   }
 
-  // 用户发朋友圈
-  function openPostMomentModal() {
-    document.getElementById('postMomentText').value = '';
-    pendingMomentPhotos = [];
-    document.getElementById('postMomentPhotosPreview').innerHTML = '';
-
-    const sel = document.getElementById('postMomentStickerSelect');
-    sel.innerHTML = '<option value="">不选择表情包</option>';
-    state.stickers.forEach((src, i) => {
-      const opt = document.createElement('option');
-      opt.value = src;
-      opt.textContent = `表情包 ${i + 1}`;
-      sel.appendChild(opt);
-    });
-
-    document.getElementById('postMomentModal').classList.add('show');
+  // 发布用户朋友圈
+  function openComposeMoment() {
+    document.getElementById('composeMomentText').value = '';
+    composeSelectedStickers = [];
+    composeSelectedPhotos = [];
+    document.getElementById('composeStickerPickerWrap').style.display = 'none';
+    renderComposeStickerPicker();
+    renderComposePreview();
+    document.getElementById('composeMomentModal').classList.add('show');
   }
 
-  async function handlePostMomentPhotos(e) {
+  function toggleComposeStickerPicker() {
+    const wrap = document.getElementById('composeStickerPickerWrap');
+    wrap.style.display = wrap.style.display === 'none' ? 'block' : 'none';
+    renderComposeStickerPicker();
+  }
+
+  function renderComposeStickerPicker() {
+    const grid = document.getElementById('composeStickerPickerGrid');
+    grid.innerHTML = '';
+    if (state.stickers.length === 0) {
+      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--text-sub);padding:10px;">暂无表情包</div>';
+      return;
+    }
+    state.stickers.forEach(src => {
+      const cell = document.createElement('div');
+      cell.className = 'picker-sticker-cell' + (composeSelectedStickers.includes(src) ? ' selected' : '');
+      const img = document.createElement('img');
+      img.src = src;
+      cell.appendChild(img);
+      cell.onclick = () => {
+        const idx = composeSelectedStickers.indexOf(src);
+        if (idx > -1) composeSelectedStickers.splice(idx, 1);
+        else composeSelectedStickers.push(src);
+        renderComposeStickerPicker();
+        renderComposePreview();
+      };
+      grid.appendChild(cell);
+    });
+  }
+
+  async function handleComposePhotos(e) {
     const files = Array.from(e.target.files || []);
     for (const file of files) {
-      if (pendingMomentPhotos.length >= 9) break;
-      const dataUrl = await readCompressedImage(file, 420, 0.78);
-      pendingMomentPhotos.push(dataUrl);
+      const dataUrl = await readCompressedImage(file, 640, 0.8);
+      composeSelectedPhotos.push(dataUrl);
     }
-    renderPostPhotosPreview();
+    renderComposePreview();
     e.target.value = '';
   }
 
-  function renderPostPhotosPreview() {
-    const box = document.getElementById('postMomentPhotosPreview');
+  function renderComposePreview() {
+    const box = document.getElementById('composeMediaPreview');
     box.innerHTML = '';
-    pendingMomentPhotos.forEach((src, i) => {
+    composeSelectedStickers.forEach((src, idx) => {
+      const item = document.createElement('div');
+      item.className = 'compose-preview-item';
       const img = document.createElement('img');
       img.src = src;
-      img.onclick = () => {
-        pendingMomentPhotos.splice(i, 1);
-        renderPostPhotosPreview();
+      item.appendChild(img);
+      const del = document.createElement('button');
+      del.className = 'compose-del';
+      del.textContent = '×';
+      del.onclick = () => {
+        composeSelectedStickers.splice(idx, 1);
+        renderComposeStickerPicker();
+        renderComposePreview();
       };
-      box.appendChild(img);
+      item.appendChild(del);
+      box.appendChild(item);
+    });
+    composeSelectedPhotos.forEach((src, idx) => {
+      const item = document.createElement('div');
+      item.className = 'compose-preview-item';
+      const img = document.createElement('img');
+      img.src = src;
+      item.appendChild(img);
+      const del = document.createElement('button');
+      del.className = 'compose-del';
+      del.textContent = '×';
+      del.onclick = () => {
+        composeSelectedPhotos.splice(idx, 1);
+        renderComposePreview();
+      };
+      item.appendChild(del);
+      box.appendChild(item);
     });
   }
 
   function publishUserMoment() {
-    const text = document.getElementById('postMomentText').value.trim();
-    const sticker = document.getElementById('postMomentStickerSelect').value;
-    const photos = [...pendingMomentPhotos];
-    if (!text && !sticker && photos.length === 0) {
-      alert('请填写文字、选择表情包或上传照片');
+    const text = document.getElementById('composeMomentText').value.trim();
+    if (!text && composeSelectedStickers.length === 0 && composeSelectedPhotos.length === 0) {
+      alert('请填写文字或选择表情包/照片');
       return;
     }
     const newMoment = {
       id: 'mo_' + Date.now(),
       author: 'user',
       text,
-      sticker,
-      photos,
+      cards: [],
+      combinedCardText: '',
+      stickers: [...composeSelectedStickers],
+      photos: [...composeSelectedPhotos],
       time: Date.now(),
       likes: [],
       comments: []
     };
-    state.moments.push(newMoment);
+    state.moments.unshift(newMoment);
     saveState();
-    closeModal('postMomentModal');
+    closeModal('composeMomentModal');
     renderMoments();
-    schedulePeerMomentInteraction(newMoment.id, 'post');
+
+    // 1~5分钟内对方互动
+    scheduleMomentAiInteraction(newMoment.id, 'publish');
   }
 
-  // 对方在1~5分钟内与朋友圈互动
-  function schedulePeerMomentInteraction(momentId, reason) {
-    const delayMs = (1 + Math.random() * 4) * 60 * 1000;
+  // 对方朋友圈互动调度（1~5分钟）
+  function scheduleMomentAiInteraction(momentId, actionType) {
+    const delayMs = (1 + Math.random() * 4) * 60 * 1000; // 1~5分钟
     setTimeout(() => {
-      const m = state.moments.find(x => x.id === momentId);
-      if (!m) return;
-      const s = state.settings;
+      const mo = state.moments.find(m => m.id === momentId);
+      if (!mo) return;
+      const peer = state.settings.peerName;
 
-      // 可能点赞
-      if (Math.random() < 0.7 && !m.likes.includes(s.peerName)) {
-        m.likes.push(s.peerName);
-      }
-
-      // 可能评论/回复
-      const usable = getUsableCards();
-      let commentText = '';
-      if (usable.length > 0) {
-        const count = Math.min(usable.length, Math.max(1, Math.floor(Math.random() * 2) + 1));
-        const picked = [];
-        for (let i = 0; i < count; i++) {
-          picked.push(usable[Math.floor(Math.random() * usable.length)].text);
+      const r = Math.random();
+      if (actionType === 'like' || r < 0.3) {
+        if (!mo.likes.includes(peer)) mo.likes.push(peer);
+        saveState();
+        renderMoments();
+        showGlobalPopup('朋友圈互动', `${peer} 赞了你的朋友圈`, 'momentsView');
+      } else {
+        // 评论或回复评论
+        const usable = getUsableCards();
+        let commentText = '';
+        if (usable.length > 0) {
+          if (Math.random() < state.settings.combineCardProb && usable.length >= 2) {
+            const cnt = Math.min(usable.length, state.settings.combineCardCount);
+            const picked = [];
+            const copy = [...usable];
+            for (let i = 0; i < cnt; i++) {
+              picked.push(copy.splice(Math.floor(Math.random() * copy.length), 1)[0].text);
+            }
+            commentText = combineWithRandomSymbols(picked);
+          } else {
+            commentText = usable[Math.floor(Math.random() * usable.length)].text;
+          }
+        } else {
+          commentText = '看到啦，真好看~';
         }
-        commentText = picked.join('，');
-      } else {
-        commentText = '真好看～';
-      }
 
-      let replyTo = '';
-      if (reason === 'comment') {
-        const lastUserComment = [...m.comments].reverse().find(c => c.author === 'user');
-        if (lastUserComment) replyTo = state.settings.userName;
-      }
+        const useSticker = state.stickers.length > 0 && Math.random() < state.settings.stickerProb;
+        const stickerSrc = useSticker ? state.stickers[Math.floor(Math.random() * state.stickers.length)] : '';
 
-      if (state.stickers.length > 0 && Math.random() < s.stickerProb) {
-        const st = state.stickers[Math.floor(Math.random() * state.stickers.length)];
-        m.comments.push({
-          id: 'mc_' + Date.now(),
-          author: 'ai',
-          authorName: s.peerName,
-          text: '',
-          sticker: st,
-          replyTo,
-          time: Date.now()
-        });
-        saveState();
-        renderMoments();
-        showAppToast(s.peerName, replyTo ? '回复了你的评论 [表情包]' : '评论了你的朋友圈 [表情包]');
-      } else {
-        m.comments.push({
-          id: 'mc_' + Date.now(),
-          author: 'ai',
-          authorName: s.peerName,
+        const userComments = mo.comments.filter(c => c.author === state.settings.userName);
+        const replyTarget = userComments.length > 0 ? userComments[userComments.length - 1].author : '';
+
+        mo.comments.push({
+          id: 'cmt_' + Date.now(),
+          author: peer,
+          replyTo: replyTarget ? state.settings.userName : '',
           text: commentText,
-          sticker: '',
-          replyTo,
+          sticker: stickerSrc,
           time: Date.now()
         });
         saveState();
         renderMoments();
-        showAppToast(s.peerName, replyTo ? `回复了你的评论：${commentText}` : `评论了你的朋友圈：${commentText}`);
+        showGlobalPopup('朋友圈评论', `${peer} 评论了你的朋友圈：${commentText}`, 'momentsView');
       }
     }, delayMs);
   }
 
-  // 对方主动发朋友圈
-  function generatePeerMoment() {
+  // 对方主动发朋友圈（含表情包、字卡、拼字卡）
+  function generateAiMoment() {
     const s = state.settings;
     const usable = getUsableCards();
-    let text = '';
+    let cards = [];
+    let combinedCardText = '';
+
     if (usable.length > 0) {
-      if (Math.random() < s.spellCardProb && usable.length >= 2) {
-        const count = Math.min(usable.length, s.spellCardCount);
-        const pool = [...usable];
-        const picked = [];
-        for (let i = 0; i < count; i++) {
-          const idx = Math.floor(Math.random() * pool.length);
-          picked.push(pool.splice(idx, 1)[0].text);
+      if (Math.random() < s.combineCardProb && usable.length >= 2) {
+        const cnt = Math.min(usable.length, s.combineCardCount);
+        const copy = [...usable];
+        for (let i = 0; i < cnt; i++) {
+          cards.push(copy.splice(Math.floor(Math.random() * copy.length), 1)[0].text);
         }
-        text = combineWithRandomSymbols(picked);
+        combinedCardText = combineWithRandomSymbols(cards);
       } else {
-        text = usable[Math.floor(Math.random() * usable.length)].text;
+        cards = [usable[Math.floor(Math.random() * usable.length)].text];
       }
-    } else {
-      text = '今天天气不错呢。';
     }
 
-    let sticker = '';
-    if (state.stickers.length > 0 && Math.random() < 0.75) {
-      sticker = state.stickers[Math.floor(Math.random() * state.stickers.length)];
+    let stickers = [];
+    if (state.stickers.length > 0) {
+      const cnt = Math.min(state.stickers.length, 1 + Math.floor(Math.random() * 2));
+      const copy = [...state.stickers];
+      for (let i = 0; i < cnt; i++) {
+        stickers.push(copy.splice(Math.floor(Math.random() * copy.length), 1)[0]);
+      }
     }
+
+    const texts = ['分享今天的心情~', '随手记录一下', '突然想到一些话', '今天的风很温柔'];
+    const text = Math.random() < 0.7 ? texts[Math.floor(Math.random() * texts.length)] : '';
 
     const newMoment = {
       id: 'mo_' + Date.now(),
       author: 'ai',
       text,
-      sticker,
+      cards,
+      combinedCardText,
+      stickers,
       photos: [],
       time: Date.now(),
       likes: [],
       comments: []
     };
-    state.moments.push(newMoment);
+
+    state.moments.unshift(newMoment);
     saveState();
     renderMoments();
-    showAppToast(s.peerName, '发了一条朋友圈');
+    showGlobalPopup('对方发了一条朋友圈', `${s.peerName} 更新了动态`, 'momentsView');
+  }
+
+  function triggerAiMomentManual() {
+    generateAiMoment();
   }
 
   let lastActiveMsgTime = Date.now();
   let lastCallTime = Date.now();
-  let lastMomentPostTime = Date.now();
-  let isCallRinging = false;
+  let lastMomentTime = Date.now();
 
   function startBackgroundLoops() {
     setInterval(() => {
@@ -3185,7 +3297,6 @@
         } else if (state.stickers.length > 0 && Math.random() < s.stickerProb) {
           const st = state.stickers[Math.floor(Math.random() * state.stickers.length)];
           sendStickerMessage('ai', st);
-          showAppToast(s.peerName, '回复了你的消息 [表情包]');
         } else {
           const usable = getUsableCards();
           if (usable.length > 0 && state.messages.length > 0) {
@@ -3196,32 +3307,29 @@
             }
             const text = s.multiSentence ? combineWithRandomSymbols(picked) : picked[0];
             addAiMessage(text);
-            showAppToast(s.peerName, '回复了你的消息');
           }
         }
       }
 
-      // 对方发朋友圈
-      if (now - lastMomentPostTime >= s.activeMin * 60 * 1000) {
-        lastMomentPostTime = now;
-        if (Math.random() < s.momentsPostProb) {
-          generatePeerMoment();
-        }
-      }
-
-      // 主动来电（通话/响铃期间不重复打入）
+      // 主动来电
       if (s.callEnabled && now - lastCallTime >= s.callMin * 60 * 1000) {
         lastCallTime = now;
-        if (!isCallRinging && !document.getElementById('activeCallFloat').classList.contains('show')) {
-          if (Math.random() < s.callProb) {
-            triggerIncomingCall();
-          }
+        if (Math.random() < s.callProb) {
+          triggerIncomingCall();
         }
       }
-    }, 10000);
+
+      // 对方主动发朋友圈
+      if (now - lastMomentTime >= s.momentsIntervalMin * 60 * 1000) {
+        lastMomentTime = now;
+        if (Math.random() < s.momentsAiProb) {
+          generateAiMoment();
+        }
+      }
+    }, 15000);
   }
 
-  // 字卡库渲染与逻辑
+  // 字卡库
   function renderCards() {
     const chipsBox = document.getElementById('groupChips');
     chipsBox.innerHTML = '';
@@ -3383,6 +3491,21 @@
     renderCards();
   }
 
+  function openUserMsgToCardModal(rawText) {
+    editingCardId = null;
+    const select = document.getElementById('cardModalGroup');
+    select.innerHTML = '';
+    state.groups.forEach(g => {
+      const opt = document.createElement('option');
+      opt.value = g;
+      opt.textContent = g.replace('!', '');
+      select.appendChild(opt);
+    });
+    document.getElementById('cardModalTitle').textContent = '加入字卡库';
+    document.getElementById('cardModalText').value = rawText;
+    document.getElementById('cardEditModal').classList.add('show');
+  }
+
   function openBatchAddModal() {
     document.getElementById('batchAddText').value = '';
     document.getElementById('batchAddModal').classList.add('show');
@@ -3455,16 +3578,17 @@
     reader.onload = ev => {
       try {
         const parsed = JSON.parse(ev.target.result);
+        const mergedGroups = Array.isArray(parsed.groups) ? [...parsed.groups] : [...DEFAULT_STATE.groups];
+        if (!mergedGroups.includes('未分组')) mergedGroups.push('未分组');
         state = {
           settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) },
-          groups: Array.isArray(parsed.groups) ? parsed.groups : [...DEFAULT_STATE.groups],
+          groups: mergedGroups,
           cards: Array.isArray(parsed.cards) ? parsed.cards : [],
           stickers: Array.isArray(parsed.stickers) ? parsed.stickers : [],
           patTexts: Array.isArray(parsed.patTexts) ? parsed.patTexts : [...DEFAULT_STATE.patTexts],
           messages: Array.isArray(parsed.messages) ? parsed.messages : [],
           moments: Array.isArray(parsed.moments) ? parsed.moments : []
         };
-        if (!state.groups.includes('未分组')) state.groups.unshift('未分组');
         saveState();
         applyThemeAndFont();
         applySettingsToUI();
@@ -3531,24 +3655,14 @@
     alert('已重置');
   }
 
-  // 来电与30秒倒计时 + 防重复打入
+  // 来电与30秒倒计时
   let incomingCallTimer = null;
   let incomingSecondsLeft = 30;
   let callTimerInterval = null;
   let callSeconds = 0;
 
-  function isInCallOrRinging() {
-    const callFloatOpen = document.getElementById('activeCallFloat').classList.contains('show');
-    const ringModalOpen = document.getElementById('incomingCallMask').classList.contains('show');
-    return callFloatOpen || ringModalOpen || isCallRinging;
-  }
-
   function triggerIncomingCall() {
-    if (isInCallOrRinging()) {
-      showAppToast('提示', '当前正在通话或响铃中，无法再次打入');
-      return;
-    }
-    isCallRinging = true;
+    if (document.getElementById('incomingCallMask').classList.contains('show')) return;
     document.getElementById('callAvatar').src = getPeerAvatar();
     document.getElementById('callPeerName').textContent = state.settings.peerName;
     document.getElementById('incomingCallMask').classList.add('show');
@@ -3570,7 +3684,6 @@
       clearInterval(incomingCallTimer);
       incomingCallTimer = null;
     }
-    isCallRinging = false;
     document.getElementById('incomingCallMask').classList.remove('show');
 
     state.messages.push({
@@ -3589,7 +3702,6 @@
       clearInterval(incomingCallTimer);
       incomingCallTimer = null;
     }
-    isCallRinging = false;
     document.getElementById('incomingCallMask').classList.remove('show');
     const floatEl = document.getElementById('activeCallFloat');
     document.getElementById('floatAvatar').src = getPeerAvatar();
@@ -3634,14 +3746,15 @@
     renderChat();
   }
 
+  // 修复：传递事件对象，避免 event 未定义报错
   function initDraggableCallFloat() {
     const el = document.getElementById('activeCallFloat');
     let isDragging = false;
     let startX = 0, startY = 0;
     let origLeft = 0, origTop = 0;
 
-    const startDrag = (clientX, clientY) => {
-      if (event.target.closest('.float-hangup')) return;
+    const startDrag = (clientX, clientY, target) => {
+      if (target && target.closest('.float-hangup')) return;
       isDragging = true;
       const rect = el.getBoundingClientRect();
       origLeft = rect.left;
@@ -3668,12 +3781,12 @@
       el.style.cursor = 'grab';
     };
 
-    el.addEventListener('mousedown', e => startDrag(e.clientX, e.clientY));
+    el.addEventListener('mousedown', e => startDrag(e.clientX, e.clientY, e.target));
     window.addEventListener('mousemove', e => moveDrag(e.clientX, e.clientY));
     window.addEventListener('mouseup', endDrag);
 
     el.addEventListener('touchstart', e => {
-      if (e.touches.length === 1) startDrag(e.touches[0].clientX, e.touches[0].clientY);
+      if (e.touches.length === 1) startDrag(e.touches[0].clientX, e.touches[0].clientY, e.target);
     }, { passive: true });
     window.addEventListener('touchmove', e => {
       if (isDragging && e.touches.length === 1) moveDrag(e.touches[0].clientX, e.touches[0].clientY);
@@ -3683,3 +3796,6 @@
 </script>
 </body>
 </html>
+
+用户长按字卡可以引用消息和删除该消息
+收字卡是对方有概率弹出申请，而不是用户自己摁的申请
